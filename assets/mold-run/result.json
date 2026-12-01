@@ -1,0 +1,77 @@
+{
+ "task": "cup-mold",
+ "round": 1,
+ "attempt": 1,
+ "pass": true,
+ "checks": [
+  [
+   "code screen",
+   true,
+   ""
+  ],
+  [
+   "runs and exports STEP",
+   true,
+   ""
+  ],
+  [
+   "four valid solids",
+   true,
+   "casting, mold_a, mold_b, core each read back as one solid"
+  ],
+  [
+   "casting volume",
+   true,
+   "expected 51801 mm3 +/-1%, measured 51801 mm3"
+  ],
+  [
+   "mold_a volume",
+   true,
+   "expected 142941 mm3 +/-1%, measured 142941 mm3"
+  ],
+  [
+   "mold_b volume",
+   true,
+   "expected 142941 mm3 +/-1%, measured 142941 mm3"
+  ],
+  [
+   "core volume",
+   true,
+   "expected 132118 mm3 +/-1%, measured 131695 mm3"
+  ],
+  [
+   "split line",
+   true,
+   "mold_a must stay at X <= 0 (its max X is 0.00), mold_b at X >= 0 (its min X is -0.00)"
+  ],
+  [
+   "no body passes through another",
+   true,
+   "largest overlap when assembled: casting+mold_a = 0.0 mm3"
+  ],
+  [
+   "mold_a pulls off along -X",
+   true,
+   "no collision over 160 mm of travel"
+  ],
+  [
+   "mold_b pulls off along +X",
+   true,
+   "no collision over 160 mm of travel"
+  ],
+  [
+   "core lifts out along +Z",
+   true,
+   "no collision over 160 mm of travel"
+  ]
+ ],
+ "model_seconds": 68.1,
+ "usage": {
+  "prompt_tokens": 883,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens": 6814,
+  "total_tokens": 7697
+ }
+}

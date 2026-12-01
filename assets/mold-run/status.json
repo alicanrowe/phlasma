@@ -1,0 +1,123 @@
+{
+ "state": "finished: 6 passed, 0 rejected",
+ "task": "",
+ "prompt": "A reusable two-part mold with a core for casting a small round tapered concrete cup. Define FOUR solids named casting, mold_a, mold_b and core (do not define part).\n\ncasting: a cup open at the top, axis on Z, standing on Z = 0. Outside it is a cone frustum: radius 25 mm at Z 0, radius 30 mm at Z 50. Inside is a cavity that is also a frustum: radius 19 mm at Z 6, radius 25 mm at Z 50, so the floor is 6 mm thick and the top is open.\n\nmold block: a 90 x 90 mm block centred on the Z axis from Z 0 to Z 50 with the outside frustum of the casting cut out of it. Split that block on the plane X = 0: mold_a is the half with X <= 0 and mold_b is the half with X >= 0.\n\ncore: the solid that fills the casting's cavity (the inside frustum from Z 6 to Z 50), joined to a locating cap plate 90 x 90 mm from Z 50 to Z 58 centred on the Z axis.\n\nThe four solids must fit together without overlapping. mold_a must pull away along -X, mold_b along +X and the core straight up along +Z without colliding with anything.",
+ "attempt": 1,
+ "round": 3,
+ "rounds": 3,
+ "checks": [
+  [
+   "code screen",
+   true,
+   ""
+  ],
+  [
+   "runs and exports STEP",
+   true,
+   ""
+  ],
+  [
+   "four valid solids",
+   true,
+   "casting, mold_a, mold_b, core each read back as one solid"
+  ],
+  [
+   "casting volume",
+   true,
+   "expected 51801 mm3 +/-1%, measured 51801 mm3"
+  ],
+  [
+   "mold_a volume",
+   true,
+   "expected 142941 mm3 +/-1%, measured 142941 mm3"
+  ],
+  [
+   "mold_b volume",
+   true,
+   "expected 142941 mm3 +/-1%, measured 142941 mm3"
+  ],
+  [
+   "core volume",
+   true,
+   "expected 132118 mm3 +/-1%, measured 132118 mm3"
+  ],
+  [
+   "split line",
+   true,
+   "mold_a must stay at X <= 0 (its max X is 0.00), mold_b at X >= 0 (its min X is -0.00)"
+  ],
+  [
+   "no body passes through another",
+   true,
+   "largest overlap when assembled: casting+mold_a = 0.0 mm3"
+  ],
+  [
+   "mold_a pulls off along -X",
+   true,
+   "no collision over 160 mm of travel"
+  ],
+  [
+   "mold_b pulls off along +X",
+   true,
+   "no collision over 160 mm of travel"
+  ],
+  [
+   "core lifts out along +Z",
+   true,
+   "no collision over 160 mm of travel"
+  ]
+ ],
+ "preview": "r03\\cup-mold\\a1\\preview.svg",
+ "results": [
+  {
+   "task": "planter-mold",
+   "round": 1,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:31:06"
+  },
+  {
+   "task": "cup-mold",
+   "round": 1,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:32:29"
+  },
+  {
+   "task": "planter-mold",
+   "round": 2,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:33:19"
+  },
+  {
+   "task": "cup-mold",
+   "round": 2,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:34:10"
+  },
+  {
+   "task": "planter-mold",
+   "round": 3,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:34:55"
+  },
+  {
+   "task": "cup-mold",
+   "round": 3,
+   "pass": true,
+   "attempts": 1,
+   "time": "2026-12-01 11:35:41"
+  }
+ ],
+ "passed": 6,
+ "failed": 0,
+ "calls": 6,
+ "model": "qwen3.8:27b",
+ "started": 1796142611.2936215,
+ "last_error": "",
+ "tokens": 25287,
+ "model_seconds": 238.92666053771973
+}

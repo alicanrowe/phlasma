@@ -1,0 +1,135 @@
+{
+ "module": "cad",
+ "verb": "build",
+ "job_hash": "89a708bd3d08",
+ "host": "vm",
+ "started": "2026-12-01T05:20:10+0000",
+ "opts": {},
+ "status": "ok",
+ "outputs": {
+  "step": "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/finger_box.step",
+  "stl": [
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/stl/Side_A.stl",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/stl/Side_B.stl",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/stl/End_A.stl",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/stl/End_B.stl",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/stl/Floor.stl"
+  ],
+  "glb": "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/finger_box.glb",
+  "cut": [
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/cut/finger_box_sheet1.dxf",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/cut/finger_box_sheet1.svg"
+  ],
+  "cnc": [
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/cut_cnc/finger_box_cnc_sheet1.dxf",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/cut_cnc/finger_box_cnc_sheet1.svg"
+  ],
+  "cutlist": [
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/build/cutlist.json",
+   "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/build/cutlist.csv"
+  ],
+  "parts": "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/parts.json",
+  "preview": "/tmp/claude-0/-home-user/73b76774-b05c-5280-90de-ce50b7fa56a6/scratchpad/cad_finger_box/preview.png"
+ },
+ "checks": {
+  "bodies": {
+   "pass": true,
+   "bad": {},
+   "parts": 5
+  },
+  "interference": {
+   "pass": true,
+   "overlaps": [],
+   "pairs_tested": 6
+  },
+  "laser": {
+   "pass": true,
+   "parts": {
+    "Side_A": {
+     "pass": true,
+     "fits_bed": true,
+     "size": [
+      8.0,
+      3.0
+     ]
+    },
+    "Side_B": {
+     "pass": true,
+     "fits_bed": true,
+     "size": [
+      8.0,
+      3.0
+     ]
+    },
+    "End_A": {
+     "pass": true,
+     "fits_bed": true,
+     "size": [
+      5.0,
+      3.0
+     ]
+    },
+    "End_B": {
+     "pass": true,
+     "fits_bed": true,
+     "size": [
+      5.0,
+      3.0
+     ]
+    },
+    "Floor": {
+     "pass": true,
+     "fits_bed": true,
+     "size": [
+      7.48,
+      5.0
+     ]
+    }
+   }
+  },
+  "cnc": {
+   "pass": true,
+   "tool_d": 0.125,
+   "parts": {}
+  },
+  "stands": {
+   "pass": true,
+   "contacts": 16,
+   "com": [
+    -0.0,
+    0.0,
+    1.1539
+   ]
+  }
+ },
+ "metrics": {
+  "parts": 5,
+  "units": "in",
+  "total_mass_g": 270.505,
+  "params": {
+   "L": 8.0,
+   "W": 5.0,
+   "H": 3.0,
+   "T": 0.25,
+   "FIT": 0.006,
+   "MOVE": 0.03,
+   "n": 5,
+   "species": "walnut",
+   "kerf": 0.006,
+   "bed_w": 36.0,
+   "bed_h": 18.0
+  },
+  "nest": {
+   "sheets": 1,
+   "utilisation": [
+    0.167
+   ],
+   "too_big": [],
+   "sheet_size": [
+    36.0,
+    18.0
+   ]
+  }
+ },
+ "seconds": 1.98
+}

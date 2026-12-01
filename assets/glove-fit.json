@@ -1,0 +1,80 @@
+{
+ "hand": {
+  "web_index_middle_y": 0.5,
+  "web_middle_ring_y": -1.0,
+  "web_ring_little_y": -10.5,
+  "knuckle_girth": 212.0,
+  "wrist_girth": 181.0,
+  "length": 190.0
+ },
+ "fingers": {
+  "index": {
+   "tip_slack_mm": 6.5,
+   "pip_glove_inner_girth_mm": 74.9,
+   "pip_hand_girth_mm": 64.4,
+   "pip_ease_mm": 10.5,
+   "dip_glove_inner_girth_mm": 71.4,
+   "dip_hand_girth_mm": 56.6,
+   "dip_ease_mm": 14.8
+  },
+  "middle": {
+   "tip_slack_mm": 5.4,
+   "pip_glove_inner_girth_mm": 77.2,
+   "pip_hand_girth_mm": 65.6,
+   "pip_ease_mm": 11.6,
+   "dip_glove_inner_girth_mm": 68.6,
+   "dip_hand_girth_mm": 57.3,
+   "dip_ease_mm": 11.3
+  },
+  "ring": {
+   "tip_slack_mm": 7.1,
+   "pip_glove_inner_girth_mm": 70.9,
+   "pip_hand_girth_mm": 61.4,
+   "pip_ease_mm": 9.5,
+   "dip_glove_inner_girth_mm": 65.2,
+   "dip_hand_girth_mm": 54.3,
+   "dip_ease_mm": 10.9
+  },
+  "little": {
+   "tip_slack_mm": 8.2,
+   "pip_glove_inner_girth_mm": 64.9,
+   "pip_hand_girth_mm": 54.3,
+   "pip_ease_mm": 10.6,
+   "dip_glove_inner_girth_mm": 62.0,
+   "dip_hand_girth_mm": 48.9,
+   "dip_ease_mm": 13.1
+  },
+  "thumb": {
+   "tip_slack_mm": 1.6,
+   "ip_glove_inner_girth_mm": 76.6,
+   "ip_hand_girth_mm": 67.2,
+   "ip_ease_mm": 9.4
+  }
+ },
+ "knuckles": {
+  "glove_inner_girth_mm": 238.6,
+  "hand_girth_mm": 212.0,
+  "ease_mm": 26.6
+ },
+ "wrist_seam": {
+  "glove_inner_girth_mm": 246.0,
+  "hand_girth_mm": 181.0,
+  "ease_mm": 65.0
+ },
+ "donning": {
+  "opening_inner_girth_mm": 246.0,
+  "hand_knuckle_girth_mm": 212.0,
+  "hand_with_thumb_folded_mm_est": 242.2,
+  "passes": true,
+  "short_by_mm": 0.0
+ },
+ "strain_by_piece_p95_pct": {
+  "PALM": 5.67,
+  "BACK": 5.6,
+  "FOURCHETTE 1": 14.8,
+  "FOURCHETTE 2": 12.95,
+  "FOURCHETTE 3": 16.5,
+  "CUFF PALM SIDE": 2.22,
+  "CUFF BACK SIDE": 2.3
+ }
+}
