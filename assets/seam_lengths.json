@@ -1,0 +1,103 @@
+{
+ "seams": [
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "len_a_mm": 188.9,
+   "len_b_mm": 188.9,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "len_a_mm": 18.0,
+   "len_b_mm": 18.0,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "len_a_mm": 19.6,
+   "len_b_mm": 19.6,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "len_a_mm": 338.7,
+   "len_b_mm": 338.7,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 1",
+   "len_a_mm": 182.6,
+   "len_b_mm": 184.2,
+   "diff_pct": 0.86
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 1",
+   "len_a_mm": 182.6,
+   "len_b_mm": 184.2,
+   "diff_pct": 0.86
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 2",
+   "len_a_mm": 187.6,
+   "len_b_mm": 189.2,
+   "diff_pct": 0.82
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 2",
+   "len_a_mm": 187.6,
+   "len_b_mm": 189.2,
+   "diff_pct": 0.82
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 3",
+   "len_a_mm": 175.3,
+   "len_b_mm": 176.6,
+   "diff_pct": 0.72
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 3",
+   "len_a_mm": 175.3,
+   "len_b_mm": 176.6,
+   "diff_pct": 0.72
+  },
+  {
+   "a": "PALM",
+   "b": "CUFF PALM SIDE",
+   "len_a_mm": 126.0,
+   "len_b_mm": 126.0,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "BACK",
+   "b": "CUFF BACK SIDE",
+   "len_a_mm": 126.0,
+   "len_b_mm": 126.0,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "CUFF PALM SIDE",
+   "b": "CUFF BACK SIDE",
+   "len_a_mm": 90.4,
+   "len_b_mm": 90.4,
+   "diff_pct": 0.0
+  },
+  {
+   "a": "CUFF PALM SIDE",
+   "b": "CUFF BACK SIDE",
+   "len_a_mm": 90.4,
+   "len_b_mm": 90.4,
+   "diff_pct": 0.0
+  }
+ ],
+ "worst_diff_pct": 0.86
+}
