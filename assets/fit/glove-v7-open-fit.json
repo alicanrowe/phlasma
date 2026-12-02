@@ -1,0 +1,175 @@
+{
+ "ease_bands": {
+  "pass": false,
+  "rows": [
+   {
+    "section": "knuckles",
+    "ease_mm": 13.4,
+    "band_mm": [
+     8.0,
+     24.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "index pip",
+    "ease_mm": 6.4,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "index dip",
+    "ease_mm": 8.0,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "middle pip",
+    "ease_mm": 11.6,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "middle dip",
+    "ease_mm": 8.2,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "ring pip",
+    "ease_mm": 10.1,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "ring dip",
+    "ease_mm": 6.4,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "little pip",
+    "ease_mm": 7.1,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "little dip",
+    "ease_mm": 6.9,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "thumb ip",
+    "ease_mm": 7.7,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "wrist",
+    "ease_mm": 61.9,
+    "band_mm": [
+     10.0,
+     28.0
+    ],
+    "pass": false
+   }
+  ]
+ },
+ "donning": {
+  "pass": true,
+  "open_mm": 242.9,
+  "need_mm": 242.0
+ },
+ "orphan_holes": {
+  "pass": true,
+  "count": 0,
+  "orphans": []
+ },
+ "run_checks": {
+  "seams_closed": true,
+  "no_penetration": true,
+  "stretch": true,
+  "clipping": true
+ },
+ "hump": {
+  "solved": {
+   "pass": false,
+   "max_excess_mm": 2.18,
+   "verts_over": 5,
+   "thresh_mm": 2.0,
+   "gap_mm_p50": 1.16,
+   "gap_mm_p95": 12.55,
+   "gap_mm_max": 24.62,
+   "over_at_mm": [
+    [
+     119,
+     -140,
+     -8,
+     2.18
+    ],
+    [
+     119,
+     -142,
+     -7,
+     2.15
+    ],
+    [
+     119,
+     -145,
+     -7,
+     2.06
+    ],
+    [
+     119,
+     -146,
+     -7,
+     2.03
+    ],
+    [
+     119,
+     -139,
+     -8,
+     2.0
+    ]
+   ]
+  },
+  "rendered": {
+   "pass": true,
+   "max_excess_mm": 1.2,
+   "verts_over": 0,
+   "thresh_mm": 2.0,
+   "gap_mm_p50": 1.23,
+   "gap_mm_p95": 12.06,
+   "gap_mm_max": 22.6,
+   "over_at_mm": []
+  }
+ }
+}
