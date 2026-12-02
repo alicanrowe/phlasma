@@ -1,0 +1,272 @@
+{
+ "module": "garment",
+ "verb": "glove",
+ "job_hash": "739985a55cfc",
+ "host": "alicanserver",
+ "started": "2026-12-02T14:45:02+0000",
+ "opts": {
+  "render": false,
+  "device": "cuda"
+ },
+ "status": "ok",
+ "outputs": {
+  "state": "glove_state.npz",
+  "fit": "fit.json",
+  "items": "items.pkl"
+ },
+ "checks": {
+  "seams_closed": {
+   "pass": true,
+   "p95_mm": 0.2,
+   "max_mm": 1.93
+  },
+  "no_penetration": {
+   "pass": true,
+   "pct": 0.0,
+   "max_mm": 0.0
+  },
+  "stretch": {
+   "pass": true,
+   "p95_pct": 1.9,
+   "max_pct": 41.02
+  },
+  "clipping": {
+   "pass": true,
+   "tol_mm": 0.5,
+   "leather_in_form": {
+    "worst_mm": 0.007,
+    "points_over_tol": 0,
+    "points": 94765
+   },
+   "leather_in_leather": {
+    "worst_overlap_mm": 0.0,
+    "pairs_over_tol": 0
+   }
+  }
+ },
+ "fit": {
+  "hand": {
+   "web_index_middle_y": 0.5,
+   "web_middle_ring_y": -1.0,
+   "web_ring_little_y": -10.5,
+   "knuckle_girth": 212.0,
+   "wrist_girth": 181.0,
+   "length": 190.0
+  },
+  "fingers": {
+   "index": {
+    "tip_slack_mm": 7.2,
+    "pip_glove_inner_girth_mm": 75.2,
+    "pip_hand_girth_mm": 64.4,
+    "pip_ease_mm": 10.8,
+    "dip_glove_inner_girth_mm": 71.4,
+    "dip_hand_girth_mm": 56.6,
+    "dip_ease_mm": 14.8
+   },
+   "middle": {
+    "tip_slack_mm": 5.8,
+    "pip_glove_inner_girth_mm": 76.4,
+    "pip_hand_girth_mm": 65.6,
+    "pip_ease_mm": 10.8,
+    "dip_glove_inner_girth_mm": 68.8,
+    "dip_hand_girth_mm": 57.3,
+    "dip_ease_mm": 11.5
+   },
+   "ring": {
+    "tip_slack_mm": 7.5,
+    "pip_glove_inner_girth_mm": 70.9,
+    "pip_hand_girth_mm": 61.4,
+    "pip_ease_mm": 9.5,
+    "dip_glove_inner_girth_mm": 65.2,
+    "dip_hand_girth_mm": 54.3,
+    "dip_ease_mm": 10.9
+   },
+   "little": {
+    "tip_slack_mm": 6.2,
+    "pip_glove_inner_girth_mm": 65.0,
+    "pip_hand_girth_mm": 54.3,
+    "pip_ease_mm": 10.7,
+    "dip_glove_inner_girth_mm": 61.4,
+    "dip_hand_girth_mm": 48.9,
+    "dip_ease_mm": 12.5
+   },
+   "thumb": {
+    "tip_slack_mm": 6.4,
+    "ip_glove_inner_girth_mm": 75.7,
+    "ip_hand_girth_mm": 67.2,
+    "ip_ease_mm": 8.5
+   }
+  },
+  "knuckles": {
+   "glove_inner_girth_mm": 238.3,
+   "hand_girth_mm": 212.0,
+   "ease_mm": 26.3
+  },
+  "wrist_seam": {
+   "glove_inner_girth_mm": 246.9,
+   "hand_girth_mm": 181.0,
+   "ease_mm": 65.9
+  },
+  "donning": {
+   "opening_inner_girth_mm": 246.9,
+   "hand_knuckle_girth_mm": 212.0,
+   "hand_with_thumb_folded_mm_est": 242.2,
+   "passes": true,
+   "short_by_mm": 0.0
+  },
+  "strain_by_piece_p95_pct": {
+   "PALM": 6.61,
+   "BACK": 6.22,
+   "FOURCHETTE 1": 13.99,
+   "FOURCHETTE 2": 13.36,
+   "FOURCHETTE 3": 22.27,
+   "CUFF PALM SIDE": 2.46,
+   "CUFF BACK SIDE": 2.69
+  }
+ },
+ "metrics": {
+  "seconds": {
+   "mesh": 0.05,
+   "hand": 7.75,
+   "simulate": 6.7
+  },
+  "particles": 32395,
+  "triangles": 62370,
+  "seam_pairs": 1150,
+  "device": "cuda",
+  "steps": 2879,
+  "ridge_quads": 1852,
+  "stitches": 1185,
+  "holes": 1156,
+  "engrave_tris": 0
+ },
+ "seams": [
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "La_mm": 188.9,
+   "Lb_mm": 188.9,
+   "kind": "outseam",
+   "na": 95,
+   "nb": 95
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "La_mm": 18.0,
+   "Lb_mm": 18.0,
+   "kind": "outseam",
+   "na": 10,
+   "nb": 10
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "La_mm": 19.6,
+   "Lb_mm": 19.6,
+   "kind": "outseam",
+   "na": 11,
+   "nb": 11
+  },
+  {
+   "a": "PALM",
+   "b": "BACK",
+   "La_mm": 338.7,
+   "Lb_mm": 338.7,
+   "kind": "outseam",
+   "na": 170,
+   "nb": 170
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 1",
+   "La_mm": 182.6,
+   "Lb_mm": 184.2,
+   "kind": "outseam",
+   "na": 94,
+   "nb": 93
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 1",
+   "La_mm": 182.6,
+   "Lb_mm": 184.2,
+   "kind": "outseam",
+   "na": 94,
+   "nb": 93
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 2",
+   "La_mm": 187.6,
+   "Lb_mm": 189.2,
+   "kind": "outseam",
+   "na": 97,
+   "nb": 96
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 2",
+   "La_mm": 187.6,
+   "Lb_mm": 189.2,
+   "kind": "outseam",
+   "na": 97,
+   "nb": 96
+  },
+  {
+   "a": "PALM",
+   "b": "FOURCHETTE 3",
+   "La_mm": 175.3,
+   "Lb_mm": 176.6,
+   "kind": "outseam",
+   "na": 91,
+   "nb": 89
+  },
+  {
+   "a": "BACK",
+   "b": "FOURCHETTE 3",
+   "La_mm": 175.3,
+   "Lb_mm": 176.6,
+   "kind": "outseam",
+   "na": 91,
+   "nb": 89
+  },
+  {
+   "a": "PALM",
+   "b": "CUFF PALM SIDE",
+   "La_mm": 206.6,
+   "Lb_mm": 206.6,
+   "kind": "dovetail",
+   "na": 104,
+   "nb": 104
+  },
+  {
+   "a": "BACK",
+   "b": "CUFF BACK SIDE",
+   "La_mm": 206.6,
+   "Lb_mm": 206.6,
+   "kind": "dovetail",
+   "na": 104,
+   "nb": 104
+  },
+  {
+   "a": "CUFF PALM SIDE",
+   "b": "CUFF BACK SIDE",
+   "La_mm": 90.4,
+   "Lb_mm": 90.4,
+   "kind": "outseam",
+   "na": 46,
+   "nb": 46
+  },
+  {
+   "a": "CUFF PALM SIDE",
+   "b": "CUFF BACK SIDE",
+   "La_mm": 90.4,
+   "Lb_mm": 90.4,
+   "kind": "outseam",
+   "na": 46,
+   "nb": 46
+  }
+ ],
+ "seconds": 19.5
+}

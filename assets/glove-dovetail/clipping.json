@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "tol_mm": 0.5,
+ "leather_in_form": {
+  "worst_mm": 0.007,
+  "points_over_tol": 0,
+  "points": 94765
+ },
+ "leather_in_leather": {
+  "worst_overlap_mm": 0.0,
+  "pairs_over_tol": 0
+ }
+}
