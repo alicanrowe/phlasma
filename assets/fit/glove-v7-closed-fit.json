@@ -1,0 +1,144 @@
+{
+ "ease_bands": {
+  "pass": true,
+  "rows": [
+   {
+    "section": "knuckles",
+    "ease_mm": 12.7,
+    "band_mm": [
+     8.0,
+     24.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "index pip",
+    "ease_mm": 7.0,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "index dip",
+    "ease_mm": 7.5,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "middle pip",
+    "ease_mm": 11.6,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "middle dip",
+    "ease_mm": 8.2,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "ring pip",
+    "ease_mm": 9.8,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "ring dip",
+    "ease_mm": 6.6,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "little pip",
+    "ease_mm": 7.0,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "little dip",
+    "ease_mm": 6.6,
+    "band_mm": [
+     2.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "thumb ip",
+    "ease_mm": 7.6,
+    "band_mm": [
+     3.0,
+     12.0
+    ],
+    "pass": true
+   },
+   {
+    "section": "wrist",
+    "ease_mm": 23.6,
+    "band_mm": [
+     10.0,
+     28.0
+    ],
+    "pass": true
+   }
+  ]
+ },
+ "donning": {
+  "pass": false,
+  "open_mm": 204.6,
+  "need_mm": 242.0
+ },
+ "orphan_holes": {
+  "pass": true,
+  "count": 0,
+  "orphans": []
+ },
+ "run_checks": {
+  "seams_closed": true,
+  "no_penetration": true,
+  "stretch": true,
+  "clipping": true
+ },
+ "hump": {
+  "solved": {
+   "pass": true,
+   "max_excess_mm": 1.74,
+   "verts_over": 0,
+   "thresh_mm": 2.0,
+   "gap_mm_p50": 0.73,
+   "gap_mm_p95": 5.28,
+   "gap_mm_max": 13.14,
+   "over_at_mm": []
+  },
+  "rendered": {
+   "pass": true,
+   "max_excess_mm": 0.97,
+   "verts_over": 0,
+   "thresh_mm": 2.0,
+   "gap_mm_p50": 0.93,
+   "gap_mm_p95": 4.71,
+   "gap_mm_max": 11.33,
+   "over_at_mm": []
+  }
+ }
+}
