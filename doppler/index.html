@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Doppler Verify</title>
+<style>
+:root{--bg:#000;--fg:#eee;--mut:#8a8a8a;--line:#2e2e2e;--ok:#6fd08c;--bad:#e5736b;--warn:#e0b04c;--panel:#0d0d0d}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;max-width:780px;margin:0 auto;padding:32px 16px}
+h1{font-weight:500;margin:0 0 6px}p{color:var(--mut);margin:0 0 14px}.note{border:1px solid var(--line);padding:12px;border-radius:6px;background:var(--panel);color:var(--fg);font-size:14px}
+label{display:block;margin:16px 0 4px;color:var(--mut);font-size:13px}
+input{width:100%;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:9px;border-radius:4px;font:inherit}
+button{margin-top:20px;background:var(--fg);color:#000;border:0;padding:11px 20px;border-radius:4px;font:inherit;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+canvas{width:100%;height:auto;border:1px solid var(--line);background:#050505;margin-top:12px}.v{font-size:20px;margin-top:24px}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;font-size:13px}small{color:var(--mut)}
+</style>
+<h1>Doppler Verify</h1>
+<p>Does the aircraft sound in a video fit a flight that was overhead at the place and time claimed for it? It checks a stated claim. It does not find anyone.</p>
+<div class=note>Prototype. Tested so far only on synthetic audio. Everything runs in your browser; the file is not uploaded. Left or right of the flight path cannot be told apart, and position along the path trades off against video clock error.</div>
+<label>Video or audio file</label><input type=file id=media accept="video/*,audio/*">
+<div class=row><div><label>Claimed latitude</label><input id=lat inputmode=decimal placeholder="40.7128"></div>
+<div><label>Claimed longitude</label><input id=lon inputmode=decimal placeholder="-74.0060"></div></div>
+<label>Claimed start time (UTC, ISO or epoch seconds)</label><input id=t0 placeholder="2026-12-02T14:03:00Z">
+<label>Flight track CSV: time,lat,lon,alt_m,id (from OpenSky or ADS-B Exchange history)</label><input type=file id=track accept=".csv,text/csv">
+<button id=go>Check claim</button><div id=out></div>
+<script type=module>
+import {analyze} from './core.js';
+const $=id=>document.getElementById(id);
+async function pcm(file){
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const buf=await ac.decodeAudioData(await file.arrayBuffer());
+  const secs=Math.min(buf.duration,90), off=new OfflineAudioContext(1,Math.floor(secs*8000),8000);
+  const s=off.createBufferSource(); s.buffer=buf; s.connect(off.destination); s.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+$('go').onclick=async()=>{
+  const o=$('out'); o.textContent='Analysing…';
+  try{
+    const mf=$('media').files[0],tf=$('track').files[0]; if(!mf||!tf) throw new Error('Choose a media file and a track CSV.');
+    const t0v=$('t0').value.trim(); const t0=Number.isFinite(+t0v)&&t0v?+t0v:Date.parse(t0v)/1000;
+    if(!Number.isFinite(t0)) throw new Error('Start time not understood.');
+    const x=await pcm(mf), r=analyze(x,8000,await tf.text(),+$('lat').value,+$('lon').value,t0);
+    const col={consistent:'--ok',consistent_but_clock_off:'--warn',inconsistent:'--bad',insufficient_tone:'--warn'}[r.verdict];
+    const lab={consistent:'Consistent with the claim',consistent_but_clock_off:'Fits, but only with the video clock shifted more than 10 s',inconsistent:'Inconsistent: no aircraft fits at this place and time',insufficient_tone:'No usable aircraft tone found in the audio'}[r.verdict];
+    o.innerHTML=`<div class=v style="color:var(${col})">${lab}</div><canvas id=c width=1400 height=520></canvas>
+    <table><tr><th>Aircraft<th>Residual Hz<th>Closest m<th>Clock offset s</tr>${r.fits.map(f=>`<tr><td>${f.aircraft.replace(/[<&]/g,'')}<td>${f.rms_hz.toFixed(1)}<td>${f.closest_m.toFixed(0)}<td>${f.clock_offset_s}</tr>`).join('')}</table>
+    <small>Pass threshold ${r.noise_threshold_hz.toFixed(1)} Hz. Tone swing ${r.observed_swing_hz.toFixed(1)} Hz.</small>`;
+    const c=$('c').getContext('2d'),W=1400,H=520,t=r.t,f=r.f,fit=r.fits[0]?r.fits[0].fit:[],all=f.concat(fit);
+    const lo=Math.min(...all),hi=Math.max(...all),sx=v=>40+(v-t[0])/(t[t.length-1]-t[0])*(W-60),sy=v=>H-30-(v-lo)/((hi-lo)||1)*(H-60);
+    const line=(a,s)=>{c.beginPath();a.forEach((y,i)=>i?c.lineTo(sx(t[i]),sy(y)):c.moveTo(sx(t[i]),sy(y)));c.strokeStyle=s;c.lineWidth=3;c.stroke()};
+    line(f,'#eee'); if(fit.length) line(fit,'#6fd08c');
+    c.fillStyle='#888';c.font='22px system-ui';c.fillText('white: tone heard   green: best-fit flight',50,26);
+  }catch(e){o.textContent='Error: '+e.message}
+};
+</script></html>
