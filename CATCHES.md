@@ -1,6 +1,6 @@
 # Catches log
 
-Every time PHLASMA, a person or a vendor finds something wrong with a design, add one entry to `catches.json`. The Investors page (`/investors/#catches`) draws the list from that file, so nothing else needs editing.
+Every time PHLASMA, a person or a vendor finds something wrong with a design, add one entry to `catches.json`. The Timeline page (URL still /investors/) (`/investors/#catches`) draws the list from that file, so nothing else needs editing.
 
 Add the entry at the top of `entries` (newest first). Fields:
 
