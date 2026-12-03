@@ -52,7 +52,7 @@
       "items": [
         {
           "name": "NVIDIA Warp",
-          "use": "GPU kernels for the cloth solver and path tracer, with a CPU fallback.",
+          "use": "GPU kernels for the cloth solver and path tracer, with a CPU fallback; exact gradients for closing pattern seams before simulation.",
           "licence": "Apache-2.0",
           "url": "https://github.com/NVIDIA/warp"
         },
@@ -112,13 +112,13 @@
         },
         {
           "name": "scikit-fem",
-          "use": "Finite-element solver for the Stinger stress analysis.",
+          "use": "Finite-element solver for the Stinger stress analysis and for topology optimisation of brackets.",
           "licence": "BSD-3-Clause",
           "url": "https://github.com/kinnala/scikit-fem"
         },
         {
           "name": "PyAMG",
-          "use": "Algebraic multigrid solver for the stress analysis.",
+          "use": "Algebraic multigrid solver for the stress analysis and topology optimisation.",
           "licence": "MIT",
           "url": "https://github.com/pyamg/pyamg"
         }
@@ -235,6 +235,24 @@
       "use": "The constraint model of the cloth solver.",
       "authors": "Miles Macklin, Matthias Müller, Nuttapong Chentanez",
       "year": "2016"
+    },
+    {
+      "name": "Least Squares Conformal Maps for Automatic Texture Atlas Generation",
+      "use": "First flattening of each target panel into a flat pattern piece.",
+      "authors": "Bruno Lévy, Sylvain Petitjean, Nicolas Ray, Jérome Maillot",
+      "year": "2002"
+    },
+    {
+      "name": "A Local/Global Approach to Mesh Parameterization (ARAP)",
+      "use": "Spreads the unavoidable stretch evenly when a panel is flattened.",
+      "authors": "Ligang Liu, Lei Zhang, Yin Xu, Craig Gotsman, Steven J. Gortler",
+      "year": "2008"
+    },
+    {
+      "name": "Topology optimization by distribution of isotropic material (SIMP), and the optimality-criteria update",
+      "use": "Grows a bracket from the load path instead of drawing it and checking it.",
+      "authors": "Martin P. Bendsøe; Ole Sigmund (A 99 line topology optimization code written in Matlab, 2001)",
+      "year": "1989 / 2001"
     }
   ],
   "pending": "Being added once confirmed: the exact Qwen model and its licence, and MakeHuman as a test body. They are not listed as used until their licences and use are confirmed."
