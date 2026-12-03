@@ -194,3 +194,4 @@ details.more{margin-top:24px}details.more summary{cursor:pointer;color:var(--mut
 .credit-name{color:var(--paper);border-bottom:0}.credit-name:hover{color:var(--accent)}.credit-use{color:var(--muted)}.credit-lic{font:12px monospace;letter-spacing:.4px;color:var(--accent)}
 .credit-note{color:var(--muted);font-size:14px;max-width:70ch;margin-top:24px}footer a{border-bottom:1px solid var(--line)}
 @media(max-width:700px){.credit{grid-template-columns:1fr}}
+.garment-copy p{font-size:19px;line-height:1.45;color:var(--paper);max-width:46ch;margin:0 0 18px}.garment-copy p:first-child{font-size:22px}
