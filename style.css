@@ -142,3 +142,4 @@ header.glass-bar{margin:0;padding:0 4.5%}
 @media(max-width:850px){.section-heading{grid-template-columns:1fr}.section-heading>p{grid-column:1}}
 @media(max-width:560px){header.glass-bar{padding:0 6%}}
 .lab-top{background:var(--glass-solid)}
+@media(max-width:560px){header.glass-bar{gap:14px}}
