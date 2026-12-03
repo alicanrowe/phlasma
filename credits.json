@@ -117,12 +117,6 @@
           "url": "https://github.com/kinnala/scikit-fem"
         },
         {
-          "name": "Gmsh",
-          "use": "Meshes parts for the stress analysis. Run as a separate tool.",
-          "licence": "GPL-2.0-or-later",
-          "url": "https://gmsh.info"
-        },
-        {
           "name": "PyAMG",
           "use": "Algebraic multigrid solver for the stress analysis.",
           "licence": "MIT",
