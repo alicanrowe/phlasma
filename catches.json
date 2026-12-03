@@ -7,16 +7,16 @@
       "date_label": "3 Dec 2026",
       "project": "Stinger",
       "mechanism": "Tilt yoke cross beam",
-      "status": "Fix tested in analysis, not yet in the design",
+      "status": "Fixed in the design. Calculated only, nothing built",
       "found_by": "Stress solver",
-      "wrong": "The yoke cross beam twists. Under load including weight, the drum end of the arms moves about 1.06 mm and the arms tilt 0.18° and 0.23°. The working force alone gives 0.14° against a 0.05° budget.",
-      "changed": "A full-height beam brings this to 0.09 mm and 0.01° and 0.02°, with the working force at 0.018°. It adds 0.8 kg and needs a new quote. The design has not been changed yet.",
-      "basis": "Calculated. Linear analysis with the joints assumed rigid, so the real twist is worse. Nothing built or measured.",
+      "wrong": "The narrow strip joining the two arms twisted. Under load including weight, the arms moved 1.07 mm and tilted 0.23°. The sharpening force alone tilted them 0.14° against a 0.05° budget. The joints were assumed solid, so the real twist would be worse.",
+      "changed": "A full-height beam, which adds 0.8 kg. Movement drops to 0.09 mm and tilt to 0.022°, with the sharpening force alone at 0.018°.",
+      "basis": "Calculated. Stress analysis of the CAD with the joints assumed rigid. Nothing built or measured.",
       "images": [
         {
           "src": "/assets/catches/yoke-before.jpg",
           "alt": "Yoke before: the arms coloured by deflection, red at the drum end",
-          "caption": "Before: thin cross beam. Red is about 1 mm."
+          "caption": "Before: narrow strip. Red is about 1 mm."
         },
         {
           "src": "/assets/catches/yoke-after.jpg",
@@ -31,11 +31,15 @@
       "date_label": "3 Dec 2026",
       "project": "Stinger",
       "mechanism": "Structural plates",
-      "status": "Open, fix in progress",
+      "status": "Fixed in the design. Calculated only, nothing built",
       "found_by": "Assembly check",
-      "wrong": "The structural plates have no screw holes. 34 of the 39 touching pairs have nothing holding them together in the model.",
-      "changed": "Adding the fasteners is in progress. This is not fixed.",
-      "basis": "Calculated from the CAD. Nothing built."
+      "wrong": "The structural plates had no screw holes. 34 of the 39 places where parts touch had nothing holding them together.",
+      "changed": "Screws were added. After the change, 0 of 38 joints are unheld. A collision sweep over 38 poses finds 0 clashes, and the thin-wall and motor checks pass.",
+      "basis": "Calculated from the CAD. Nothing built.",
+      "link": {
+        "href": "/results/heat-maps/",
+        "label": "See the joints map"
+      }
     },
     {
       "id": "stinger-placeholder-clearance",

@@ -33,6 +33,17 @@ ul{padding-left:18px;max-width:62ch}
 <p class="mute">Everything here is calculated from the CAD files. Nothing has been built or measured yet.</p>
 </header>
 
+<section><h2>Parts with nothing holding them</h2>
+<p>The earlier design looked connected, but many flat plates had no screw holes at all. Each dot is a place where two parts touch. Red means nothing holds them.</p>
+<div class="pair"><div><div class="tag">Before</div><canvas class="gl" id="jb" role="img" aria-label="Joints before"></canvas><div class="val" id="jbt"></div></div><div><div class="tag">After</div><canvas class="gl" id="ja" role="img" aria-label="Joints after"></canvas><div class="val" id="jat"></div></div></div></section>
+
+<section><h2>The arms that twisted</h2>
+<p>Two arms hold the drum. A stress analysis showed the strip of plate joining them twisted, so the drum tilted under its own weight and the sharpening force. A taller beam fixed it. Both pictures use one colour scale.</p>
+<div class="scale" data-s="move"></div>
+<div class="pair"><div><div class="tag">Before</div><canvas class="gl" id="yb" role="img" aria-label="Yoke bending before"></canvas></div><div><div class="tag">After</div><canvas class="gl" id="ya" role="img" aria-label="Yoke bending after"></canvas></div></div>
+<div class="scroll"><table id="yt"></table></div>
+<p class="mute" style="margin-top:10px">Calculated with joints treated as solid, so real parts will move somewhat more. The change adds about 0.8 kg.</p></section>
+
 <section><h2>Metal too thin to cut</h2>
 <p>A laser-cut web between two holes needs to be at least half as thick as the sheet, or 1 mm. The ring marks the thinnest spot on each part.</p>
 <div class="scale" data-s="ratio"></div><div class="walls" id="walls"></div>
@@ -58,7 +69,7 @@ ul{padding-left:18px;max-width:62ch}
 <p id="clt" class="val"></p></section>
 
 <section><h2>Not mapped yet</h2>
-<ul><li>Bending and stress in the parts. No stress analysis has been run on Stinger.</li><li>How the drum motor's load changes through one turn. It is checked as a single worst number.</li><li>Real friction, backlash, heat and sharpness. These need the bench tests.</li></ul></section>
+<ul><li>Bending of parts other than the two drum arms and their beam, and long-term fatigue.</li><li>How the drum motor's load changes through one turn. It is checked as a single worst number.</li><li>Real friction, backlash, heat and sharpness. These need the bench tests.</li></ul></section>
 </main>
 <script>
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -67,7 +78,8 @@ const long=h=>h.length==4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h;
 const col=n=>rgb(long(css(n)));
 // scales: ratio = value / required (1 = pass line, hard step there); gap = mm
 const SC={ratio:{stops:[[0,'--h0'],[.5,'--h1'],[.999,'--h2'],[1,'--h3'],[1.6,'--h4'],[3,'--h5']],max:2,ticks:['0','half','required','1.5×','2× or more']},
-          gap:{stops:[[0,'--h0'],[1,'--h1'],[3,'--h2'],[8,'--h3'],[20,'--h4'],[40,'--h5']],max:40,ticks:['touching','10 mm','20 mm','30 mm','40 mm or more']}};
+          gap:{stops:[[0,'--h0'],[1,'--h1'],[3,'--h2'],[8,'--h3'],[20,'--h4'],[40,'--h5']],max:40,ticks:['touching','10 mm','20 mm','30 mm','40 mm or more']},
+          move:{stops:[[0,'--h5'],[.27,'--h4'],[.48,'--h3'],[.7,'--h2'],[.88,'--h1'],[1.07,'--h0']],max:1.07,ticks:['0','0.27 mm','0.54 mm','0.8 mm','1.07 mm']}};
 function heat(kind,x){const s=SC[kind].stops;if(x<=s[0][0])return col(s[0][1]);for(let i=1;i<s.length;i++)if(x<=s[i][0]){const a=s[i-1],b=s[i],t=(x-a[0])/(b[0]-a[0]),p=col(a[1]),q=col(b[1]);return p.map((v,k)=>v+(q[k]-v)*t)}return col(s[s.length-1][1])}
 const hx=c=>`rgb(${c.map(v=>Math.round(v*255))})`;
 for(const el of document.querySelectorAll('[data-s]')){const k=el.dataset.s,s=SC[k],g=[];for(let i=0;i<=80;i++)g.push(hx(heat(k,s.max*i/80))+' '+(i/.8)+'%');el.innerHTML=`<div class="bar" style="background:linear-gradient(90deg,${g})"></div><div class="ticks">${s.ticks.map(t=>`<span>${t}</span>`).join('')}</div>`}
@@ -113,6 +125,21 @@ Promise.all([get('motors.json'),get('machine_before.json'),get('machine_after.js
  all.forEach(v=>v.frame());addEventListener('resize',()=>all.forEach(v=>v.draw()));
  const cell=x=>`<span class="dot" style="background:${hx(heat('ratio',x/2))}"></span>${x.toFixed(2)}×`;
  document.getElementById('mt').innerHTML='<tr><th>Times what it needs (target 2)</th><th>Before</th><th>After</th></tr>'+Object.entries(NAMES).map(([k,n])=>`<tr><td>${n}</td><td>${cell(M.before[k].margin)}</td><td>${cell(M.after[k].margin)}</td></tr>`).join('')}).catch(e=>fail('mt',e));
+
+// small octahedra as joint markers
+function dots(list,held){const v=[],f=[];for(const j of list.filter(j=>j.held===held)){const n=v.length/3,[x,y,z]=j.at,r=9;for(const d of [[r,0,0],[-r,0,0],[0,r,0],[0,-r,0],[0,0,r],[0,0,-r]])v.push((x+d[0])*20,(y+d[1])*20,(z+d[2])*20);for(const t of [[0,2,4],[2,1,4],[1,3,4],[3,0,4],[2,0,5],[1,2,5],[3,1,5],[0,3,5]])f.push(...t.map(i=>i+n))}
+ const e=a=>btoa(String.fromCharCode(...new Uint8Array(a.buffer)));return f.length?{v:e(new Int16Array(v)),f:e(new Uint32Array(f))}:null}
+Promise.all([get('joints.json'),get('machine_before.json'),get('machine_after.json')]).then(([J,b,a])=>{const cam={az:.7,el:.42,zoom:1},all=[];
+ for(const [id,mesh,side] of [['jb',b,'before'],['ja',a,'after']]){const cv=document.getElementById(id),v=viewer(cv,cam);if(!v)continue;
+  const no=dots(J[side],false),yes=dots(J[side],true);if(no)v.add(no,col('--h0'),1);if(yes)v.add(yes,col('--h3'),1);v.add(mesh.rest,col('--ghost'),.14);all.push(v);orbit(cv,cam,all);
+  const n=J[side].filter(j=>!j.held).length;document.getElementById(id+'t').textContent=`${n} of ${J[side].length} joints had nothing holding them.`.replace('had',side==='after'?'have':'had')}
+ all.forEach(v=>v.frame());addEventListener('resize',()=>all.forEach(v=>v.draw()))}).catch(e=>fail('jb',e));
+
+get('yoke.json').then(Y=>{const cam={az:.66,el:.42,zoom:1},all=[];for(const [id,side] of [['yb','before'],['ya','after']]){const cv=document.getElementById(id),v=viewer(cv,cam);if(!v)continue;
+  const m=Y[side],mv=new Float32Array(bytes(m.move).buffer);v.add(m,null,1,j=>heat('move',mv[j]));all.push(v);orbit(cv,cam,all)}
+ all.forEach(v=>v.frame());addEventListener('resize',()=>all.forEach(v=>v.draw()));
+ const N=Y.numbers,row=(l,a,b)=>`<tr><td>${l}</td><td>${a}</td><td>${b}</td></tr>`,deg=r=>Math.max(Math.abs(r.drive_deg),Math.abs(r.idle_deg)).toFixed(3)+'°';
+ document.getElementById('yt').innerHTML='<tr><th>What moves</th><th>Before</th><th>After</th></tr>'+row('Furthest point, under weight and force',N['r11 full'].max_move_mm.toFixed(2)+' mm',N['r12 full'].max_move_mm.toFixed(2)+' mm')+row('Arm tilt, under weight and force',deg(N['r11 full']),deg(N['r12 full']))+row('Arm tilt from the sharpening force alone (budget 0.05°)',deg(N['r11 push']),deg(N['r12 push']))}).catch(e=>fail('yt',e));
 
 get('tilt.json').then(T=>{const modes={hone:'Honing',micro:'Fine edge',back:'Back',flatten:'Flattening'},host=document.getElementById('tg'),order=T.before.subsets.map((s,i)=>i).sort((i,j)=>T.before.subsets[i].length-T.before.subsets[j].length);const sum={};
  for(const side of ['before','after']){const d=T[side];host.insertAdjacentHTML('beforeend',`<div class="tag" style="margin-bottom:6px">${side}</div><div class="grid"></div>`);const g=host.lastChild;let n=0,w=0;
