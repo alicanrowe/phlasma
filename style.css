@@ -133,3 +133,12 @@
 @media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow-node:not(:last-child)::after{display:none}.flow-loop{display:none}.invest-grid,.care ul,.lesson-grid,.charts{grid-template-columns:1fr}.log::before{left:5px}.log-e{grid-template-columns:22px 1fr}.log-d{grid-column:2;grid-row:1}.log-dot{grid-column:1;grid-row:1}.log-e>div{grid-column:2}}
 @media(max-width:560px){.flow{grid-template-columns:1fr}.crow{grid-template-columns:64px 1fr 70px;gap:8px}.lesson-body{padding:18px}}
 @media(max-width:700px){nav .nx{display:none}}
+
+/* glass + motion layer (shared with alicanrowe.com: assets/glass.css, assets/motion.js). Eyebrow labels removed. */
+header.glass-bar{margin:0;padding:0 4.5%}
+.section-heading{grid-template-columns:2fr 1.25fr}
+.section-heading>h2,.section-heading>h3{grid-column:1}
+.section-heading>p{grid-column:2}
+@media(max-width:850px){.section-heading{grid-template-columns:1fr}.section-heading>p{grid-column:1}}
+@media(max-width:560px){header.glass-bar{padding:0 6%}}
+.lab-top{background:var(--glass-solid)}
