@@ -82,9 +82,9 @@
         },
         {
           "name": "Triangle (Python wrapper)",
-          "use": "2D meshing for cloth panels. The wrapper is LGPL-3.0; the underlying Triangle mesher carries its own terms, see the project page.",
-          "licence": "LGPL-3.0 (wrapper)",
-          "url": "https://rufat.be/triangle"
+          "use": "2D meshing for cloth panels. The Python wrapper is LGPL-3.0. Triangle itself, by Jonathan Shewchuk, is free to use but its author says it may not be sold or included in commercial products without a licence.",
+          "licence": "LGPL-3.0 (wrapper). Triangle: author's own terms",
+          "url": "https://www.cs.cmu.edu/~quake/triangle.html"
         },
         {
           "name": "Shapely",
