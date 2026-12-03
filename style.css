@@ -178,3 +178,4 @@ nav a[aria-current=page]{color:var(--accent)}
 @media(max-width:850px){.turn img{max-height:none}}
 .mold-preview{background:#000;border:1px solid var(--line)}.mold-preview img{filter:invert(1)}.mold-preview figcaption{color:var(--muted)}
 details.more{margin-top:24px}details.more summary{cursor:pointer;color:var(--muted);font-size:15px;padding:8px 0}details.more[open] summary{color:var(--paper)}
+.intro{padding:8px 0 32px}.lede{font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(22px,2.4vw,32px);line-height:1.25;letter-spacing:-.8px;max-width:30ch;margin:0}
