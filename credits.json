@@ -109,6 +109,24 @@
           "use": "Compiles hot Python loops in the CAD checks.",
           "licence": "BSD-2-Clause",
           "url": "https://numba.pydata.org"
+        },
+        {
+          "name": "scikit-fem",
+          "use": "Finite-element solver for the Stinger stress analysis.",
+          "licence": "BSD-3-Clause",
+          "url": "https://github.com/kinnala/scikit-fem"
+        },
+        {
+          "name": "Gmsh",
+          "use": "Meshes parts for the stress analysis. Run as a separate tool.",
+          "licence": "GPL-2.0-or-later",
+          "url": "https://gmsh.info"
+        },
+        {
+          "name": "PyAMG",
+          "use": "Algebraic multigrid solver for the stress analysis.",
+          "licence": "MIT",
+          "url": "https://github.com/pyamg/pyamg"
         }
       ]
     },
@@ -225,5 +243,5 @@
       "year": "2016"
     }
   ],
-  "pending": "Being added once confirmed: the stress solver used for the Stinger yoke analysis, the exact Qwen model and its licence, and MakeHuman as a test body. They are not listed as used until their licences and use are confirmed."
+  "pending": "Being added once confirmed: the exact Qwen model and its licence, and MakeHuman as a test body. They are not listed as used until their licences and use are confirmed."
 }
