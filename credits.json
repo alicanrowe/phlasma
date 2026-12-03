@@ -206,6 +206,29 @@
       ]
     },
     {
+      "title": "Electronics",
+      "items": [
+        {
+          "name": "BIGTREETECH Octopus V1.1 schematic and manual",
+          "use": "Board facts (pin map, heater-output diodes, rail ratings) that the electronics checks are written against. Read, not copied.",
+          "licence": "No licence file in the repository; facts only",
+          "url": "https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0"
+        },
+        {
+          "name": "Klipper printer.cfg format",
+          "use": "The config files of our robot controllers are read by our own parser and checked against the board.",
+          "licence": "GPL-3.0 (no Klipper code used)",
+          "url": "https://www.klipper3d.org"
+        },
+        {
+          "name": "KiCad netlist format",
+          "use": "Netlists are written in the .net format so KiCad and SKiDL (MIT) can open them.",
+          "licence": "GPL-3.0 (format only, no KiCad code used)",
+          "url": "https://www.kicad.org"
+        }
+      ]
+    },
+    {
       "title": "This site",
       "items": [
         {
