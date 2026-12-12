@@ -2,6 +2,18 @@
   "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
   "entries": [
     {
+      "id": "stinger-worm-frame",
+      "date": "2026-12-12",
+      "date_label": "12 Dec 2026",
+      "project": "Stinger r14",
+      "mechanism": "Worm input shaft of the pitch reducer (motion model)",
+      "status": "Fixed in the model. Calculated only, nothing built",
+      "found_by": "Reflected-inertia calculation on the mate model (the worm gave 10.5 kg m^2 instead of 0.0065)",
+      "wrong": "The worm's shape was written in world coordinates while its part frame sat at the joint, so the model put it 160 mm away from the reducer it belongs to. The earlier pose checks could not see it because the joint still moved correctly.",
+      "changed": "The worm shape is now centred on its own frame, so it sits on top of the reducer. The pitch move 15 to 30 degrees at the firmware's limits needs a peak 4.06 N m at the output (17 N m reducer listing, 4.2 times margin), with 0.05 N m of it from inertia. Friction 0.3 N m is an assumed placeholder.",
+      "basis": "Calculated on the mate model with proxy-shape masses; nothing built or run. The 0.3 N m friction and the 60 % worm efficiency are assumptions."
+    },
+    {
       "id": "k-mold-thickening-undo",
       "date": "2026-12-12",
       "date_label": "12 Dec 2026",
