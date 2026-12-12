@@ -2,6 +2,18 @@
   "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
   "entries": [
     {
+      "id": "stinger-x-feed-rate",
+      "date": "2026-12-12",
+      "date_label": "12 Dec 2026",
+      "project": "Stinger r14",
+      "mechanism": "X axis (stone shift) feed rate against the motor's pull-out chart",
+      "status": "Open: needs a lower feed rate or a bench check. Calculated only, nothing built",
+      "found_by": "Drive check against the vendor's speed-torque chart at the feed rate the macros command",
+      "wrong": "The macros and the run script move the stone shift at F3000 and F3600 (50 and 60 mm/s). On the 2 mm lead screw that is 1,500 and 1,800 rpm, past the end of the 17HS19-2004S1 chart (1,200 rpm, 17 N cm at 2.2 A), so the motor's torque at that speed is not known. The move itself needs about 0.024 N m.",
+      "changed": "Nothing yet in the firmware: the Stinger design needs a feed rate of about 30 mm/s (F1800) for the shift, or a bench test of the motor at that speed.",
+      "basis": "Calculated from the vendor's chart, scaled to the run current; the scaling is an estimate. Nothing built or run."
+    },
+    {
       "id": "stinger-worm-frame",
       "date": "2026-12-12",
       "date_label": "12 Dec 2026",
