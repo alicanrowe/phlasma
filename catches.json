@@ -2,6 +2,18 @@
   "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
   "entries": [
     {
+      "id": "k-mold-thickening-undo",
+      "date": "2026-12-12",
+      "date_label": "12 Dec 2026",
+      "project": "K concrete mold",
+      "mechanism": "Skin thickening step (KA5, KB3 key strips)",
+      "status": "Fixed in the build. Calculated only, nothing built",
+      "found_by": "Panel thin-strip gate on the rebuilt mold",
+      "wrong": "The thickening step grew each panel by one amount set by its single thinnest patch, and undid its own growth when a sliver folded. Two key strips stayed at 4.76 mm against a 5.7 mm line, and a rounded window-corner profile left KC1 and KC6 at 4.85 mm over 5,000 mm2.",
+      "changed": "A second pass grows each vertex by how far the skin around it is below target. The strips clear: no panel has a thin strip, worst stress 6.0 MPa of 10, worst deflection 1.71 mm of 1.9, demold animation 0 collisions. The rounded corner still fails KC1 and KC6, so the build keeps the lip.",
+      "basis": "Calculated with a flat-plate model; nothing printed or poured."
+    },
+    {
       "id": "k-mold-skin-deflection",
       "date": "2026-12-11",
       "date_label": "11 Dec 2026",
