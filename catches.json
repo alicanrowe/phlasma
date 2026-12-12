@@ -1,239 +1,239 @@
 {
- "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
- "entries": [
-  {
-   "id": "stinger-worm-frame",
-   "date": "2026-12-12",
-   "date_label": "12 Dec 2026",
-   "project": "Stinger r14",
-   "mechanism": "Worm input shaft of the pitch reducer (motion model)",
-   "status": "Fixed in the model. Calculated only, nothing built",
-   "found_by": "Reflected-inertia calculation on the mate model (the worm gave 10.5 kg m^2 instead of 0.0065)",
-   "wrong": "The worm's shape was written in world coordinates while its part frame sat at the joint, so the model put it 160 mm away from the reducer it belongs to. The earlier pose checks could not see it because the joint still moved correctly.",
-   "changed": "The worm shape is now centred on its own frame, so it sits on top of the reducer. The pitch move 15 to 30 degrees at the firmware's limits needs a peak 4.06 N m at the output (17 N m reducer listing, 4.2 times margin), with 0.05 N m of it from inertia. Friction 0.3 N m is an assumed placeholder.",
-   "basis": "Calculated with a flat-plate model; nothing printed or poured."
-  },
-  {
-   "id": "k-mold-thickening-undo",
-   "date": "2026-12-12",
-   "date_label": "12 Dec 2026",
-   "project": "K concrete mold",
-   "mechanism": "Skin thickening step (KA5, KB3 key strips)",
-   "status": "Fixed in the build. Calculated only, nothing built",
-   "found_by": "Panel thin-strip gate on the rebuilt mold",
-   "wrong": "The thickening step grew each panel by one amount set by its single thinnest patch, and undid its own growth when a sliver folded. Two key strips stayed at 4.76 mm against a 5.7 mm line, and a rounded window-corner profile left KC1 and KC6 at 4.85 mm over 5,000 mm2.",
-   "changed": "A second pass grows each vertex by how far the skin around it is below target. The strips clear: no panel has a thin strip, worst stress 6.0 MPa of 10, worst deflection 1.71 mm of 1.9, demold animation 0 collisions. The rounded corner still fails KC1 and KC6, so the build keeps the lip.",
-   "basis": "Calculated with a flat-plate model; nothing printed or poured."
-  },
-  {
-   "id": "k-mold-skin-deflection",
-   "date": "2026-12-11",
-   "date_label": "11 Dec 2026",
-   "project": "K concrete mold",
-   "mechanism": "Skin panels",
-   "status": "Open, fix in progress. Calculated only, nothing built",
-   "found_by": "Mold deflection check (new this week: deflection is now a pass or fail, like stress)",
-   "wrong": "12 skin panels bend more than the 1.9 mm limit under concrete pressure, the worst by 3.42 mm. Two panels, KC1 and KC6, are also at 10.3 MPa against a 10 MPa stress limit.",
-   "changed": "The checker now gives each failing panel the skin thickness that fixes it (5.5 to 7.1 mm) or one rib. A 14 mm, 45° window-corner profile clears thin spots and undercuts but still fails the panel check on KC1 and KC6, so it is not adopted. The printable files have not been edited.",
-   "basis": "Calculated with a flat-plate model (Roark case 8), conservative and not compared with a water-fill test."
-  },
-  {
-   "id": "mates-rigid-weld",
-   "date": "2026-12-11",
-   "date_label": "11 Dec 2026",
-   "project": "PHLASMA solver",
-   "mechanism": "Rigid joint in the 3D mate solver",
-   "status": "Fixed in the tool",
-   "found_by": "Measured mobility compared with the joint count",
-   "wrong": "A welded joint with a rotated frame left 3 rotations free, so the Stinger index drive read 6 ways to move when it has 2.",
-   "changed": "The weld is now written relative to the build pose. Mobility reads 2 for 2 joints and the parts match the original kinematics to 0.000 mm and 0.0° at five motor angles.",
-   "basis": "Calculated. Tool test, not a physical result."
-  },
-  {
-   "id": "mates-tilted-axis",
-   "date": "2026-12-11",
-   "date_label": "11 Dec 2026",
-   "project": "PHLASMA solver",
-   "mechanism": "Zero angle of revolute and prismatic joints on tilted axes",
-   "status": "Fixed in the tool",
-   "found_by": "Cross-check against the independent kinematics model",
-   "wrong": "On any axis that was not along Z the mate model sat 90° off the original model, with position still exact, so a position-only check would have passed.",
-   "changed": "The zero reference is now taken from the pose the bodies are built at. The cross-check agrees to 0.000002 mm and 0.000002° over the Stinger r14 motion sweep.",
-   "basis": "Calculated. Tool test, not a physical result."
-  },
-  {
-   "id": "mates-prismatic-home",
-   "date": "2026-12-11",
-   "date_label": "11 Dec 2026",
-   "project": "PHLASMA solver",
-   "mechanism": "Prismatic joint with a non-zero home offset, and worm follower step size",
-   "status": "Open, fix in progress",
-   "found_by": "Stinger r14 motion sweep",
-   "wrong": "A prismatic joint with a home offset gave a position error equal to the offset. A 40:1 worm follower made a 24-step sweep about 1,000 steps, so the combined run takes over an hour.",
-   "changed": "The Stinger model now puts every joint home at 0 to avoid the offset error. The solver fixes are next.",
-   "basis": "Calculated. Tool test, not a physical result."
-  },
-  {
-   "id": "tern-balance-aero",
-   "date": "2026-12-09",
-   "date_label": "9 Dec 2026",
-   "project": "TERN",
-   "mechanism": "Balance of the tilt-duct VTOL",
-   "status": "Fixed in the design. Calculated only, nothing built",
-   "found_by": "Independent vortex-lattice aero check",
-   "wrong": "The handbook balance rule put the aircraft too far forward. Flying level needed about 27° of tail deflection against a 15° limit.",
-   "changed": "The centre of mass moved back and the tail was set 6° nose-down. Trim now needs 9.9°, 7.4° and 3.3° at 15, 20 and 25 kg.",
-   "basis": "Calculated. The solver agrees with published wing cases to 0.8 to 7 %. Nothing flown."
-  },
-  {
-   "id": "dart-current-fail",
-   "date": "2026-12-05",
-   "date_label": "5 Dec 2026",
-   "project": "DART speed drone",
-   "mechanism": "Speed controller and battery current",
-   "status": "Open. The record says FAILED",
-   "found_by": "Flight check across randomised cases",
-   "wrong": "Current stays within the controller and battery ratings in only 70 % of cases against 90 % required.",
-   "changed": "Nothing changed to hide it: the record stays failed until the design is rebalanced.",
-   "basis": "Simulated. Every propeller, motor, battery and drag value is an assumption until a thrust-stand run."
-  },
-  {
-   "id": "vehicle-invalid-solids",
-   "date": "2026-12-05",
-   "date_label": "5 Dec 2026",
-   "project": "TERN and WAYFARER",
-   "mechanism": "Ducts, tail and pods",
-   "status": "Fixed in the design. Calculated only",
-   "found_by": "STEP hand-off check",
-   "wrong": "TERN’s four ducts and WAYFARER’s four pods were invalid solids at about a sixth of their real volume, and one tail part had zero volume, so mass figures were wrong.",
-   "changed": "The solids were rebuilt and all three sizes were re-judged.",
-   "basis": "Calculated from the CAD. Nothing built."
-  },
-  {
-   "id": "stinger-yoke-beam-twist",
-   "date": "2026-12-03",
-   "date_label": "3 Dec 2026",
-   "project": "Stinger",
-   "mechanism": "Tilt yoke cross beam",
-   "status": "Fixed in the design. Calculated only, nothing built",
-   "found_by": "Stress solver",
-   "wrong": "The narrow strip joining the two arms twisted. Under load including weight, the arms moved 1.07 mm and tilted 0.23°. The sharpening force alone tilted them 0.14° against a 0.05° budget. The joints were assumed solid, so the real twist would be worse.",
-   "changed": "A full-height beam, which adds 0.8 kg. Movement drops to 0.09 mm and tilt to 0.022°, with the sharpening force alone at 0.018°.",
-   "basis": "Calculated. Stress analysis of the CAD with the joints assumed rigid. Nothing built or measured.",
-   "images": [
+  "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
+  "entries": [
     {
-     "src": "/assets/catches/yoke-before.jpg",
-     "alt": "Yoke before: the arms coloured by deflection, red at the drum end",
-     "caption": "Before: narrow strip. Red is about 1 mm."
+      "id": "stinger-worm-frame",
+      "date": "2026-12-12",
+      "date_label": "12 Dec 2026",
+      "project": "Stinger r14",
+      "mechanism": "Worm input shaft of the pitch reducer (motion model)",
+      "status": "Fixed in the model. Calculated only, nothing built",
+      "found_by": "Reflected-inertia calculation on the mate model (the worm gave 10.5 kg m^2 instead of 0.0065)",
+      "wrong": "The worm's shape was written in world coordinates while its part frame sat at the joint, so the model put it 160 mm away from the reducer it belongs to. The earlier pose checks could not see it because the joint still moved correctly.",
+      "changed": "The worm shape is now centred on its own frame, so it sits on top of the reducer. The pitch move 15 to 30 degrees at the firmware's limits needs a peak 4.06 N m at the output (17 N m reducer listing, 4.2 times margin), with 0.05 N m of it from inertia. Friction 0.3 N m is an assumed placeholder.",
+      "basis": "Calculated on the mate model with proxy-shape masses; nothing built or run. The 0.3 N m friction and the 60 % worm efficiency are assumptions."
     },
     {
-     "src": "/assets/catches/yoke-after.jpg",
-     "alt": "Yoke after: full-height beam, almost no deflection",
-     "caption": "After: full-height beam, same scale."
-    }
-   ]
-  },
-  {
-   "id": "stinger-plates-no-screws",
-   "date": "2026-12-03",
-   "date_label": "3 Dec 2026",
-   "project": "Stinger",
-   "mechanism": "Structural plates",
-   "status": "Fixed in the design. Calculated only, nothing built",
-   "found_by": "Assembly check",
-   "wrong": "The structural plates had no screw holes. 34 of the 39 places where parts touch had nothing holding them together.",
-   "changed": "Screws were added. After the change, 0 of 38 joints are unheld. A collision sweep over 38 poses finds 0 clashes, and the thin-wall and motor checks pass.",
-   "basis": "Calculated from the CAD. Nothing built.",
-   "link": {
-    "href": "/results/heat-maps/",
-    "label": "See the joints map"
-   }
-  },
-  {
-   "id": "stinger-placeholder-clearance",
-   "date": "2026-12-03",
-   "date_label": "3 Dec 2026",
-   "project": "Stinger",
-   "mechanism": "Clearance check",
-   "status": "Found, reading corrected",
-   "found_by": "Review of the clearance result",
-   "wrong": "An earlier clearance check read an invisible placeholder part, so its gap numbers were not about the real machine.",
-   "changed": "The check was re-read on the real geometry. The smallest honing gap is 2.0 mm.",
-   "basis": "Calculated from the CAD (surface sampling, good to about 1 mm). Nothing measured.",
-   "link": {
-    "href": "/results/heat-maps/",
-    "label": "Clearance heat map"
-   }
-  },
-  {
-   "id": "stinger-drive-margin-2x",
-   "date": "2026-12-02",
-   "date_label": "2 Dec 2026",
-   "project": "Stinger",
-   "mechanism": "Drive motors and tilt gearbox",
-   "status": "Fixed in the design",
-   "found_by": "cad buildable drives check",
-   "wrong": "Several drives had under the 2× reserve the rule asks for. Heat map, first version: drum turning motor 0.92×, tilt motor 1.37×, stroke motor 1.66×, tilt gearbox 1.65×.",
-   "changed": "Moved the tilt axis 25 mm back and re-sized the drives. Now: drum motor 2.66×, tilt motor 2.74×, stroke motor 2.09×, tilt gearbox 2.06×. The lift motor went from 2.19× to 2.13× because the moving mass changed, and still passes.",
-   "basis": "Calculated from the CAD, not measured on a bench",
-   "images": [
+      "id": "k-mold-thickening-undo",
+      "date": "2026-12-12",
+      "date_label": "12 Dec 2026",
+      "project": "K concrete mold",
+      "mechanism": "Skin thickening step (KA5, KB3 key strips)",
+      "status": "Fixed in the build. Calculated only, nothing built",
+      "found_by": "Panel thin-strip gate on the rebuilt mold",
+      "wrong": "The thickening step grew each panel by one amount set by its single thinnest patch, and undid its own growth when a sliver folded. Two key strips stayed at 4.76 mm against a 5.7 mm line, and a rounded window-corner profile left KC1 and KC6 at 4.85 mm over 5,000 mm2.",
+      "changed": "A second pass grows each vertex by how far the skin around it is below target. The strips clear: no panel has a thin strip, worst stress 6.0 MPa of 10, worst deflection 1.71 mm of 1.9, demold animation 0 collisions. The rounded corner still fails KC1 and KC6, so the build keeps the lip.",
+      "basis": "Calculated with a flat-plate model; nothing printed or poured."
+    },
     {
-     "src": "/assets/heat/motors.jpg",
-     "alt": "Stinger before and after, each motor coloured by how much reserve it has",
-     "caption": "Motor reserve, first version and now"
-    }
-   ],
-   "link": {
-    "href": "/results/heat-maps/",
-    "label": "Interactive heat maps"
-   }
-  },
-  {
-   "id": "stinger-thin-walls",
-   "date_label": "Nov–Dec 2026",
-   "date": "2026-12-01",
-   "project": "Stinger",
-   "mechanism": "Laser-cut plates",
-   "status": "Fixed in the design",
-   "found_by": "A person saw it first; cad buildable walls now checks every cut file",
-   "wrong": "Thin webs beside bores. Thinnest wall, first version: drum slice 0.75 mm, lift bearing retainer 0.50 mm, drum lock disc and crank 1.55 mm, drum index wheel 2.25 mm. The rule is at least half the sheet thickness.",
-   "changed": "Redrew the parts. Now: drum slice 4.25 mm, retainer 1.80 mm, lock disc and crank 3.25 mm, index wheel 3.25 mm, cradle side plate 3.95 mm to 6.98 mm.",
-   "basis": "Calculated from the exported cut files",
-   "images": [
+      "id": "k-mold-skin-deflection",
+      "date": "2026-12-11",
+      "date_label": "11 Dec 2026",
+      "project": "K concrete mold",
+      "mechanism": "Skin panels",
+      "status": "Open, fix in progress. Calculated only, nothing built",
+      "found_by": "Mold deflection check (new this week: deflection is now a pass or fail, like stress)",
+      "wrong": "12 skin panels bend more than the 1.9 mm limit under concrete pressure, the worst by 3.42 mm. Two panels, KC1 and KC6, are also at 10.3 MPa against a 10 MPa stress limit.",
+      "changed": "The checker now gives each failing panel the skin thickness that fixes it (5.5 to 7.1 mm) or one rib. A 14 mm, 45° window-corner profile clears thin spots and undercuts but still fails the panel check on KC1 and KC6, so it is not adopted. The printable files have not been edited.",
+      "basis": "Calculated with a flat-plate model (Roark case 8), conservative and not compared with a water-fill test."
+    },
     {
-     "src": "/assets/heat/walls.jpg",
-     "alt": "Six laser-cut parts, each before and after, coloured by wall thickness",
-     "caption": "Wall thickness against the limit, first version then now"
+      "id": "mates-rigid-weld",
+      "date": "2026-12-11",
+      "date_label": "11 Dec 2026",
+      "project": "PHLASMA solver",
+      "mechanism": "Rigid joint in the 3D mate solver",
+      "status": "Fixed in the tool",
+      "found_by": "Measured mobility compared with the joint count",
+      "wrong": "A welded joint with a rotated frame left 3 rotations free, so the Stinger index drive read 6 ways to move when it has 2.",
+      "changed": "The weld is now written relative to the build pose. Mobility reads 2 for 2 joints and the parts match the original kinematics to 0.000 mm and 0.0° at five motor angles.",
+      "basis": "Calculated. Tool test, not a physical result."
+    },
+    {
+      "id": "mates-tilted-axis",
+      "date": "2026-12-11",
+      "date_label": "11 Dec 2026",
+      "project": "PHLASMA solver",
+      "mechanism": "Zero angle of revolute and prismatic joints on tilted axes",
+      "status": "Fixed in the tool",
+      "found_by": "Cross-check against the independent kinematics model",
+      "wrong": "On any axis that was not along Z the mate model sat 90° off the original model, with position still exact, so a position-only check would have passed.",
+      "changed": "The zero reference is now taken from the pose the bodies are built at. The cross-check agrees to 0.000002 mm and 0.000002° over the Stinger r14 motion sweep.",
+      "basis": "Calculated. Tool test, not a physical result."
+    },
+    {
+      "id": "mates-prismatic-home",
+      "date": "2026-12-11",
+      "date_label": "11 Dec 2026",
+      "project": "PHLASMA solver",
+      "mechanism": "Prismatic joint with a non-zero home offset, and worm follower step size",
+      "status": "Open, fix in progress",
+      "found_by": "Stinger r14 motion sweep",
+      "wrong": "A prismatic joint with a home offset gave a position error equal to the offset. A 40:1 worm follower made a 24-step sweep about 1,000 steps, so the combined run takes over an hour.",
+      "changed": "The Stinger model now puts every joint home at 0 to avoid the offset error. The solver fixes are next.",
+      "basis": "Calculated. Tool test, not a physical result."
+    },
+    {
+      "id": "tern-balance-aero",
+      "date": "2026-12-09",
+      "date_label": "9 Dec 2026",
+      "project": "TERN",
+      "mechanism": "Balance of the tilt-duct VTOL",
+      "status": "Fixed in the design. Calculated only, nothing built",
+      "found_by": "Independent vortex-lattice aero check",
+      "wrong": "The handbook balance rule put the aircraft too far forward. Flying level needed about 27° of tail deflection against a 15° limit.",
+      "changed": "The centre of mass moved back and the tail was set 6° nose-down. Trim now needs 9.9°, 7.4° and 3.3° at 15, 20 and 25 kg.",
+      "basis": "Calculated. The solver agrees with published wing cases to 0.8 to 7 %. Nothing flown."
+    },
+    {
+      "id": "dart-current-fail",
+      "date": "2026-12-05",
+      "date_label": "5 Dec 2026",
+      "project": "DART speed drone",
+      "mechanism": "Speed controller and battery current",
+      "status": "Open. The record says FAILED",
+      "found_by": "Flight check across randomised cases",
+      "wrong": "Current stays within the controller and battery ratings in only 70 % of cases against 90 % required.",
+      "changed": "Nothing changed to hide it: the record stays failed until the design is rebalanced.",
+      "basis": "Simulated. Every propeller, motor, battery and drag value is an assumption until a thrust-stand run."
+    },
+    {
+      "id": "vehicle-invalid-solids",
+      "date": "2026-12-05",
+      "date_label": "5 Dec 2026",
+      "project": "TERN and WAYFARER",
+      "mechanism": "Ducts, tail and pods",
+      "status": "Fixed in the design. Calculated only",
+      "found_by": "STEP hand-off check",
+      "wrong": "TERN’s four ducts and WAYFARER’s four pods were invalid solids at about a sixth of their real volume, and one tail part had zero volume, so mass figures were wrong.",
+      "changed": "The solids were rebuilt and all three sizes were re-judged.",
+      "basis": "Calculated from the CAD. Nothing built."
+    },
+    {
+      "id": "stinger-yoke-beam-twist",
+      "date": "2026-12-03",
+      "date_label": "3 Dec 2026",
+      "project": "Stinger",
+      "mechanism": "Tilt yoke cross beam",
+      "status": "Fixed in the design. Calculated only, nothing built",
+      "found_by": "Stress solver",
+      "wrong": "The narrow strip joining the two arms twisted. Under load including weight, the arms moved 1.07 mm and tilted 0.23°. The sharpening force alone tilted them 0.14° against a 0.05° budget. The joints were assumed solid, so the real twist would be worse.",
+      "changed": "A full-height beam, which adds 0.8 kg. Movement drops to 0.09 mm and tilt to 0.022°, with the sharpening force alone at 0.018°.",
+      "basis": "Calculated. Stress analysis of the CAD with the joints assumed rigid. Nothing built or measured.",
+      "images": [
+        {
+          "src": "/assets/catches/yoke-before.jpg",
+          "alt": "Yoke before: the arms coloured by deflection, red at the drum end",
+          "caption": "Before: narrow strip. Red is about 1 mm."
+        },
+        {
+          "src": "/assets/catches/yoke-after.jpg",
+          "alt": "Yoke after: full-height beam, almost no deflection",
+          "caption": "After: full-height beam, same scale."
+        }
+      ]
+    },
+    {
+      "id": "stinger-plates-no-screws",
+      "date": "2026-12-03",
+      "date_label": "3 Dec 2026",
+      "project": "Stinger",
+      "mechanism": "Structural plates",
+      "status": "Fixed in the design. Calculated only, nothing built",
+      "found_by": "Assembly check",
+      "wrong": "The structural plates had no screw holes. 34 of the 39 places where parts touch had nothing holding them together.",
+      "changed": "Screws were added. After the change, 0 of 38 joints are unheld. A collision sweep over 38 poses finds 0 clashes, and the thin-wall and motor checks pass.",
+      "basis": "Calculated from the CAD. Nothing built.",
+      "link": {
+        "href": "/results/heat-maps/",
+        "label": "See the joints map"
+      }
+    },
+    {
+      "id": "stinger-placeholder-clearance",
+      "date": "2026-12-03",
+      "date_label": "3 Dec 2026",
+      "project": "Stinger",
+      "mechanism": "Clearance check",
+      "status": "Found, reading corrected",
+      "found_by": "Review of the clearance result",
+      "wrong": "An earlier clearance check read an invisible placeholder part, so its gap numbers were not about the real machine.",
+      "changed": "The check was re-read on the real geometry. The smallest honing gap is 2.0 mm.",
+      "basis": "Calculated from the CAD (surface sampling, good to about 1 mm). Nothing measured.",
+      "link": {
+        "href": "/results/heat-maps/",
+        "label": "Clearance heat map"
+      }
+    },
+    {
+      "id": "stinger-drive-margin-2x",
+      "date": "2026-12-02",
+      "date_label": "2 Dec 2026",
+      "project": "Stinger",
+      "mechanism": "Drive motors and tilt gearbox",
+      "status": "Fixed in the design",
+      "found_by": "cad buildable drives check",
+      "wrong": "Several drives had under the 2× reserve the rule asks for. Heat map, first version: drum turning motor 0.92×, tilt motor 1.37×, stroke motor 1.66×, tilt gearbox 1.65×.",
+      "changed": "Moved the tilt axis 25 mm back and re-sized the drives. Now: drum motor 2.66×, tilt motor 2.74×, stroke motor 2.09×, tilt gearbox 2.06×. The lift motor went from 2.19× to 2.13× because the moving mass changed, and still passes.",
+      "basis": "Calculated from the CAD, not measured on a bench",
+      "images": [
+        {
+          "src": "/assets/heat/motors.jpg",
+          "alt": "Stinger before and after, each motor coloured by how much reserve it has",
+          "caption": "Motor reserve, first version and now"
+        }
+      ],
+      "link": {
+        "href": "/results/heat-maps/",
+        "label": "Interactive heat maps"
+      }
+    },
+    {
+      "id": "stinger-thin-walls",
+      "date_label": "Nov–Dec 2026",
+      "date": "2026-12-01",
+      "project": "Stinger",
+      "mechanism": "Laser-cut plates",
+      "status": "Fixed in the design",
+      "found_by": "A person saw it first; cad buildable walls now checks every cut file",
+      "wrong": "Thin webs beside bores. Thinnest wall, first version: drum slice 0.75 mm, lift bearing retainer 0.50 mm, drum lock disc and crank 1.55 mm, drum index wheel 2.25 mm. The rule is at least half the sheet thickness.",
+      "changed": "Redrew the parts. Now: drum slice 4.25 mm, retainer 1.80 mm, lock disc and crank 3.25 mm, index wheel 3.25 mm, cradle side plate 3.95 mm to 6.98 mm.",
+      "basis": "Calculated from the exported cut files",
+      "images": [
+        {
+          "src": "/assets/heat/walls.jpg",
+          "alt": "Six laser-cut parts, each before and after, coloured by wall thickness",
+          "caption": "Wall thickness against the limit, first version then now"
+        }
+      ],
+      "link": {
+        "href": "/results/heat-maps/",
+        "label": "Interactive heat maps"
+      }
+    },
+    {
+      "id": "stinger-floating-drives",
+      "date_label": "Nov–Dec 2026",
+      "date": "2026-11-30",
+      "project": "Stinger",
+      "mechanism": "Drive connections",
+      "status": "Fixed in the design",
+      "found_by": "Mech.mate check",
+      "wrong": "A model that was clash-free still had five drives not connected to their motors.",
+      "changed": "Parts that drive each other must now touch, and any drive left floating fails the job.",
+      "basis": "Calculated"
+    },
+    {
+      "id": "stinger-midmotion-clashes",
+      "date_label": "Nov–Dec 2026",
+      "date": "2026-11-29",
+      "project": "Stinger",
+      "mechanism": "Moving parts",
+      "status": "Fixed in the design",
+      "found_by": "Swept clash test",
+      "wrong": "Collisions that only happen mid-motion do not show in a model checked at rest.",
+      "changed": "The arm is now swept through more than 60 poses on every change. Stinger v2 had no clashes in the sweep.",
+      "basis": "Simulated"
     }
-   ],
-   "link": {
-    "href": "/results/heat-maps/",
-    "label": "Interactive heat maps"
-   }
-  },
-  {
-   "id": "stinger-floating-drives",
-   "date_label": "Nov–Dec 2026",
-   "date": "2026-11-30",
-   "project": "Stinger",
-   "mechanism": "Drive connections",
-   "status": "Fixed in the design",
-   "found_by": "Mech.mate check",
-   "wrong": "A model that was clash-free still had five drives not connected to their motors.",
-   "changed": "Parts that drive each other must now touch, and any drive left floating fails the job.",
-   "basis": "Calculated"
-  },
-  {
-   "id": "stinger-midmotion-clashes",
-   "date_label": "Nov–Dec 2026",
-   "date": "2026-11-29",
-   "project": "Stinger",
-   "mechanism": "Moving parts",
-   "status": "Fixed in the design",
-   "found_by": "Swept clash test",
-   "wrong": "Collisions that only happen mid-motion do not show in a model checked at rest.",
-   "changed": "The arm is now swept through more than 60 poses on every change. Stinger v2 had no clashes in the sweep.",
-   "basis": "Simulated"
-  }
- ]
+  ]
 }
