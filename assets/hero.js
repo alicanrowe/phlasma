@@ -281,7 +281,7 @@ function placeAll(force) {
     if (vis !== o.vis) { o.vis = vis; o.e.classList.toggle('on', vis); }
     if (!vis && !force) continue;
     let x, y;
-    if (o === fld) { x = scanX + 8; y = AT + 14; }
+    if (o === fld) { x = Math.min(scanX + 8, AL + AW - 150); y = AT + 40; }
     else { const [ax, ay] = o.at(); x = o.scr ? ax : X(ax) + o.dx; y = o.scr ? ay : Y(ay) + o.dy; }
     const k = (x | 0) + ',' + (y | 0);
     if (k !== o.k || force) { o.k = k; const tx = o.al === 'r' ? '-100%' : o.al === 'c' ? '-50%' : '0'; o.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${tx},-50%)`; }
@@ -391,11 +391,12 @@ function draw(T, now) {
   }
   if (t >= TJ) {
     if (!hatch) hatch = mkHatch();
-    const k = clamp((t - TJ - .1) / 1.5), x0 = X(-G1.ra - 2), x1 = W;
+    const k = clamp((t - TJ - .1) / 1.5), x0 = X(-G1.ra - 2), x1 = Math.min(W, X(A + G2.ra + 3));
     scanX = x0 + (x1 - x0) * (1 - Math.pow(1 - k, 2));
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, scanX, H); ctx.clip(); ctx.drawImage(hatch, 0, 0, W, H); ctx.restore();
-    if (k < 1 && !RM) { const g = ctx.createLinearGradient(scanX - 70, 0, scanX, 0); g.addColorStop(0, 'rgba(197,219,172,0)'); g.addColorStop(1, 'rgba(197,219,172,.07)');
-      ctx.fillStyle = g; ctx.fillRect(scanX - 70, AT, 70, AH); }
+    if (k < 1 && !RM) { const g = ctx.createLinearGradient(scanX - 70, 0, scanX, 0); g.addColorStop(0, 'rgba(197,219,172,0)'); g.addColorStop(1, `rgba(197,219,172,${(.07 * (1 - k)).toFixed(3)})`);
+      ctx.save(); ctx.beginPath(); ctx.arc(X(0), Y(0), G1.ra * s, 0, TAU); ctx.moveTo(X(A) + G2.ra * s, Y(0)); ctx.arc(X(A), Y(0), G2.ra * s, 0, TAU); ctx.clip();
+      ctx.fillStyle = g; ctx.fillRect(scanX - 70, AT, 70, AH); ctx.restore(); }
     if (t >= 9.6) { const a = eo((t - 9.6) / .4), rx = G1.rf * Math.cos(G1.pa * 3 + beta(G1, G1.rb)), ry = G1.rf * Math.sin(G1.pa * 3 + beta(G1, G1.rb));
       const [lx, ly] = phone ? [-20, 47] : [-24, 53];
       seg(X(rx), Y(ry), X(lx) - 2, Y(ly), `rgba(197,219,172,${.6 * a})`); ctx.fillStyle = `rgba(197,219,172,${a})`; ctx.fillRect(X(rx) - 2, Y(ry) - 2, 4, 4); }
