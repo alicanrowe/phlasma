@@ -206,7 +206,7 @@ html:not(.js) .tb-foot,html:not(.js) .hud,html:not(.js) .sk-art{display:none}
 .seq-step:last-child{border-bottom:1px solid var(--line-1)}
 /* rectangular plates with crop marks; renders graded low-key */
 .seq-fig{position:relative;margin:0;order:-1;aspect-ratio:5/4;overflow:hidden;background:#000}
-.seq-fig img{display:block;width:100%;height:100%;object-fit:contain;filter:url(#duo) contrast(1.12) brightness(.92)}
+.seq-fig img{display:block;width:100%;height:100%;object-fit:contain}
 .seq-fig:after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,transparent 62%,rgba(9,12,14,.7));pointer-events:none}
 .seq-fig.is-crop img{position:absolute;width:230%;height:auto;max-width:none;left:calc(50% - var(--cx)*230%);top:calc(50% - var(--cy)*184%*1.25)}
 .seq-fig .cm{z-index:1}.seq-fig .cm-tl{left:0;top:0}.seq-fig .cm-br{right:0;bottom:0}
@@ -313,7 +313,7 @@ html.seq-pin .ov.is-on .g-now{animation:g-grow .9s var(--ease-out) both}
 .cmp:has(.cmp-range:focus-visible) .cmp-line:after{outline:1px solid var(--accent);outline-offset:4px}
 .cmp-keys{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);margin-top:var(--s-3)}
 .cmp-ramp{display:inline-flex;align-items:center;gap:8px;font:400 12px/1 var(--face-mono);color:var(--text-2)}
-.cmp-ramp i{display:block;width:64px;height:6px;background:linear-gradient(90deg,rgb(78,96,90),rgb(108,136,116) 30%,rgb(176,202,154) 60%,rgb(222,234,196) 85%,rgb(250,244,214))}
+.cmp-ramp i{display:block;width:64px;height:6px;background:linear-gradient(90deg,#1f3f86,#1f78b4 25%,#2aa58a 50%,#e8a63a 75%,#e33246)}
 .cmp-ramp b{font-weight:400}
 .cmp .cm{z-index:2}.cmp .cm-tl{left:-6px;top:-6px}.cmp .cm-br{right:-6px;bottom:-6px}
 .home-why .f-h2 em{display:block;color:var(--accent)}
@@ -324,7 +324,10 @@ html.seq-pin .ov.is-on .g-now{animation:g-grow .9s var(--ease-out) both}
 /* ---------- K mold (rev d, drawn live: assets/kmold/) ---------- */
 .kp-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s-6) var(--s-7);align-items:center}
 .kp-fig{margin:0;max-width:600px}
-.kp-media{position:relative;aspect-ratio:1/1;isolation:isolate;background:radial-gradient(closest-side,rgba(197,219,172,.045),transparent 72%),radial-gradient(rgba(238,242,240,.11) .6px,transparent .9px) 0 0/16px 16px}
+.kp-media{position:relative;aspect-ratio:1/1;isolation:isolate;background:#000}
+.kp-st{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0;transition:opacity .45s var(--ease-out)}
+.kp-st.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.kp-st{transition:none}}
 .kp-still,.kp-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kp-still{object-fit:contain;transition:opacity .6s var(--ease-out)}
 .kp-cv{opacity:0;transition:opacity .6s var(--ease-out)}
@@ -355,8 +358,8 @@ html.seq-pin .ov.is-on .g-now{animation:g-grow .9s var(--ease-out) both}
 .kp-cap{display:grid;gap:2px;margin-top:var(--s-3);font-size:14px;line-height:1.5;color:var(--text-2)}
 .kp-cap>span{max-width:56ch}
 .kp-more p{margin:0 0 var(--s-3);max-width:56ch}
-html.rm .kp-bar,html:not(.js) .kp-bar,.kp.kp-nogl .kp-bar{display:none}
-html.rm .kp-tag,html.rm .kp-lead-svg,html.rm .kp-hud,html:not(.js) .kp-hud{display:none}
+html:not(.js) .kp-bar{display:none}
+html:not(.js) .kp-hud{display:none}
 .kp-text{display:grid;gap:var(--s-5);align-content:center}
 .kp-text .f-h2{max-width:18ch}
 .kp-text .f-small{margin:0;max-width:52ch}
@@ -393,7 +396,7 @@ html.rm .kp-tag,html.rm .kp-lead-svg,html.rm .kp-hud,html:not(.js) .kp-hud{displ
 .home-links a{counter-increment:hl;position:relative;display:grid;align-content:space-between;gap:var(--s-5);min-height:150px;padding-top:var(--s-4);border-top:1px solid var(--line-1);color:var(--paper);transition:border-color var(--dur-hover) var(--ease-hover)}
 .home-links a:hover{color:var(--paper);border-color:var(--accent)}
 .home-links .f-arrow{justify-self:start}
-.home-links a:before{content:"Pl. 07." counter(hl);font:400 12px/1 var(--face-mono);color:var(--accent)}
+.home-links a:before{content:"Pl. 08." counter(hl);font:400 12px/1 var(--face-mono);color:var(--accent)}
 .home-links a:hover .f-arrow{border-color:var(--accent)}
 .home-links a:hover .f-arrow:after{transform:translateX(3px)}
 .end-cta{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"n n" "h a";align-items:end;gap:var(--s-4) var(--s-7);padding:clamp(32px,4vw,64px);border:1px solid var(--line-1);background:var(--ink-1)}
@@ -426,3 +429,19 @@ html.rm .kp-tag,html.rm .kp-lead-svg,html.rm .kp-hud,html:not(.js) .kp-hud{displ
 /* round 6: readouts stay hidden until the stage sets them (no placeholder dashes) */
 .hud p.is-unset,.tb-ro.is-unset{visibility:hidden}
 @media(max-width:860px){.sk-art{height:min(104vw,560px)}}
+
+/* ---------- Pl. 06: IKIYA proof case ---------- */
+.ik-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-6) var(--s-7);align-items:center}
+.ik-figs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s-4);align-items:start}
+.ik-fig{margin:0}
+.ik-media{position:relative;background:#000}
+.ik-fig img{display:block;width:100%;height:auto}
+.ik-media>.cm{z-index:1}
+.ik-fig figcaption{margin-top:var(--s-2);line-height:1.45;color:var(--text-2)}
+.ik-text{display:grid;gap:var(--s-5);align-content:center}
+.ik-text>*{margin:0}
+.ik-text .f-h2{max-width:20ch}
+.ik-text .f-h2 em{display:block;color:var(--accent)}
+.ik-text .f-small{max-width:52ch;color:var(--text-2)}
+@media(max-width:900px){.ik-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.ik-figs{grid-template-columns:1fr 1fr;gap:var(--s-3)}}
