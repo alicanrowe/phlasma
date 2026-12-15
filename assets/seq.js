@@ -26,7 +26,10 @@
     im.onerror=function(){if(!im.fb){im.fb=1;im.src='/assets/stinger/'+file+'.jpg'}};
     im.src=webp?'/assets/stinger/seq/'+file+'.webp':'/assets/stinger/'+file+'.jpg';IM[name]=im;
   }
-  function loadAll(){if(loaded)return;loaded=true;load('hero','hero');for(var i=0;i<5;i++)load('i'+i,'index-'+i);load('exploded','exploded')}
+  // the assembled render first; the five index frames only once the scroll heads for them; the exploded view last
+  var idxLoaded=false,expLoaded=false;
+  function loadAll(){if(loaded)return;loaded=true;load('hero','hero')}
+  function loadMore(p){if(!loaded)return;if(!idxLoaded&&p>.1){idxLoaded=true;for(var i=0;i<5;i++)load('i'+i,'index-'+i)}if(!expLoaded&&p>.55){expLoaded=true;load('exploded','exploded')}}
   function near(){
     if(loaded)return;
     if(!('IntersectionObserver' in window)){loadAll();return}
@@ -65,9 +68,10 @@
       expAt(zz,ex);
     }
     // grade: low-key, slightly sage, vignetted; then lift black to the page ground so the stage has no box
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='multiply';
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c5dbac';ctx.fillRect(0,0,W,H);
     var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.12,W/2,H/2,Math.max(W,H)*.62);
-    g.addColorStop(0,'rgb(196,206,192)');g.addColorStop(.7,'rgb(132,142,132)');g.addColorStop(1,'rgb(40,46,44)');
+    g.addColorStop(0,'rgb(255,255,255)');g.addColorStop(.7,'rgb(196,196,196)');g.addColorStop(1,'rgb(52,52,52)');
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='lighten';ctx.fillStyle='#090c0e';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
     place(p);
@@ -76,7 +80,7 @@
   function place(p){
     var idx=-1;for(var i=0;i<B.length;i++)if(p>=B[i])idx=i;
     ovs.forEach(function(o,i){
-      var vis=i===idx&&(i!==1||p>.3)&&(i!==2||p>.49);
+      var vis=i===idx&&(i!==1||p>.3)&&(i!==2||p>.49)&&(i!==3||p<.78)&&(i!==4||p>.9);
       if(o._v!==vis){o._v=vis;o.classList.toggle('is-on',vis)}
       if(!vis)return;
       var xy;
@@ -84,7 +88,7 @@
       else if(i===3)xy=proj(880,440);
       else if(i===1)xy=[W*.08,H*.12];
       else if(i===2)xy=[W*.06,H*.1];
-      else xy=[W*.64,H*.82];
+      else xy=[W*.97,H*.06];
       o.style.transform='translate('+Math.round(xy[0])+'px,'+Math.round(xy[1])+'px)';
     });
     var a=Math.round(seg(p,.33,.44)*60);
@@ -101,9 +105,9 @@
   }
   var stage=sec.querySelector('.seq-stage');
   function measure(){var r=sec.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).top)||0,travel=sec.offsetHeight-stage.offsetHeight;tp=travel>0?cl((top-r.top)/travel,0,1):0}
-  function frame(){raf=0;if(!on)return;if(sp<0)sp=tp;else sp+=(tp-sp)*.2;if(Math.abs(tp-sp)<.0004)sp=tp;if(sp!==drawn){draw(sp);drawn=sp}if(sp!==tp)kick()}
+  function frame(){raf=0;if(!on)return;loadMore(tp);if(sp<0)sp=tp;else sp+=(tp-sp)*.2;if(Math.abs(tp-sp)<.0004)sp=tp;if(sp!==drawn){draw(sp);drawn=sp}if(sp!==tp)kick()}
   function kick(){if(!raf&&on)raf=requestAnimationFrame(frame)}
-  function onScroll(){if(!on)return;measure();ui(tp);kick()}
+  function onScroll(){if(!on)return;measure();loadMore(tp);ui(tp);kick()}
   function onResize(){if(!on)return;size();onScroll()}
   function set(){
     var want=mq.matches&&!rm.matches;root.classList.toggle('seq-pin',want);
@@ -120,7 +124,7 @@
   if(list&&sw){
     var at=0;
     function cardW(){return steps[1]?steps[1].offsetLeft-steps[0].offsetLeft:list.clientWidth}
-    function upd(){var i=Math.round(list.scrollLeft/Math.max(1,cardW()));i=cl(i,0,steps.length-1);if(i!==at||!sn.textContent){at=i}sn.textContent='0'+(at+1)+' / 05';sbar.style.transform='scaleX('+((at+1)/steps.length)+')';
+    function upd(){var i=Math.round(list.scrollLeft/Math.max(1,cardW()));i=cl(i,0,steps.length-1);at=i;var tx='0'+(at+1)+' / 05';if(sn.textContent!==tx)sn.textContent=tx;sbar.style.transform='scaleX('+((at+1)/steps.length)+')';
       sw.querySelector('[data-dir="-1"]').disabled=at===0;sw.querySelector('[data-dir="1"]').disabled=at===steps.length-1}
     list.addEventListener('scroll',function(){if(!list._r)list._r=requestAnimationFrame(function(){list._r=0;upd()})},{passive:true});
     [].forEach.call(sw.querySelectorAll('.sq'),function(b){b.addEventListener('click',function(){var i=cl(at+(+b.dataset.dir),0,steps.length-1);list.scrollTo({left:i*cardW(),behavior:rm.matches?'auto':'smooth'})})});
