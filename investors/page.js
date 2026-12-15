@@ -6,6 +6,17 @@
    "show more" per month, makes each entry's detail collapsible (newest open), builds a sticky index (month, day,
    topic from simple keyword rules on the title), opens and scrolls to /investors/#<id>, and turns the catches and
    roadmap into captioned plates. Without JS everything is shown, in file order. */
+/* Round 6: the shared header nav (all seven pages, a menu sheet on phones). Other pages carry it in their HTML;
+   this page's HTML is appended to by another thread, so the header is upgraded here instead. */
+(function(){
+  var d=document,nav=d.querySelector('header .f-nav');
+  if(!nav||nav.querySelector('.nv-btn'))return;
+  var t=d.createElement('template');
+  t.innerHTML="<nav class=\"f-nav\" aria-label=\"Main navigation\"><a class=\"f-hide-s\" href=\"/checks/\">Checks</a><a class=\"f-hide-s\" href=\"/results/\">Results</a><a class=\"f-hide-s\" href=\"/research/\">Research</a><a class=\"f-hide-s\" href=\"/timeline/\" aria-current=\"page\">Timeline</a><a class=\"f-hide-s\" href=\"/built-on/\">Built on</a><a class=\"f-hide-s\" href=\"/evidence/\">Evidence</a><a class=\"f-btn\" href=\"https://alicanrowe.com/info\">Get in touch</a><button class=\"nv-btn\" type=\"button\" popovertarget=\"nv-sheet\" aria-label=\"Menu: all seven pages\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9h16M4 15h16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg></button></nav>";nav.replaceWith(t.content.firstChild);
+  t.innerHTML="<div class=\"nv-sheet\" id=\"nv-sheet\" popover><div class=\"f-wrap nv-in\"><div class=\"nv-top\"><p class=\"nv-cap\"><b>Index</b> / seven pages</p><button class=\"nv-x\" type=\"button\" popovertarget=\"nv-sheet\" popovertargetaction=\"hide\" aria-label=\"Close menu\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg></button></div><nav aria-label=\"All pages\"><ol class=\"nv-list\"><li><a href=\"/\"><b>Pl. 01</b><span>Home</span></a></li><li><a href=\"/checks/\"><b>Pl. 02</b><span>Checks</span></a></li><li><a href=\"/results/\"><b>Pl. 03</b><span>Results</span></a></li><li><a href=\"/research/\"><b>Pl. 04</b><span>Research</span></a></li><li><a href=\"/timeline/\" aria-current=\"page\"><b>Pl. 05</b><span>Timeline</span></a></li><li><a href=\"/built-on/\"><b>Pl. 06</b><span>Built on</span></a></li><li><a href=\"/evidence/\"><b>Pl. 07</b><span>Evidence</span></a></li></ol></nav><p class=\"nv-foot\"><a class=\"f-btn\" href=\"https://alicanrowe.com/info\">Get in touch</a><span>Calculated so far. Nothing built yet.</span></p></div></div>";var hd=d.querySelector('header.f-bar');hd.parentNode.insertBefore(t.content.firstChild,hd.nextSibling);
+  var f=d.querySelector('footer nav a[href="/built-on/"]');
+  if(f&&!d.querySelector('footer nav a[href="/evidence/"]')){var a=d.createElement('a');a.href='/evidence/';a.textContent='Evidence';f.after(a)}
+})();
 (function(){
   var d=document,root=d.documentElement,main=d.getElementById('main');
   var prog=d.getElementById('progress'),log=prog&&prog.querySelector('.log');
@@ -125,7 +136,7 @@
   /* ---------- 5. sticky index: month filter, day jumps, topics ---------- */
   var topicCount={};items.forEach(function(it){it.tops.forEach(function(t){topicCount[t]=(topicCount[t]||0)+1})});
   var tlist=TOPICS.map(function(t){return [t[0],t[1]]}).concat([['other','Other']]).filter(function(t){return topicCount[t[0]]});
-  var state={m:'',t:''};
+  var state={m:'',t:'',d:''};
   var rail=el('nav','tlp-rail');rail.setAttribute('aria-label','Timeline index');
   var inner=el('div','tlp-rail-in');rail.appendChild(inner);
   function group(label,cls){var w=el('div','tlp-g '+(cls||''));var l=el('p','tlp-gl',label);w.appendChild(l);var u=el('div','tlp-chips');u.setAttribute('role','group');u.setAttribute('aria-label',label);w.appendChild(u);inner.appendChild(w);return u}
@@ -136,20 +147,45 @@
     b.addEventListener('click',function(){state[kind]=state[kind]===val?'':val;apply();syncChips()});
     host.appendChild(b);return b;
   }
-  var mHost=group('Month','tlp-g-m');chip(mHost,'All months',items.length,'m','');
-  months.forEach(function(g){chip(mHost,g.short,g.items.length,'m',g.key)});
-  // day jumps for the newest months (the index proper)
-  var days=el('ol','tlp-days');days.setAttribute('aria-label','Jump to a day');
-  var seen={};
-  items.forEach(function(it){
-    var dk=it.key;if(!dk||seen[dk])return;seen[dk]=1;
-    var li=el('li'),a=el('a');a.href='#'+(it.e.id||'');a.dataset.goto=it.e.id||'';
-    if(!it.e.id){a.removeAttribute('href');return}
-    var n=items.filter(function(o){return o.key===dk}).length;
-    a.append(el('span','tlp-dd',it.day+' '+MON[it.mon].charAt(0)+MON[it.mon].slice(1).toLowerCase()),el('span','tlp-n',String(n)));
-    li.appendChild(a);days.appendChild(li);
-  });
-  var dw=el('div','tlp-g tlp-g-d');dw.append(el('p','tlp-gl','Day'),days);inner.appendChild(dw);
+  /* Entries-per-day plate: one tick per entry, coloured by status; each day is a filter (replaces the month and day chips) */
+  var KIND=function(it){var b=it.e.querySelector('.badge'),t=txt(b).toLowerCase();
+    return !b?'calc':/released|measured|built/.test(t)?'meas':/progress/.test(t)?'wip':b.classList.contains('b-open')?'open':'calc'};
+  var dated=items.filter(function(it){return it.key});
+  var pl=null,dayBtns=[];
+  if(dated.length){
+    var D0=new Date(dated[dated.length-1].yr,dated[dated.length-1].mon,dated[dated.length-1].day),D1=new Date(dated[0].yr,dated[0].mon,dated[0].day);
+    var nDays=Math.round((D1-D0)/864e5)+1,byDay={};
+    dated.forEach(function(it){(byDay[it.key]=byDay[it.key]||[]).push(it)});
+    pl=el('figure','plate plate-grid tlp-plate');
+    var pc=el('p','plate-cap');var pcl=el('span');pcl.append(el('b','','Per day'),d.createTextNode(' / one tick per entry, '+plural(nDays,'day')));
+    var clr=el('button','tlp-clr','All days');clr.type='button';clr.hidden=true;
+    clr.addEventListener('click',function(){state.d='';apply();syncChips()});
+    var pcr=el('span','tlp-pc-r');pcr.append(el('span','tlp-pc-h','Choose a day to filter'),clr);pc.append(pcl,pcr);
+    var strip=el('div','tlp-strip');strip.setAttribute('role','group');strip.setAttribute('aria-label','Entries per day. Choose a day to show only its entries.');
+    var seq=0,mx=0;Object.keys(byDay).forEach(function(k){mx=Math.max(mx,byDay[k].length)});
+    strip.style.setProperty('--mx',mx);strip.style.setProperty('--cols',nDays);
+    for(var i=0;i<nDays;i++){
+      var dt=new Date(D0.getFullYear(),D0.getMonth(),D0.getDate()+i),key=dt.getFullYear()*10000+(dt.getMonth()+1)*100+dt.getDate();
+      var list=(byDay[key]||[]).slice().reverse(),mname=MON[dt.getMonth()].charAt(0)+MON[dt.getMonth()].slice(1).toLowerCase();
+      var col=el(list.length?'button':'span','tlp-day'+(list.length?'':' is-empty'));
+      if(list.length){col.type='button';col.dataset.v=key;col.setAttribute('aria-pressed','false');
+        col.setAttribute('aria-label',dt.getDate()+' '+mname+' '+dt.getFullYear()+': '+plural(list.length,'entry').replace(/entrys$/,'entries'));
+        col.addEventListener('click',(function(k){return function(){state.d=state.d===k?'':k;apply();syncChips()}})(key));dayBtns.push(col)}
+      else col.setAttribute('aria-hidden','true');
+      var st=el('span','tlp-stack');st.setAttribute('aria-hidden','true');
+      list.forEach(function(it){var t=el('i','k-'+KIND(it));t.style.setProperty('--k',seq++);st.appendChild(t)});
+      var cnt=el('span','tlp-dc',list.length?String(list.length):'');cnt.setAttribute('aria-hidden','true');
+      var dl=el('span','tlp-dl',String(dt.getDate()));dl.setAttribute('aria-hidden','true');
+      if(i===0||dt.getDate()===1){col.classList.add('is-m');dl.setAttribute('data-m',mname)}
+      col.append(cnt,st,dl);strip.appendChild(col);
+    }
+    var key=el('p','tlp-key');key.setAttribute('aria-hidden','true');
+    [['calc','Calculated'],['wip','In progress'],['open','Open'],['meas','Released']].forEach(function(k){
+      if(items.some(function(it){return KIND(it)===k[0]})){var s=el('span');s.append(el('i','k-'+k[0]),d.createTextNode(k[1]));key.appendChild(s)}});
+    pl.append(pc,strip,key);
+    prog.insertBefore(pl,prog.querySelector('.section-heading').nextSibling);
+    if(!RM&&'IntersectionObserver' in window){pl.classList.add('is-wait');var pio=new IntersectionObserver(function(es){if(es[0].isIntersecting){pl.classList.remove('is-wait');pl.classList.add('is-in');pio.disconnect()}},{threshold:.2});pio.observe(pl)}
+  }
   var tHost=group('Topic','tlp-g-t');chip(tHost,'All topics',null,'t','');
   tlist.forEach(function(t){chip(tHost,t[1],topicCount[t[0]],'t',t[0])});
   var foot=el('div','tlp-g tlp-g-f');
@@ -164,10 +200,11 @@
   prog.insertBefore(rail,log);
   prog.classList.add('tlp-grid');
 
-  function match(it){return (!state.m||it.mkey===state.m)&&(!state.t||it.tops.indexOf(state.t)>=0)}
-  function syncChips(){[].forEach.call(rail.querySelectorAll('.tlp-chip'),function(b){b.setAttribute('aria-pressed',state[b.dataset.k]===b.dataset.v?'true':'false')})}
+  function match(it){return (!state.m||it.mkey===state.m)&&(!state.t||it.tops.indexOf(state.t)>=0)&&(!state.d||it.key===state.d)}
+  function syncChips(){[].forEach.call(rail.querySelectorAll('.tlp-chip'),function(b){b.setAttribute('aria-pressed',state[b.dataset.k]===b.dataset.v?'true':'false')});
+    dayBtns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.v===state.d))});if(pl){pl.classList.toggle('has-d',!!state.d);pl.querySelector('.tlp-clr').hidden=!state.d}}
   function apply(){
-    var filt=!!state.t;
+    var filt=!!state.t||!!state.d;
     months.forEach(function(g){
       var ms=g.items.filter(match),n=0;
       g.items.forEach(function(it){
@@ -195,7 +232,7 @@
   if(UNTIL)items.forEach(function(it){it.e.addEventListener('beforematch',function(){reveal(it)})});
   function reveal(it){
     var g=it.g,idx=g.items.indexOf(it);
-    if(!match(it)){state.m='';state.t='';syncChips()}
+    if(!match(it)){state.m='';state.t='';state.d='';syncChips()}
     if(idx>=g.shown)g.shown=Math.ceil((idx+1)/STEP)*STEP;
     apply();
   }
@@ -223,7 +260,7 @@
       scrollTo(t,instant);if(it&&it.btn)it.btn.focus({preventScroll:true});return true;
     }
     if(t.closest&&t.closest('#catches'))whenCatches(function(){scrollTo(t,true)});
-    else if(t.hidden&&t.classList.contains('tlp-m')){state.m='';state.t='';syncChips();apply();scrollTo(t,instant)}
+    else if(t.hidden&&t.classList.contains('tlp-m')){state.m='';state.t='';state.d='';syncChips();apply();scrollTo(t,instant)}
     else scrollTo(t,instant);
     return true;
   }

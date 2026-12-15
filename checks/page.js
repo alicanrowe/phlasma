@@ -83,3 +83,10 @@
   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
   kick();
 })();
+
+/* Folded "Earlier research" groups: a link or hash to anything inside opens the group first */
+(function(){
+  function open(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=document.getElementById(h);if(!t)return;
+    var dd=t.closest&&t.closest('details');if(dd&&!dd.open){dd.open=true;requestAnimationFrame(function(){t.scrollIntoView({block:'start'})})}}
+  open();addEventListener('hashchange',open);
+})();

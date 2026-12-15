@@ -198,3 +198,11 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-body .plate-cap b{font-weight:400;color:var(--accent)}
 .rs-body .rs-sp .rs-h3{margin:0 0 10px}
 .rs-sp .status,.rs-dom .status{white-space:normal;height:auto;min-height:24px;padding-block:5px;line-height:1.3;max-width:100%}
+/* round 6: pacing bands sit in the paper column here (the contents rail stays visible beside them) */
+.rs-body .pb{border-image:none;background-color:#0d1113;padding-inline:clamp(20px,3vw,44px)}
+.rs-body .pb::before,.rs-body .pb::after{left:0;right:0}
+.rs-body .pb p.pb-cap{margin:0 0 var(--s-4);font:400 12px/1.4 var(--face-mono);letter-spacing:.02em;color:var(--text-2)}
+.rs-body .pb p.pb-n{margin:0;font-family:var(--face-display);font-weight:300;font-size:clamp(72px,3rem + 6vw,150px);line-height:.82;letter-spacing:-.055em;color:var(--paper)}
+.rs-body .pb p.pb-t{margin:0;padding-bottom:.3em;font-family:var(--face-display);font-weight:300;font-size:clamp(24px,1rem + 1.4vw,36px);line-height:1.1;letter-spacing:-.025em;color:var(--paper)}
+.rs-body .pb p.pb-sq{margin:clamp(28px,3vw,44px) 0 0;line-height:0}
+@media(max-width:640px){.rs-body .pb p.pb-n{font-size:clamp(64px,22vw,110px)}}

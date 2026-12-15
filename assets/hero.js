@@ -102,8 +102,8 @@ function layout() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   AL = 0; AT = 0; AW = W; AH = H;
   // the whole kept pair, its tags and dimensions fit inside the crop marks with air around them
-  M = phone ? 20 : 40; const TOP = phone ? 34 : 48, BOT = phone ? 40 : 52, LS = phone ? 0 : 52;
-  const xl = phone ? -(G1.ra + 2) : -31, xr = A + G2.ra + 3, yh = G2.ra + 9;
+  M = phone ? 20 : 40; const TOP = phone ? 46 : 48, BOT = phone ? 40 : 52, LS = phone ? 0 : 52;
+  const xl = phone ? -(G1.ra + 18) : -31, xr = A + G2.ra + 3, yh = G2.ra + 9;
   s = Math.min((AW - 2 * M - LS) / (xr - xl), (AH - TOP - BOT) / (2 * yh));
   const used = LS + (xr - xl) * s;
   ox = AL + M + LS + (-xl) * s + Math.max(0, (AW - 2 * M - used) / 2); oy = AT + TOP + (AH - TOP - BOT) / 2;
@@ -467,7 +467,8 @@ function ui(T) {
   if (ro !== lastRO) { lastRO = ro;
     for (const e of RO) { const f = e.dataset.ro;
       e.textContent = f === 'st' ? `${String(si + 1).padStart(2, '0')} / 06` : f === 'dof' ? String(dof) : (mk < 0 ? '— / 40' : `${String(mk).padStart(2, '0')} / 40`);
-      if (f === 'dof') e.classList.toggle('is-zero', dof === 0); if (f === 'mesh') e.classList.toggle('is-zero', mk >= 40); } }
+      if (f === 'dof') e.classList.toggle('is-zero', dof === 0); if (f === 'mesh') e.classList.toggle('is-zero', mk >= 40);
+      if (f !== 'st') e.parentElement.classList.toggle('is-unset', f === 'dof' ? dof === '—' : mk < 0); } }
   for (const li of CK) { const on = t >= +li.dataset.on; if (on !== (li._on || false)) { li._on = on; li.classList.toggle('on', on); } }
   if (line !== lastLine) { lastLine = line; tbLine.textContent = line; }
   const p = clamp(T / T_END); ruler.style.setProperty('--p', p.toFixed(4));
