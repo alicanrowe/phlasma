@@ -1,0 +1,146 @@
+/* family.css: the one design system shared by a family of sibling sites.
+   This file is byte-identical in every sibling repo (assets/family.css). Change it in one, copy to the others.
+   Each site sets only its identity tokens in its own page CSS: --face-display, --face-text, --accent.
+   Load order: family.css, then glass.css, then the page's own <style>. */
+:root{
+  /* ground and ink */
+  --ink-0:#090c0e;                         /* page */
+  --ink-1:#0d1113;                         /* raised fill (solid) */
+  --paper:#eef2f0;                         /* primary text */
+  --text-2:rgba(238,242,240,.68);          /* secondary text */
+  --text-3:rgba(238,242,240,.46);          /* tertiary text, labels; floor for running text */
+  --fill-1:rgba(238,242,240,.03);          /* card fill */
+  --line-0:rgba(238,242,240,.05);          /* faint: rows inside a list */
+  --line-1:rgba(238,242,240,.09);          /* standard hairline */
+  --line-2:rgba(238,242,240,.16);          /* strong: hover, active, outlines */
+  /* identity: each site overrides these three */
+  --accent:#c5dbac;
+  --face-display:system-ui,sans-serif;
+  --face-text:system-ui,sans-serif;
+  --face-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* status colours (pill dots) */
+  --ok:var(--accent);
+  --next:#eef2f0;
+  --later:rgba(238,242,240,.38);
+  /* type scale: fluid between 390 and 1440 wide */
+  --fs-display:clamp(44px,2.6rem + 4.2vw,104px);
+  --fs-h2:clamp(30px,1.4rem + 2vw,48px);
+  --fs-h3:clamp(20px,1.05rem + .45vw,26px);
+  --fs-lede:clamp(18px,1rem + .35vw,22px);
+  --fs-body:17px;
+  --fs-small:14px;
+  --fs-label:12px;
+  --lh-display:1;
+  --lh-head:1.12;
+  --lh-body:1.6;
+  --track-display:-.035em;
+  --track-head:-.02em;
+  --track-label:.08em;
+  /* space */
+  --gutter:clamp(20px,4.4vw,64px);
+  --max:1240px;
+  --read:62ch;
+  --sec:clamp(72px,4rem + 5vw,144px);       /* section padding, top and bottom */
+  --s-1:8px; --s-2:12px; --s-3:16px; --s-4:24px; --s-5:32px; --s-6:48px; --s-7:64px;
+  /* shape */
+  --r-s:6px; --r-m:10px; --r-l:16px; --r-pill:999px;
+  --bar-h:64px;
+  /* motion (glass.css holds the same curves under its own names) */
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-move:cubic-bezier(.65,0,.35,1);
+  --ease-hover:cubic-bezier(.25,.46,.45,.94);
+  --dur-hover:.16s;
+}
+@media (max-width:640px){:root{--fs-body:16px;--fs-label:11px;--bar-h:56px}}
+
+/* base */
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 16px)}
+body{margin:0;background:var(--ink-0);color:var(--paper);font-family:var(--face-text);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--accent);color:var(--ink-0)}
+html :focus-visible,html a:focus-visible,html button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+img,svg,video,canvas{max-width:100%}
+
+/* layout */
+.f-wrap{width:100%;max-width:calc(var(--max) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.f-sec{padding-block:var(--sec);border-top:1px solid var(--line-1)}
+.f-sec:first-of-type{border-top:0}
+
+/* type roles */
+.f-display{font-family:var(--face-display);font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--track-display);font-weight:400;margin:0}
+.f-h2{font-family:var(--face-display);font-size:var(--fs-h2);line-height:var(--lh-head);letter-spacing:var(--track-head);font-weight:400;margin:0;text-wrap:balance}
+.f-h3{font-family:var(--face-display);font-size:var(--fs-h3);line-height:1.25;letter-spacing:-.01em;font-weight:400;margin:0}
+.f-lede{font-size:var(--fs-lede);line-height:1.5;color:var(--text-2);max-width:var(--read);margin:0;text-wrap:pretty}
+.f-small{font-size:var(--fs-small);line-height:1.55;color:var(--text-2)}
+.f-label{font-family:var(--face-mono);font-size:var(--fs-label);line-height:16px;letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-3);font-weight:400}
+
+/* section head: label, heading, lede. One per section. */
+.f-head{display:grid;gap:var(--s-3);margin-bottom:var(--s-6);max-width:46rem}
+.f-head .f-lede{margin-top:var(--s-1)}
+
+/* links */
+.f-link{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:.22em;text-decoration-thickness:1px;transition:text-decoration-color var(--dur-hover) var(--ease-hover),color var(--dur-hover) var(--ease-hover)}
+.f-link:hover{text-decoration-color:var(--accent)}
+.f-arrow{display:inline-flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;font-size:var(--fs-small);padding:10px 0;border-bottom:1px solid var(--line-2);transition:border-color var(--dur-hover) var(--ease-hover)}
+.f-arrow:after{content:"\2192";transition:transform var(--dur-hover) var(--ease-hover)}
+.f-arrow:hover{border-color:var(--accent)}
+.f-arrow:hover:after{transform:translateX(3px)}
+
+/* buttons: one outline style, one filled style, both pills */
+.f-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line-2);color:var(--paper);background:transparent;font:inherit;font-size:var(--fs-small);text-decoration:none;cursor:pointer;transition:border-color var(--dur-hover) var(--ease-hover),background var(--dur-hover) var(--ease-hover)}
+.f-btn:hover{border-color:rgba(238,242,240,.34);background:var(--fill-1)}
+.f-btn.is-solid{background:var(--paper);color:var(--ink-0);border-color:var(--paper)}
+.f-btn.is-solid:hover{background:#fff}
+
+/* nav bar: same geometry on all three; use with glass.css (.glass .glass-bar) */
+.f-bar{height:var(--bar-h)}
+.f-bar .f-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s-5)}
+.f-mark{display:inline-flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;flex:none}
+.f-nav{display:flex;align-items:center;gap:var(--s-5);font-size:var(--fs-small)}
+.f-nav a{color:var(--text-2);text-decoration:none;transition:color var(--dur-hover) var(--ease-hover)}
+.f-nav a:hover,.f-nav a[aria-current]{color:var(--paper)}
+@media (max-width:640px){.f-nav{gap:var(--s-3);font-size:13px}.f-nav .f-hide-s{display:none}}
+/* the one nav button: same on all sites */
+.f-bar .f-btn{height:36px;padding:0 16px;color:var(--paper);font-family:var(--face-text);font-size:14px;letter-spacing:0;text-transform:none}
+/* hero top rhythm: same on all sites */
+.f-hero{padding-block:clamp(56px,2rem + 5vw,128px) var(--sec)}
+
+/* status pill: dot + mono label. data-s = ok | next | later */
+.f-pill{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 11px 0 10px;border:1px solid var(--line-2);border-radius:var(--r-pill);font-family:var(--face-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);white-space:nowrap;line-height:1}
+.f-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+.f-pill[data-s=next]:before{background:var(--next)}
+.f-pill[data-s=later]:before{background:transparent;box-shadow:inset 0 0 0 1px var(--later)}
+.f-pill[data-s=later]{color:var(--text-2)}
+
+/* spec list: label left, value right, faint row rules */
+.f-spec{margin:0;display:grid}
+.f-spec>div{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:var(--s-4);padding:14px 0;border-top:1px solid var(--line-0);align-items:baseline}
+.f-spec>div:last-child{border-bottom:1px solid var(--line-0)}
+.f-spec dt{font-family:var(--face-mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--text-3)}
+.f-spec dd{margin:0;font-size:15px;color:var(--paper)}
+@media (max-width:640px){.f-spec>div{grid-template-columns:1fr;gap:4px}}
+
+/* card: only where a group needs a container */
+.f-card{background:var(--fill-1);border:1px solid var(--line-1);border-radius:var(--r-l);padding:var(--s-5);transition:border-color var(--dur-hover) var(--ease-hover)}
+a.f-card{display:block;color:inherit;text-decoration:none}
+a.f-card:hover{border-color:var(--line-2)}
+
+/* footer: same strip on all three */
+.f-foot{border-top:1px solid var(--line-1);padding-block:var(--s-6) var(--s-7);font-size:var(--fs-small);color:var(--text-3)}
+.f-foot .f-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-6)}
+.f-foot nav{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}
+.f-foot a{color:var(--text-2);text-decoration:none;transition:color var(--dur-hover) var(--ease-hover)}
+.f-foot a:hover,.f-foot a[aria-current]{color:var(--paper)}
+.f-foot .f-label{color:var(--text-3)}
+.f-foot .f-wrap{align-items:center}
+/* sibling trio in the footer: each name in its own face (sites that list siblings load these faces) */
+.f-trio{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-5)}
+.t-p{font:400 14px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em}
+.t-m{font:400 18px/1 'Newsreader',Georgia,serif;letter-spacing:.04em}
+.t-s{font:500 16px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
+
+/* skip link */
+.f-skip{position:absolute;left:var(--gutter);top:-80px;background:var(--paper);color:var(--ink-0);padding:10px 14px;border-radius:var(--r-s);z-index:200;text-decoration:none}
+.f-skip:focus{top:12px}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

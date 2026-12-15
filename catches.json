@@ -136,12 +136,16 @@
         {
           "src": "/assets/catches/yoke-before.jpg",
           "alt": "Yoke before: the arms coloured by deflection, red at the drum end",
-          "caption": "Before: narrow strip. Red is about 1 mm."
+          "caption": "Before: narrow strip. Red is about 1 mm.",
+          "width": 1000,
+          "height": 688
         },
         {
           "src": "/assets/catches/yoke-after.jpg",
           "alt": "Yoke after: full-height beam, almost no deflection",
-          "caption": "After: full-height beam, same scale."
+          "caption": "After: full-height beam, same scale.",
+          "width": 1000,
+          "height": 688
         }
       ]
     },
@@ -192,7 +196,9 @@
         {
           "src": "/assets/heat/motors.jpg",
           "alt": "Stinger before and after, each motor coloured by how much reserve it has",
-          "caption": "Motor reserve, first version and now"
+          "caption": "Motor reserve, first version and now",
+          "width": 1640,
+          "height": 740
         }
       ],
       "link": {
@@ -215,7 +221,9 @@
         {
           "src": "/assets/heat/walls.jpg",
           "alt": "Six laser-cut parts, each before and after, coloured by wall thickness",
-          "caption": "Wall thickness against the limit, first version then now"
+          "caption": "Wall thickness against the limit, first version then now",
+          "width": 2328,
+          "height": 768
         }
       ],
       "link": {
