@@ -23,8 +23,8 @@
   function load(name,file){
     var im=new Image();im.decoding='async';
     im.onload=function(){im.ok=1;if(name==='hero')cv.classList.add('is-ready');drawn=-1;kick()};
-    im.onerror=function(){if(!im.fb){im.fb=1;im.src='/assets/stinger/'+file+'.jpg'}};
-    im.src=webp?'/assets/stinger/seq/'+file+'.webp':'/assets/stinger/'+file+'.jpg';IM[name]=im;
+    im.onerror=function(){if(!im.fb){im.fb=1;im.src='/assets/stinger/'+file+'.jpg?v=r14b'}};
+    im.src=webp?'/assets/stinger/seq/'+file+'.webp?v=r14b':'/assets/stinger/'+file+'.jpg?v=r14b';IM[name]=im;
   }
   // the assembled render first; the five index frames only once the scroll heads for them; the exploded view last
   var idxLoaded=false,expLoaded=false;
@@ -37,7 +37,7 @@
   }
   function size(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));drawn=-1}
   // cameras on the assembled render: centre (image px) and zoom over the fitted view
-  var CA={x:1000,y:790,z:1},CD={x:1080,y:760,z:0},CM={x:860,y:640,z:2.05},CY={x:905,y:480,z:2.35};
+  var CA={x:1000,y:790,z:1},CD={x:1080,y:760,z:0},CM={x:840,y:650,z:2.05},CY={x:905,y:480,z:2.35};
   function sF(){return Math.min(W/1624,H/1481)*.94}
   function sI(){return Math.max(W,H)/1600*1.02}
   function heroAt(c,a){if(!IM.hero||!IM.hero.ok||a<=0)return;var s=sF()*c.z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(IM.hero,W/2-c.x*s,H/2-c.y*s,DIM.hero[0]*s,DIM.hero[1]*s)}
@@ -67,9 +67,8 @@
       var k=seg(p,.83,.94),zz=1+.06*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
       expAt(zz,ex);
     }
-    // grade: low-key, slightly sage, vignetted; then lift black to the page ground so the stage has no box
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='saturation';ctx.fillStyle='#808080';ctx.fillRect(0,0,W,H);
-    ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c5dbac';ctx.fillRect(0,0,W,H);
+    // true colour (no tint), vignetted; then lift black to the page ground so the stage has no box
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='multiply';
     var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.12,W/2,H/2,Math.max(W,H)*.62);
     g.addColorStop(0,'rgb(255,255,255)');g.addColorStop(.7,'rgb(196,196,196)');g.addColorStop(1,'rgb(52,52,52)');
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);

@@ -44,6 +44,12 @@
           "use": "Runs the local language model that writes CAD code for the design loop.",
           "licence": "MIT",
           "url": "https://ollama.com"
+        },
+        {
+          "name": "Qwen3.8-27B (Ollama tag qwen3.8:27b)",
+          "use": "The local model that writes the CAD code in the design loop, run on the RTX 4090 machine. Stock weights, not fine-tuned.",
+          "licence": "Apache-2.0",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
         }
       ]
     },
@@ -121,6 +127,18 @@
           "use": "Algebraic multigrid solver for the stress analysis and topology optimisation.",
           "licence": "MIT",
           "url": "https://github.com/pyamg/pyamg"
+        },
+        {
+          "name": "MakeHuman base mesh",
+          "use": "Test body for the IKIYA jacket drapes: a stock male figure, 180 cm tall, that the cloth is fitted and checked on.",
+          "licence": "CC0 (assets; the MakeHuman app itself is AGPL)",
+          "url": "https://static.makehumancommunity.org/about/license.html"
+        },
+        {
+          "name": "Yale GRAB Lab OpenHand Model O",
+          "use": "Reference only: its published mass and grip force are what the simulators are checked against. No design files are built, copied or sold.",
+          "licence": "CC BY-NC 3.0 (non-commercial)",
+          "url": "https://github.com/grablab/openhand-hardware"
         }
       ]
     },
@@ -277,6 +295,5 @@
       "authors": "Martin P. Bendsøe; Ole Sigmund (A 99 line topology optimization code written in Matlab, 2001)",
       "year": "1989 / 2001"
     }
-  ],
-  "pending": "Being added once confirmed: the exact Qwen model and its licence, MakeHuman as a test body, and the Yale GRAB Lab OpenHand designs (CC BY-NC 3.0, non-commercial), planned only as a calibration reference. They are not listed as used until their licences and use are confirmed."
+  ]
 }

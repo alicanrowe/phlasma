@@ -13,7 +13,7 @@
       if(r.url){var a=e('a','bo-name',r.name);a.href=r.url;a.rel='noopener';c0.append(a)}else c0.append(e('span','bo-name',r.name));
       tr.append(c0,e('td','bo-use',r.use),e('td','bo-lic',r.lic||'—'));tb.append(tr)});
     t.append(tb);s.append(t);return s}
-  if(host)fetch('/credits.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(host)fetch('/credits.json?v=r7').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var total=d.groups.reduce(function(a,g){return a+g.items.length},0),seen=0;
     // pacing bands: a big-number statement after G.03 and G.06 so the ledger reads in three parts
     function band(cap,num,small,t,em,note,noSq){var a=e('aside','pb');a.setAttribute('aria-label',t+' '+em);
@@ -24,7 +24,7 @@
       a.append(c,row);if(!noSq)a.append(q);return a}
     var n=0;d.groups.forEach(function(g){n++;host.append(group(g.title,n,g.items.map(function(i){return{name:i.name,url:i.url,use:i.use,lic:i.licence}})));seen+=g.items.length;
       if(n===3&&d.groups.length>4)host.append(band(['G.01–03','the base'],seen,'of '+total+' tools','Rendering, platform, simulation.','What every check stands on.',''));
-      if(n===6&&d.groups.length>7)host.append(band(['Licences','two exceptions'],2,'not open source','Everything else is open source.','Two exceptions, named.','The NVIDIA driver that runs the GPU, and the Triangle mesher, which has its author’s own terms.',true))});
+      if(n===6&&d.groups.length>7)host.append(band(['Licences','two exceptions'],2,'not open source','Everything else is open source.','Two exceptions, named.','The NVIDIA driver that runs the GPU, and the Triangle mesher, which has its author’s own terms. Yale OpenHand is non-commercial and used only as a reference.',true))});
     if(d.methods&&d.methods.length){n++;host.append(group('Method',n,d.methods.map(function(i){return{name:i.name+' ('+i.authors+', '+i.year+')',use:i.use,lic:''}})))}
     if(d.pending)host.append(e('p','fig-note bo-pending',d.pending));
   }).catch(function(){host.textContent='The list did not load. Reload the page to try again.'});
