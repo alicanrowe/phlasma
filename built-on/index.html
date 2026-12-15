@@ -1,6 +1,7 @@
 <!doctype html>
-<html lang="en" data-reveal-auto=".section-heading,.work-panel,.gate-grid article,.notes article,.timeline article,.application-grid article,.lab,.fit-split,.method-list article"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The open-source tools PHLASMA is built on, what each is used for, and its licence."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#000000"><title>Built on — PHLASMA</title><link rel="stylesheet" href="/style.css?v=13a2a3dd">
+<html lang="en" data-reveal-auto=".section-heading,.work-panel,.gate-grid article,.notes article,.timeline article,.application-grid article,.lab,.fit-split,.method-list article"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="The open-source tools PHLASMA is built on, what each is used for, and its licence."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#000000"><title>Built on — PHLASMA</title><link rel="stylesheet" href="/assets/family.css">
 <link rel="stylesheet" href="/assets/glass.css">
+<link rel="stylesheet" href="/style.css?v=f2a6">
 <script>document.documentElement.classList.add('js')</script><script type="importmap">{"imports":{"three":"/assets/three/three.module.js"}}</script></head>
 <body><svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a514b"/><stop offset="1" stop-color="#1c201d"/></linearGradient>
@@ -9,40 +10,40 @@
 <radialGradient id="glg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1D847E" stop-opacity=".35"/><stop offset="1" stop-color="#1D847E" stop-opacity="0"/></radialGradient>
 <radialGradient id="glr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9694f" stop-opacity=".33"/><stop offset="1" stop-color="#d9694f" stop-opacity="0"/></radialGradient>
 <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="#e0765a" stroke-width="2"/></pattern>
-</defs></svg><a class="skip" href="#main">Skip to content</a><header class="glass glass-bar"><a class="brand" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt="">PHLASMA</a><nav aria-label="Main navigation"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a></nav><a class="contact" href="https://www.alicanrowe.com/info">Get in touch</a></header>
+</defs></svg><a class="f-skip" href="#main">Skip to content</a><header class="glass glass-bar f-bar"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><nav class="f-nav" aria-label="Main navigation"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a class="f-btn f-hide-s" href="https://alicanrowe.com/info">Get in touch</a></nav></div></header>
 <main id="main"><h1 class="vh">Built on</h1><section class="section pipeline" id="pipeline"><style>
 .fc{margin-top:56px}.fc *{box-sizing:border-box}
 .fc-grid{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;align-items:stretch}
-.fc-box{border:1px solid #5b6453;background:#000;padding:18px 16px;min-width:0}
-.fc-n{font:12px monospace;color:#c5dbac}
-.fc-box h3{font:400 21px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;margin:6px 0 8px;color:#e9ece3}
-.fc-box p{font-size:14px;line-height:1.45;color:#a4aaa0;margin:0 0 14px}
+.fc-box{border:1px solid var(--line-2);background:#000;padding:18px 16px;min-width:0}
+.fc-n{font:12px monospace;color:var(--accent)}
+.fc-box h3{font:400 21px/1.15 'Space Grotesk',Arial,sans-serif;letter-spacing:-.5px;margin:6px 0 8px;color:var(--paper)}
+.fc-box p{font-size:14px;line-height:1.45;color:var(--text-2);margin:0 0 14px}
 .fc-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.fc-chips li a{display:block;padding:2px 10px;margin:-2px -10px;color:inherit;border-radius:14px}.fc-chips li:hover{border-color:#c5dbac;background:#1a1f15}.fc-chips li a:focus-visible{outline:2px solid #c5dbac;outline-offset:3px}.fc-chips li{font-size:13px;border:1px solid #6b7362;border-radius:14px;padding:2px 10px;color:#e9ece3;background:#10130e}
-.fc-ar{position:relative;align-self:center;height:2px;background:#c5dbac}
-.fc-ar:after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid #c5dbac;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.fc-chips li a{display:block;padding:2px 10px;margin:-2px -10px;color:inherit;border-radius:14px}.fc-chips li:hover{border-color:var(--accent);background:var(--fill-1)}.fc-chips li a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.fc-chips li{font-size:13px;border:1px solid var(--line-2);border-radius:14px;padding:2px 10px;color:var(--paper);background:var(--ink-1)}
+.fc-ar{position:relative;align-self:center;height:2px;background:var(--accent)}
+.fc-ar:after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--accent);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .fc-lane{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;margin-bottom:0}
-.fc-loop{grid-column:1/6;margin:0 calc((100% - 132px)/8);position:relative;height:64px;border:2px dashed #c5dbac;border-bottom:0;margin-bottom:0}
-.fc-loop:after{content:"";position:absolute;left:-7px;bottom:-9px;border-top:9px solid #c5dbac;border-left:6px solid transparent;border-right:6px solid transparent}
-.fc-loop .fc-opt{position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);background:#000;border:1px solid #5b6453;padding:8px 14px;text-align:center;width:max-content;max-width:90%}
-.fc-opt b{font:400 15px 'Space Grotesk',Arial,sans-serif;color:#e9ece3;display:block;margin-bottom:6px}
-.fc-opt small{display:block;font-size:12px;color:#a4aaa0;margin-top:6px}
+.fc-loop{grid-column:1/6;margin:0 calc((100% - 132px)/8);position:relative;height:64px;border:2px dashed var(--accent);border-bottom:0;margin-bottom:0}
+.fc-loop:after{content:"";position:absolute;left:-7px;bottom:-9px;border-top:9px solid var(--accent);border-left:6px solid transparent;border-right:6px solid transparent}
+.fc-loop .fc-opt{position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);background:#000;border:1px solid var(--line-2);padding:8px 14px;text-align:center;width:max-content;max-width:90%}
+.fc-opt b{font:400 15px 'Space Grotesk',Arial,sans-serif;color:var(--paper);display:block;margin-bottom:6px}
+.fc-opt small{display:block;font-size:12px;color:var(--text-2);margin-top:6px}
 .fc-opt .fc-chips{justify-content:center}
 .fc-branch{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr;margin-top:0}
 .fc-branch .fc-cloth{grid-column:3}
-.fc-stem{grid-column:3;justify-self:center;width:2px;height:36px;background:#c5dbac;position:relative;margin-left:0}
-.fc-stem:after{content:"";position:absolute;bottom:-1px;left:-5px;border-top:9px solid #c5dbac;border-left:6px solid transparent;border-right:6px solid transparent}
+.fc-stem{grid-column:3;justify-self:center;width:2px;height:36px;background:var(--accent);position:relative;margin-left:0}
+.fc-stem:after{content:"";position:absolute;bottom:-1px;left:-5px;border-top:9px solid var(--accent);border-left:6px solid transparent;border-right:6px solid transparent}
 .fc-mob{display:none}
-.fc-note{font-size:13px;color:#a4aaa0;margin-top:28px;max-width:70ch}
+.fc-note{font-size:13px;color:var(--text-2);margin-top:28px;max-width:70ch}
 @media(max-width:900px){
 .fc-grid{grid-template-columns:1fr}
 .fc-ar{width:2px;height:30px;justify-self:center}
-.fc-ar:after{right:auto;top:auto;left:-5px;bottom:-1px;border-top:9px solid #c5dbac;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0}
+.fc-ar:after{right:auto;top:auto;left:-5px;bottom:-1px;border-top:9px solid var(--accent);border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:0}
 .fc-lane,.fc-branch{display:none}
 .fc-mob{display:block;margin-top:0}
-.fc-mob .fc-box{margin:24px 0 0 22px;border-style:dashed;border-color:#c5dbac}
+.fc-mob .fc-box{margin:24px 0 0 22px;border-style:dashed;border-color:var(--accent)}
 .fc-mob .fc-ar{margin-left:22px;justify-self:start}
-.fc-mob .fc-tag{margin:10px 0 0 22px;font-size:13px;color:#a4aaa0}
+.fc-mob .fc-tag{margin:10px 0 0 22px;font-size:13px;color:var(--text-2)}
 }
 </style><div class="section-heading"><h2>How the tools<br>fit together.</h2><p>Each stage hands its result to the next. All of it is open source with the licences listed below, apart from the NVIDIA driver that runs the GPU and the Triangle mesher, which has its author's own terms.</p></div>
 <div class="fc" role="group" aria-label="Flowchart of the PHLASMA tool pipeline">
@@ -51,7 +52,7 @@
 <div class="fc-branch"><div class="fc-stem"></div></div>
 <div class="fc-branch"><div class="fc-cloth"><div class="fc-box "><span class="fc-n">side branch</span><h3>Cloth</h3><p>Panels meshed in 2D, then draped on the GPU with an XPBD constraint solver.</p><ul class="fc-chips"><li><a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">NVIDIA Warp</a></li><li><a href="https://www.cs.cmu.edu/~quake/triangle.html" target="_blank" rel="noopener">Triangle</a></li></ul></div></div></div>
 <div class="fc-mob"><div class="fc-box "><span class="fc-n">loops back to step 1</span><h3>Optimizer</h3><p>Sends design changes back to Design. Not yet run on a real part.</p><ul class="fc-chips"><li><a href="https://optuna.org" target="_blank" rel="noopener">Optuna</a></li><li><a href="https://github.com/CyberAgentAILab/cmaes" target="_blank" rel="noopener">cmaes</a></li></ul></div><div class="fc-box "><span class="fc-n">branches from step 2</span><h3>Cloth</h3><p>Panels meshed in 2D, then draped on the GPU with an XPBD constraint solver.</p><ul class="fc-chips"><li><a href="https://github.com/NVIDIA/warp" target="_blank" rel="noopener">NVIDIA Warp</a></li><li><a href="https://www.cs.cmu.edu/~quake/triangle.html" target="_blank" rel="noopener">Triangle</a></li></ul></div></div>
-</div><p class="fc-note">Full list with licences below. Ubuntu Linux and the NVIDIA driver with CUDA and OptiX underneath. These are the software tools. No hardware has been built.</p></section><section class="section credits"><div class="section-heading"><h2>Built on<br>open source.</h2></div><div id="credits-list"><noscript>This page needs JavaScript to list the tools.</noscript></div></section><footer><a class="brand" href="/"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt="">PHLASMA</a><span>Software for physical things. <a href="/built-on/">Built on open source</a></span><span>Independent. In development.</span><a href="https://www.alicanrowe.com/">Alican Rowe</a></footer></main><script src="/assets/motion.js" defer></script><script>(function(){var host=document.getElementById('credits-list');function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
+</div><p class="fc-note">Full list with licences below. Ubuntu Linux and the NVIDIA driver with CUDA and OptiX underneath. These are the software tools. No hardware has been built.</p></section><section class="section credits"><div class="section-heading"><h2>Built on<br>open source.</h2></div><div id="credits-list"><noscript>This page needs JavaScript to list the tools.</noscript></div></section></main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer><script src="/assets/motion.js" defer></script><script>(function(){var host=document.getElementById('credits-list');function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n}
 fetch('/credits.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){d.groups.forEach(function(g){var s=e('section','credit-group');s.append(e('h3','',g.title));g.items.forEach(function(i){var r=e('div','credit');var a=e('a','credit-name',i.name);a.href=i.url;a.rel='noopener';r.append(a,e('span','credit-use',i.use),e('span','credit-lic',i.licence));s.append(r)});host.append(s)});
 if(d.methods&&d.methods.length){var m=e('section','credit-group');m.append(e('h3','','Method'));d.methods.forEach(function(i){var r=e('div','credit');r.append(e('span','credit-name',i.name+' ('+i.authors+', '+i.year+')'),e('span','credit-use',i.use),e('span','credit-lic',''));m.append(r)});host.append(m)}
 if(d.pending)host.append(e('p','credit-note',d.pending))}).catch(function(){host.textContent='The list did not load. Reload the page to try again.'})})()</script></body></html>
