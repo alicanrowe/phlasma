@@ -14,7 +14,17 @@
       tr.append(c0,e('td','bo-use',r.use),e('td','bo-lic',r.lic||'—'));tb.append(tr)});
     t.append(tb);s.append(t);return s}
   if(host)fetch('/credits.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    var n=0;d.groups.forEach(function(g){n++;host.append(group(g.title,n,g.items.map(function(i){return{name:i.name,url:i.url,use:i.use,lic:i.licence}})))});
+    var total=d.groups.reduce(function(a,g){return a+g.items.length},0),seen=0;
+    // pacing bands: a big-number statement after G.03 and G.06 so the ledger reads in three parts
+    function band(cap,num,small,t,em,note,noSq){var a=e('aside','pb');a.setAttribute('aria-label',t+' '+em);
+      var c=e('p','pb-cap');c.append(e('b','',cap[0]),document.createTextNode(' / '+cap[1]));
+      var row=e('div','pb-row'),pn=e('p','pb-n',String(num));pn.append(e('small','',small));
+      var pt=e('p','pb-t',t+' ');pt.append(e('em','',em));if(note)pt.append(e('small','',note));row.append(pn,pt);
+      var q=e('p','pb-sq');q.setAttribute('aria-hidden','true');for(var k=0;k<total;k++){var i=e('i',k<seen?'on':'');q.append(i)}
+      a.append(c,row);if(!noSq)a.append(q);return a}
+    var n=0;d.groups.forEach(function(g){n++;host.append(group(g.title,n,g.items.map(function(i){return{name:i.name,url:i.url,use:i.use,lic:i.licence}})));seen+=g.items.length;
+      if(n===3&&d.groups.length>4)host.append(band(['G.01–03','the base'],seen,'of '+total+' tools','Rendering, platform, simulation.','What every check stands on.',''));
+      if(n===6&&d.groups.length>7)host.append(band(['Licences','two exceptions'],2,'not open source','Everything else is open source.','Two exceptions, named.','The NVIDIA driver that runs the GPU, and the Triangle mesher, which has its author’s own terms.',true))});
     if(d.methods&&d.methods.length){n++;host.append(group('Method',n,d.methods.map(function(i){return{name:i.name+' ('+i.authors+', '+i.year+')',use:i.use,lic:''}})))}
     if(d.pending)host.append(e('p','fig-note bo-pending',d.pending));
   }).catch(function(){host.textContent='The list did not load. Reload the page to try again.'});

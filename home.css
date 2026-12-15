@@ -422,3 +422,7 @@ html.rm .kp-tag,html.rm .kp-lead-svg,html.rm .kp-hud,html:not(.js) .kp-hud{displ
   .seq-note .f-link,.fl-cols .f-link{display:inline-block;padding-block:12px}
 }
 .section.end{border-top:0}
+
+/* round 6: readouts stay hidden until the stage sets them (no placeholder dashes) */
+.hud p.is-unset,.tb-ro.is-unset{visibility:hidden}
+@media(max-width:860px){.sk-art{height:min(104vw,560px)}}

@@ -37,25 +37,87 @@ function yoke(c,W,H,t){
   return t>4.4;
 }
 
-/* ---- Pl. 00 on /results/stinger/: six-chisel drum indexed by a Geneva drive ---- */
+/* ---- Pl. 00 on /results/stinger/: six-chisel drum indexed by a Geneva drive ----
+   The drive pin turns at a steady rate; while it is in a slot the wheel (and the drum, 1:1) turns 60 degrees with the
+   true Geneva motion, then locks while the stones stroke under the chisel at the bottom. Fine hatching, no fills. */
+var DR={cap:null,last:-1};
+function hatch(c,x0,y0,x1,y1,gap,ang){ // parallel lines over a box, caller clips
+  var ca=Math.cos(ang),sa=Math.sin(ang),cx=(x0+x1)/2,cy=(y0+y1)/2,L=Math.hypot(x1-x0,y1-y0)/2+2;
+  c.beginPath();for(var d=-L;d<=L;d+=gap){c.moveTo(cx-sa*d-ca*L,cy+ca*d-sa*L);c.lineTo(cx-sa*d+ca*L,cy+ca*d+sa*L)}c.stroke()}
 function drum(c,W,H,t){
-  var cx=W*.4,cy=H*.45,R=Math.min(W*.85,H)*.27,step=2.6,n=Math.floor(t/step),f=(t%step)/step,a=(n+(RM?0:ease(Math.min(1,f/.45))))*Math.PI/3;
-  c.lineWidth=.7;
-  for(var i=0;i<14;i++){c.strokeStyle='rgba('+S+','+(i%4===0?.4:.13)+')';c.beginPath();c.arc(cx,cy,R*(.28+i*.055),0,7);c.stroke()}
-  // six guides
-  for(i=0;i<6;i++){var g=a+i*Math.PI/3-Math.PI/2,ca=Math.cos(g),sa=Math.sin(g),on=i===((6-n%6)%6);
-    for(var k=-3;k<=3;k++){var o=k*2.2;c.strokeStyle='rgba('+S+','+(on?.8:.42)+')';c.beginPath();c.moveTo(cx+ca*R*.3-sa*o,cy+sa*R*.3+ca*o);c.lineTo(cx+ca*R*1.08-sa*o,cy+sa*R*1.08+ca*o);c.stroke()}
-    c.fillStyle='rgba('+S+',.9)';c.fillRect(cx+ca*R*1.13-2,cy+sa*R*1.13-2,4,4)}
-  c.strokeStyle='rgba('+S+',.85)';c.lineWidth=1.1;c.beginPath();c.arc(cx,cy,R*.22,0,7);c.stroke();
-  // Geneva wheel beside the drum
-  var gx=cx+R*1.55,gy=cy-R*.6,gr=R*.3,pa=t*Math.PI*2/step;if(RM)pa=0;
-  c.lineWidth=.8;c.strokeStyle='rgba('+S+',.55)';c.beginPath();c.arc(gx,gy,gr,0,7);c.stroke();
-  c.strokeStyle='rgba('+S+',.2)';for(i=0;i<6;i++){c.beginPath();c.arc(gx,gy,gr*(.35+i*.11),0,7);c.stroke()}
-  c.fillStyle='rgba('+P+',.85)';c.fillRect(gx+Math.cos(pa)*gr*.8-2,gy+Math.sin(pa)*gr*.8-2,4,4);
-  c.strokeStyle='rgba('+P+',.3)';c.beginPath();c.moveTo(gx,gy);c.lineTo(gx+Math.cos(pa)*gr*.8,gy+Math.sin(pa)*gr*.8);c.stroke();
-  // stone table below, hatched
-  var sy=cy+R*1.32,sx0=cx-R*1.1,sx1=cx+R*1.1;c.strokeStyle='rgba('+P+',.35)';c.beginPath();c.rect(sx0,sy,sx1-sx0,H*.07);c.stroke();
-  c.strokeStyle='rgba('+P+',.12)';c.beginPath();for(var x=sx0;x<sx1;x+=6){c.moveTo(x,sy+H*.07);c.lineTo(Math.min(sx1,x+H*.07),sy)}c.stroke();
+  var PER=3.2,TAU=Math.PI*2,narrow=W<560;
+  var cx=W*.4,cy=H*.43,R=Math.min(W*.78,H)*.29;
+  // drive pin: one turn per step; engaged for the 120 degrees around the line of centres (6-slot Geneva)
+  var ph=RM?0:t/PER,n=Math.floor(ph),f=ph-n,phi=(f-.5)*TAU; // phi=0 mid-index
+  var eng=Math.abs(phi)<=Math.PI/3,C=Math.min(R*.5,W*(narrow?.08:.1)),ga=C*.5,gb=C*Math.cos(Math.PI/6);
+  var th=eng?Math.atan2(ga*Math.sin(phi),C-ga*Math.cos(phi)):(phi<0?-Math.PI/6:Math.PI/6); // -30..30 deg
+  if(RM){th=Math.PI/6;n=0}
+  var A=n*Math.PI/3+th+Math.PI/6; // drum angle
+  var act=((6-((n+(th>=Math.PI/6-1e-6?1:0))%6))%6); // the guide at the bottom
+  // drum face: turned rings and fine radial hatching
+  c.lineWidth=.6;
+  for(var i=0;i<22;i++){var rr=R*(.2+i*.042);c.strokeStyle='rgba('+S+','+(i%5===0?.34:.09)+')';c.beginPath();c.arc(cx,cy,rr,0,TAU);c.stroke()}
+  c.strokeStyle='rgba('+S+',.07)';c.beginPath();
+  for(i=0;i<180;i++){var g=A+i*TAU/180,r0=R*(i%2?.62:.5);c.moveTo(cx+Math.cos(g)*r0,cy+Math.sin(g)*r0);c.lineTo(cx+Math.cos(g)*R*1.08,cy+Math.sin(g)*R*1.08)}c.stroke();
+  c.strokeStyle='rgba('+S+',.6)';c.lineWidth=1;c.beginPath();c.arc(cx,cy,R*1.08,0,TAU);c.stroke();
+  // hub and bolt circle
+  c.strokeStyle='rgba('+S+',.85)';c.lineWidth=1.1;c.beginPath();c.arc(cx,cy,R*.18,0,TAU);c.stroke();
+  c.lineWidth=.7;for(i=0;i<6;i++){var bg=A+i*TAU/6+Math.PI/6;c.strokeStyle='rgba('+S+',.6)';c.beginPath();c.arc(cx+Math.cos(bg)*R*.3,cy+Math.sin(bg)*R*.3,R*.032,0,TAU);c.stroke()}
+  c.beginPath();c.moveTo(cx-R*.07,cy);c.lineTo(cx+R*.07,cy);c.moveTo(cx,cy-R*.07);c.lineTo(cx,cy+R*.07);c.stroke();
+  // six guides, each holding a chisel: clamp block and a tapered blade, hatched along its length; bevel cross-hatched
+  for(i=0;i<6;i++){
+    var gg=A+i*TAU/6+Math.PI/2,ca=Math.cos(gg),sa=Math.sin(gg),on=i===act;
+    c.save();c.translate(cx,cy);c.rotate(gg);
+    var r0=R*.42,r1=R*1.02,r2=R*1.42,w=R*.13,wt=R*.1;
+    // clamp
+    c.beginPath();c.rect(r0,-w*.75,r1-r0,w*1.5);c.strokeStyle='rgba('+S+','+(on?.85:.5)+')';c.lineWidth=.9;c.stroke();
+    c.save();c.clip();c.lineWidth=.5;c.strokeStyle='rgba('+S+','+(on?.42:.2)+')';hatch(c,r0,-w,r1,w,2.4,Math.PI/4);c.restore();
+    c.beginPath();c.arc((r0+r1)/2,0,w*.22,0,TAU);c.strokeStyle='rgba('+P+','+(on?.6:.3)+')';c.stroke();
+    // blade
+    c.beginPath();c.moveTo(r1-R*.1,-w*.5);c.lineTo(r2-R*.08,-wt*.5);c.lineTo(r2,wt*.5);c.lineTo(r1-R*.1,w*.5);c.closePath();
+    c.strokeStyle='rgba('+(on?P:S)+','+(on?.9:.6)+')';c.lineWidth=.9;c.stroke();
+    c.save();c.clip();c.lineWidth=.45;c.strokeStyle='rgba('+S+','+(on?.5:.26)+')';
+    c.beginPath();for(var k=-w*.5;k<=w*.5;k+=1.8){c.moveTo(r1-R*.1,k);c.lineTo(r2,k*.8)}c.stroke();
+    c.strokeStyle='rgba('+P+','+(on?.55:.22)+')';c.beginPath();for(var q=0;q<10;q++){var xq=r2-R*.08+q*R*.008;c.moveTo(xq,-wt);c.lineTo(xq,wt)}c.stroke();
+    c.restore();
+    c.restore();
+    c.fillStyle='rgba('+S+','+(on?.95:.6)+')';c.fillRect(cx+ca*R*1.08-2,cy+sa*R*1.08-2,4,4);
+  }
+  // stones: three grits on a carriage under the bottom chisel; they stroke while the drum is locked
+  var dwell=eng?0:1,sw=R*.46,sh=R*.2,gap=R*.05,sy=cy+R*1.47,stroke=RM?0:Math.sin((ph*TAU)*1.5)*R*.16*dwell;
+  var sx=cx-1.5*sw-gap+stroke;
+  c.strokeStyle='rgba('+P+',.22)';c.lineWidth=.7;c.beginPath();c.moveTo(cx-R*1.35,sy+sh+R*.08);c.lineTo(cx+R*1.35,sy+sh+R*.08);c.stroke();
+  for(i=0;i<3;i++){var x0=sx+i*(sw+gap);
+    c.beginPath();c.rect(x0,sy,sw,sh);c.strokeStyle='rgba('+P+',.55)';c.lineWidth=.8;c.stroke();
+    c.save();c.clip();c.lineWidth=.45;c.strokeStyle='rgba('+P+','+(.1+i*.06)+')';hatch(c,x0,sy,x0+sw,sy+sh,[3.6,2.6,1.8][i],-Math.PI/4);
+    if(i===1){c.strokeStyle='rgba('+P+',.08)';hatch(c,x0,sy,x0+sw,sy+sh,2.6,Math.PI/4)}c.restore();
+  }
+  // contact: a few sparks of slurry at the bevel while it hones
+  if(dwell&&!RM){var rg=rnd(1+Math.floor(t*12));c.fillStyle='rgba('+S+',.8)';for(i=0;i<6;i++){var u=rg(),v=rg();c.fillRect(cx+(u-.5)*R*.3,sy-2-v*R*.12,1.5,1.5)}}
+  // Geneva drive, up and to the right, turning with the drum (1:1)
+  var gx=W*(narrow?.8:.79),gy=H*(narrow?.3:.27),gr=gb,dx=gx+C,dy=gy;
+  var GA=A; // the wheel turns with the drum
+  c.save();c.beginPath();c.arc(gx,gy,gr,0,TAU);c.clip();
+  c.lineWidth=.45;c.strokeStyle='rgba('+S+',.3)';hatch(c,gx-gr,gy-gr,gx+gr,gy+gr,2.2,Math.PI/4);
+  c.fillStyle='#090c0e';for(i=0;i<6;i++){var lg=GA+i*TAU/6+Math.PI/6;c.beginPath();c.arc(gx+Math.cos(lg)*C,gy+Math.sin(lg)*C,ga*.62,0,TAU);c.fill()}
+  c.restore();
+  c.lineWidth=.9;c.strokeStyle='rgba('+S+',.7)';
+  for(i=0;i<6;i++){var lg2=GA+i*TAU/6+Math.PI/6,ox=gx+Math.cos(lg2)*C,oy=gy+Math.sin(lg2)*C;c.beginPath();c.arc(ox,oy,ga*.62,lg2+Math.PI-1.02,lg2+Math.PI+1.02);c.stroke()}
+  for(i=0;i<6;i++){var sg=GA+i*TAU/6,ca2=Math.cos(sg),sa2=Math.sin(sg),sl=C-ga,sw2=R*.05;
+    c.fillStyle='#090c0e';c.save();c.translate(gx,gy);c.rotate(sg);c.fillRect(sl,-sw2,gr-sl+2,sw2*2);c.beginPath();c.moveTo(gr+1,-sw2);c.lineTo(sl,-sw2);c.arc(sl,0,sw2,-Math.PI/2,Math.PI/2,true);c.lineTo(gr+1,sw2);c.stroke();c.restore()}
+  c.beginPath();c.arc(gx,gy,R*.07,0,TAU);c.stroke();
+  // drive crank and pin (pin angle phi, measured from the line of centres, pointing back at the wheel)
+  var pa=Math.PI+(RM?Math.PI/3:phi),px=dx+Math.cos(pa)*ga,py=dy+Math.sin(pa)*ga;
+  c.strokeStyle='rgba('+P+',.35)';c.lineWidth=.7;c.beginPath();c.arc(dx,dy,ga*1.12,0,TAU);c.stroke();
+  c.strokeStyle='rgba('+P+',.12)';for(i=1;i<5;i++){c.beginPath();c.arc(dx,dy,ga*1.12*i/5,0,TAU);c.stroke()}
+  c.strokeStyle='rgba('+P+',.75)';c.lineWidth=1;c.beginPath();c.moveTo(dx,dy);c.lineTo(px,py);c.stroke();
+  c.fillStyle=eng?'rgba('+S+',1)':'rgba('+P+',.85)';c.fillRect(px-2.5,py-2.5,5,5);
+  // drum to wheel: the 1:1 coupling as a fine belt
+  c.strokeStyle='rgba('+S+',.18)';c.lineWidth=.6;c.beginPath();c.moveTo(cx+R*.18*Math.cos(-.9),cy+R*.18*Math.sin(-.9));c.lineTo(gx-R*.07,gy);c.stroke();
+  // caption: which chisel is on the stones (DOM text, not canvas)
+  if(!DR.cap)DR.cap=c.canvas.parentNode.querySelector('.plate-cap span:last-child');
+  var shown=eng?-1:((n+(phi>0?1:0))%6+6)%6;
+  if(DR.cap&&shown!==DR.last){DR.last=shown;DR.cap.textContent=shown<0?'indexing 60°':'chisel '+(shown+1)+' of 6 on the stones'}
   return RM;
 }
 
@@ -105,4 +167,11 @@ var ARTS={yoke:yoke,drum:drum,truss:truss,field:field};
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;go()}).observe(fig);else{vis=true;go()}
   document.addEventListener('visibilitychange',go);
 });
+})();
+
+/* Folded "Earlier research" groups: a link or hash to anything inside opens the group first */
+(function(){
+  function open(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var t=document.getElementById(h);if(!t)return;
+    var dd=t.closest&&t.closest('details');if(dd&&!dd.open){dd.open=true;requestAnimationFrame(function(){t.scrollIntoView({block:'start'})})}}
+  open();addEventListener('hashchange',open);
 })();

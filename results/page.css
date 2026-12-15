@@ -211,3 +211,4 @@
 .fg figure>.fig-note{margin-top:6px;font-size:13px}
 @media(max-width:1000px){.dg-facts{grid-template-columns:1fr}.dg-facts li{border-right:0}}
 .op h1.sm{font-size:clamp(40px,1rem + 3.4vw,76px)}
+.rs-eg{padding-block:clamp(16px,2vw,32px)}.rs-eg .eg{margin-top:0}
