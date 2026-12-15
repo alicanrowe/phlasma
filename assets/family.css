@@ -1,5 +1,5 @@
-/* family.css: the one design system shared by p0xter.com, mothron.com and phlasma.com.
-   This file is byte-identical in all three repos (assets/family.css). Change it in one, copy to the other two.
+/* family.css: the one design system shared by a family of sibling sites.
+   This file is byte-identical in every sibling repo (assets/family.css). Change it in one, copy to the others.
    Each site sets only its identity tokens in its own page CSS: --face-display, --face-text, --accent.
    Load order: family.css, then glass.css, then the page's own <style>. */
 :root{
@@ -58,7 +58,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 16px)}
 body{margin:0;background:var(--ink-0);color:var(--paper);font-family:var(--face-text);font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 ::selection{background:var(--accent);color:var(--ink-0)}
-:focus-visible{outline:1px solid var(--accent);outline-offset:4px;border-radius:2px}
+html :focus-visible,html a:focus-visible,html button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
 img,svg,video,canvas{max-width:100%}
 
 /* layout */
@@ -100,6 +100,10 @@ img,svg,video,canvas{max-width:100%}
 .f-nav a{color:var(--text-2);text-decoration:none;transition:color var(--dur-hover) var(--ease-hover)}
 .f-nav a:hover,.f-nav a[aria-current]{color:var(--paper)}
 @media (max-width:640px){.f-nav{gap:var(--s-3);font-size:13px}.f-nav .f-hide-s{display:none}}
+/* the one nav button: same on all sites */
+.f-bar .f-btn{height:36px;padding:0 16px;color:var(--paper);font-family:var(--face-text);font-size:14px;letter-spacing:0;text-transform:none}
+/* hero top rhythm: same on all sites */
+.f-hero{padding-block:clamp(56px,2rem + 5vw,128px) var(--sec)}
 
 /* status pill: dot + mono label. data-s = ok | next | later */
 .f-pill{display:inline-flex;align-items:center;gap:8px;height:26px;padding:0 11px 0 10px;border:1px solid var(--line-2);border-radius:var(--r-pill);font-family:var(--face-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--paper);white-space:nowrap;line-height:1}
@@ -128,6 +132,12 @@ a.f-card:hover{border-color:var(--line-2)}
 .f-foot a{color:var(--text-2);text-decoration:none;transition:color var(--dur-hover) var(--ease-hover)}
 .f-foot a:hover,.f-foot a[aria-current]{color:var(--paper)}
 .f-foot .f-label{color:var(--text-3)}
+.f-foot .f-wrap{align-items:center}
+/* sibling trio in the footer: each name in its own face (sites that list siblings load these faces) */
+.f-trio{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-2) var(--s-5)}
+.t-p{font:400 14px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em}
+.t-m{font:400 18px/1 'Newsreader',Georgia,serif;letter-spacing:.04em}
+.t-s{font:500 16px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.01em}
 
 /* skip link */
 .f-skip{position:absolute;left:var(--gutter);top:-80px;background:var(--paper);color:var(--ink-0);padding:10px 14px;border-radius:var(--r-s);z-index:200;text-decoration:none}
