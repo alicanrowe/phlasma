@@ -200,7 +200,7 @@ details.more{margin-top:24px}details.more summary{cursor:pointer;color:var(--mut
 
 
 /* ===== family layer (assets/family.css loads first) ===== */
-:focus-visible{outline:1px solid var(--accent);outline-offset:4px;border-radius:2px}
+:focus-visible,a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:4px;border-radius:2px}
 .defs{position:absolute}
 /* page gutters follow the family grid */
 .hero,.lab,.section,.show{margin-inline:max(var(--gutter),calc((100% - var(--max))/2))}
