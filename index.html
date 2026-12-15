@@ -1,12 +1,173 @@
 <!doctype html>
-<html lang="en" data-reveal-auto=".f-head,.f-rows>div,.home-fig,.pair,.home-lede"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PHLASMA is an independent toolset for designing physical things. Robot and mechanism design, simulation and checks built for agent-driven work."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#090c0e"><meta property="og:title" content="PHLASMA — Software for physical things"><meta property="og:description" content="Designs robots and parts, then checks them before anything is made."><meta property="og:type" content="website"><meta property="og:url" content="https://phlasma.com/"><meta property="og:image" content="https://phlasma.com/assets/stinger/hero.jpg"><meta name="twitter:card" content="summary_large_image"><title>PHLASMA — Requirements to a judged design, with the evidence attached</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
+<html lang="en" data-reveal-auto=".rj-cols>div,.cmp-wrap,.home-why .f-head,.kp-fig,.kp-text,.tl-list li,.home-links>a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PHLASMA is constraint-driven, agent-first CAD. Requirements in, designs generated backwards from the goal, judged by deterministic physics checks, with the evidence written as it goes."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#090c0e"><meta property="og:title" content="PHLASMA — Software for physical things"><meta property="og:description" content="Requirements in. A judged design out, with the evidence attached."><meta property="og:type" content="website"><meta property="og:url" content="https://phlasma.com/"><meta property="og:image" content="https://phlasma.com/assets/stinger/hero.jpg"><meta name="twitter:card" content="summary_large_image"><title>PHLASMA — Requirements to a judged design, with the evidence attached</title>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/family.css">
 <link rel="stylesheet" href="/assets/glass.css">
 <link rel="stylesheet" href="/style.css?v=r3a">
-<script>document.documentElement.classList.add('js')</script><script type="importmap">{"imports":{"three":"/assets/three/three.module.js"}}</script></head>
-<body><a class="f-skip" href="#main">Skip to content</a><header class="glass glass-bar f-bar"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><nav class="f-nav" aria-label="Main navigation"><a class="f-hide-s" href="/checks/">Checks</a><a class="f-hide-s" href="/results/">Results</a><a class="f-hide-s" href="/research/">Research</a><a class="f-hide-s" href="/timeline/">Timeline</a><a class="f-btn" href="https://alicanrowe.com/info">Get in touch</a></nav></div></header>
-<main id="main"><section class="f-hero home-hero"><h1 class="f-display">Requirements in.<em>A judged design out, with the evidence attached.</em></h1><p class="f-lede">In minutes, with no PLM system. PHLASMA writes one sealed record while it designs, so anyone can check it offline. <a class="f-link" href="/evidence/">See an evidence record</a></p><figure class="home-fig"><img src="/assets/stinger/hero.jpg" alt="Stinger, an automatic chisel sharpener: tower, tilting drum of six chisels and three stones" fetchpriority="high" decoding="async" width="2000" height="1599"><figcaption><span>Stinger, an automatic chisel sharpener. Designed and checked in PHLASMA.</span><a class="f-arrow" href="/results/">See the results</a></figcaption></figure></section>
-<section class="section" id="evidence"><div class="f-rows"><div><h2 class="f-h3">Written while it designs.</h2><p>Each requirement is tied to the check that answers it, as the design is made. Nobody links them by hand afterwards.</p></div><div><h2 class="f-h3">One sealed file.</h2><p>The record carries a hash, so any change to it shows. It can be checked offline, with no server and no licence.</p></div><div><h2 class="f-h3">Hands off to your CAD.</h2><p>PHLASMA writes clean STEP AP242 assemblies. It does not replace your CAD or PLM.</p></div></div><p class="f-small home-note">Results come from simulation, and nothing has been built. Traceability is not new: PLM systems do it well. What is new here is that the record comes out of the design run itself. <a class="f-link" href="/evidence/">How it works</a></p></section>
-<section class="section"><p class="home-lede">PHLASMA designs robots and parts, then checks them before anything is made.</p><a href="/results/heat-maps/"><figure class="home-fig" style="margin:0"><img src="/assets/heat/motors.jpg" alt="Stinger before and after, each motor coloured by how much reserve it has" loading="lazy" decoding="async" width="1640" height="740"><figcaption><b>Stinger</b><span>Before and after: every motor now has at least 2&times; reserve. Calculated from the CAD, not measured.</span></figcaption></figure></a></section>
-<section class="section home-why" id="garments"><div class="f-head"><h2 class="f-h2">A fast machine still needs the plan.</h2><p class="f-lede">The GPU is a very fast sewing machine, but speed is not the plan. An agent clicking through someone else's CAD cannot check its own work. PHLASMA does.</p></div><figure class="pair"><div><span class="f-pill" data-s="later">Before: 1.07 mm</span><img src="/assets/home/yoke-before.jpg" alt="Yoke before: red at the drum end, about 1 mm of twist" loading="lazy" decoding="async" width="918" height="630"></div><div><span class="f-pill">After: 0.09 mm</span><img src="/assets/home/yoke-after.jpg" alt="Yoke after the fix, almost no movement" loading="lazy" decoding="async" width="918" height="630"></div><figcaption>A catch on the Stinger. The arm yoke twisted under load, the checks found it, and a taller beam fixed it. Calculated, not built.</figcaption></figure><div class="f-rows"><div><h3 class="f-h3">It checks its own work.</h3><a class="f-arrow" href="/timeline/#catches">The catches log</a></div><div><h3 class="f-h3">It is built for agents.</h3><a class="f-arrow" href="/checks/">How the checks run</a></div><div><h3 class="f-h3">It is ours to run.</h3><a class="f-arrow" href="/built-on/">Built on open source</a></div></div><p class="f-small home-note">CLO3D is still ahead on collars and overlaps. A language model only reads your request; which one is your choice, a cloud model or one you run yourself. Fully offline use is the aim and is untested.</p></section>
-</main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer><script src="/assets/motion.js" defer></script></body></html>
+<link rel="stylesheet" href="/home.css?v=h1">
+<script>(function(r){r.classList.add('js');var m=matchMedia('(prefers-reduced-motion: reduce)').matches;if(m)r.classList.add('rm');if(!m&&matchMedia('(min-width:900px) and (min-height:560px)').matches)r.classList.add('seq-pin')})(document.documentElement)</script></head>
+<body><a class="f-skip" href="#main">Skip to content</a><header class="glass glass-bar f-bar"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt="" width="30" height="30"><span class="f-word">PHLASMA</span></a><nav class="f-nav" aria-label="Main navigation"><a class="f-hide-s" href="/checks/">Checks</a><a class="f-hide-s" href="/results/">Results</a><a class="f-hide-s" href="/research/">Research</a><a class="f-hide-s" href="/timeline/">Timeline</a><a class="f-btn" href="https://alicanrowe.com/info">Get in touch</a></nav></div></header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+ <div class="f-wrap hero-grid">
+  <p class="hero-status"><span class="f-pill" data-s="next">In development</span><span>Constraint-driven, agent-first CAD</span></p>
+   <h1 id="hero-h" class="hero-h"><span>Requirements in.</span> <em>A judged design out.</em></h1>
+  <div class="hero-side">
+   <p class="hero-lede">PHLASMA generates designs backwards from your requirements, judges them with deterministic physics checks, keeps the best one that passes, and writes the evidence as it goes.</p>
+   <div class="hero-cta"><a class="cta" href="/results/">See the results<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="cta-link" href="/checks/">How the checks run</a></div>
+  </div>
+
+  <figure class="loop" aria-label="The PHLASMA loop, drawn live on a spur gear pair. An illustration.">
+   <div class="loop-art">
+    <canvas class="loop-cv" aria-hidden="true"></canvas>
+    <span class="cm cm-tl" aria-hidden="true"></span><span class="cm cm-tr" aria-hidden="true"></span><span class="cm cm-bl" aria-hidden="true"></span><span class="cm cm-br" aria-hidden="true"></span>
+    <div class="loop-tags" aria-hidden="true">
+     <span class="tag tag-req" data-t="r0">pinion torque</span>
+     <span class="tag tag-req" data-t="r1">speed</span>
+     <span class="tag tag-req" data-t="r2">ratio 3:1</span>
+     <span class="tag" data-t="c0" data-v="fail">m 1.5 · 17 / 51</span>
+     <span class="tag" data-t="c1" data-v="fail">m 2 · 17 / 51</span>
+     <span class="tag" data-t="c2" data-v="pass">m 2 · 22 / 66</span>
+     <span class="tag" data-t="c3" data-v="pass">m 2.5 · 17 / 51</span>
+     <span class="tag tag-dim" data-t="a">a = 88 mm</span>
+     <span class="tag tag-dim" data-t="mesh">mesh 00 / 40</span>
+     <span class="tag tag-dim" data-t="loa">line of action, 20°</span>
+     <span class="tag tag-dim" data-t="cal">build, test, calibrate: not yet</span>
+    </div>
+   </div>
+   <figcaption class="loop-bar">
+    <ol class="loop-steps">
+     <li class="is-on"><p class="loop-n"><b>01</b> / Requirement</p><p class="loop-d">A spur gear pair: pinion torque and speed, ratio 3:1. A language model only parses the request into these numbers. It judges nothing.</p></li>
+     <li><p class="loop-n"><b>02</b> / Generate</p><p class="loop-d">Candidates are generated backwards from the goal, each a standard module and a tooth count of 17 or more.</p></li>
+     <li><p class="loop-n"><b>03</b> / Judge</p><p class="loop-d">Deterministic checks with tests decide: Lewis bending with the Barth factor, Hertz contact, contact ratio of at least 1.2.</p></li>
+     <li><p class="loop-n"><b>04</b> / Optimize</p><p class="loop-d">The smallest pair that passes is kept, then meshed over one pitch in 40 steps: no overlap. Out come DXF and STEP files.</p></li>
+     <li><p class="loop-n"><b>05</b> / Calibrate</p><p class="loop-d">A build and its test results correct the simulator. Not yet: nothing has been built or measured.</p></li>
+    </ol>
+    <div class="loop-ctl"><span class="loop-prog" aria-hidden="true"><i></i></span><button type="button" class="sq" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><button type="button" class="sq" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+   </figcaption>
+   <p class="loop-note">Illustration, drawn in your browser. The checks are the gear screen’s real ones and the module 2, 22 and 66 tooth pair is its test example; the other candidates are drawn for this page. <a href="/timeline/">Gears on the Timeline</a></p>
+  </figure>
+ </div>
+</section>
+
+<section class="rj" aria-labelledby="rj-h">
+ <div class="f-wrap">
+  <h2 id="rj-h" class="rj-h">The model reads. <em>Physics judges.</em></h2>
+  <div class="rj-cols">
+   <div><p class="rj-n">01 / Read</p><h3 class="f-h3">Your model, your choice.</h3><p>Anthropic, OpenAI or a model you run yourself. It turns your words into requirements and does nothing else.</p></div>
+   <div><p class="rj-n">02 / Judge</p><h3 class="f-h3">Named algorithms, with tests.</h3><p>Verdicts come from deterministic checks, not from a model’s opinion. Gear, shaft and keyseat checks are compared with published worked examples and tables: Shigley, Peterson, Roark.</p></div>
+   <div><p class="rj-n">03 / Record</p><h3 class="f-h3">Written while it designs.</h3><p>Each requirement is tied to the check that answers it, in one sealed file anyone can re-check offline. It hands off clean STEP AP242 to your CAD; it does not replace your CAD or PLM.</p></div>
+  </div>
+  <p class="rj-note">Results come from simulation, and nothing has been built. Traceability is not new: PLM systems do it well. What is new here is that the record comes out of the design run itself. <a class="f-link" href="/evidence/">See an evidence record</a></p>
+ </div>
+</section>
+
+<section class="seq" aria-label="Proof case: the Stinger, requirement by requirement">
+ <div class="seq-stage">
+  <div class="seq-inner f-wrap">
+   <div class="seq-text">
+    <div class="seq-hero">
+     <p class="rj-n">Proof case / Stinger</p>
+     <h2 class="seq-h">Stinger, <em>requirement by requirement.</em></h2>
+     <p class="f-lede">An automatic chisel sharpener: six chisels, three stones, 91 parts. Designed and judged in PHLASMA. Scroll to take it through its checks.</p>
+    </div>
+    <ol class="seq-steps">
+     <li class="seq-step">
+      <p class="seq-n"><span>01</span> / 05 Assembled</p>
+      <dl class="seq-dl"><div><dt>Requirement</dt><dd class="seq-req">An automatic sharpener: six chisels, three stones.</dd></div><div><dt>Check</dt><dd>Assembled from the CAD and swept through every pose for clashes.</dd></div><div><dt>Result</dt><dd class="seq-res">91 parts<small>60+ poses swept, no clashes</small></dd></div></dl>
+     </li>
+     <li class="seq-step">
+      <p class="seq-n"><span>02</span> / 05 Indexing</p>
+      <dl class="seq-dl"><div><dt>Requirement</dt><dd class="seq-req">One chisel at a time on the stone.</dd></div><div><dt>Check</dt><dd>A Geneva drive indexes the drum one chisel at a time; every pose on the way is swept.</dd></div><div><dt>Result</dt><dd class="seq-res">0° <i>→</i> 60°<small>then locked</small></dd></div></dl>
+      <figure class="seq-fig"><picture><source type="image/webp" srcset="/assets/stinger/seq/index-0-1000.webp 1000w,/assets/stinger/seq/index-0.webp 1600w" sizes="(min-width:900px) 56vw,100vw"><img src="/assets/stinger/seq/index-0-1000.jpg" alt="The drum close up, a chisel in each of its six guides" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure>
+     </li>
+     <li class="seq-step">
+      <p class="seq-n"><span>03</span> / 05 Motors</p>
+      <dl class="seq-dl"><div><dt>Requirement</dt><dd class="seq-req">Turn the drum under its worst load.</dd></div><div><dt>Check</dt><dd>Torque reserve of every motor against its worst load. Target 2&times;.</dd></div><div><dt>Result</dt><dd class="seq-res"><s>0.92&times;</s> <i>→</i> 2.66&times;<small>The drum motor would have stalled. Now every motor has at least 2&times;.</small></dd></div></dl>
+      <figure class="seq-fig"><picture><source type="image/webp" srcset="/assets/stinger/seq/index-2-1000.webp 1000w,/assets/stinger/seq/index-2.webp 1600w" sizes="(min-width:900px) 56vw,100vw"><img src="/assets/stinger/seq/index-2-1000.jpg" alt="The drum mid-turn, 30 degrees round" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure>
+     </li>
+     <li class="seq-step">
+      <p class="seq-n"><span>04</span> / 05 Yoke</p>
+      <dl class="seq-dl"><div><dt>Requirement</dt><dd class="seq-req">A stiff arm at the drum end.</dd></div><div><dt>Check</dt><dd>How far the arm yoke moves under load.</dd></div><div><dt>Result</dt><dd class="seq-res"><s>1.07</s> <i>→</i> 0.09 mm<small>A full-height beam, 0.8 kg heavier.</small></dd></div></dl>
+      <figure class="seq-fig"><picture><source type="image/webp" srcset="/assets/stinger/seq/index-4-1000.webp 1000w,/assets/stinger/seq/index-4.webp 1600w" sizes="(min-width:900px) 56vw,100vw"><img src="/assets/stinger/seq/index-4-1000.jpg" alt="The drum turned 60 degrees and locked, the next chisel on the stone" width="1000" height="1000" loading="lazy" decoding="async"></picture></figure>
+     </li>
+     <li class="seq-step">
+      <p class="seq-n"><span>05</span> / 05 Joints</p>
+      <dl class="seq-dl"><div><dt>Requirement</dt><dd class="seq-req">Every joint held.</dd></div><div><dt>Check</dt><dd>Each place where two parts touch needs screw holes.</dd></div><div><dt>Result</dt><dd class="seq-res"><s>34</s> <i>→</i> 0 unheld<small>Then sealed into one record anyone can re-check offline.</small></dd></div></dl>
+      <figure class="seq-fig is-wide"><picture><source type="image/webp" srcset="/assets/stinger/seq/exploded-1000.webp 1000w,/assets/stinger/seq/exploded.webp 2000w" sizes="(min-width:900px) 56vw,100vw"><img src="/assets/stinger/seq/exploded-1000.jpg" alt="Stinger exploded into tower, yoke, drum, stones and base" width="1000" height="692" loading="lazy" decoding="async"></picture></figure>
+     </li>
+    </ol>
+    <div class="seq-meter" aria-hidden="true"><div class="seq-track"><i></i><i></i><i></i><i></i><i></i><b class="seq-fill"></b></div><p><span class="seq-num">00</span> / 05<span class="seq-deg"></span></p></div>
+    <p class="seq-note">Calculated from the CAD; nothing has been built or measured. <a class="f-link" href="/results/stinger/">The Stinger in full</a></p>
+   </div>
+   <figure class="seq-hero-fig"><picture><source type="image/webp" srcset="/assets/stinger/seq/hero-1000.webp 1000w,/assets/stinger/seq/hero.webp 2000w" sizes="(min-width:900px) 56vw,100vw"><img src="/assets/stinger/seq/hero-1000.jpg" alt="Stinger, an automatic chisel sharpener: tower, tilting drum of six chisels and three stones" width="1000" height="800" loading="lazy" decoding="async"></picture></figure>
+   <div class="seq-view"><canvas class="seq-canvas" aria-hidden="true"></canvas><span class="cm cm-tl" aria-hidden="true"></span><span class="cm cm-tr" aria-hidden="true"></span><span class="cm cm-bl" aria-hidden="true"></span><span class="cm cm-br" aria-hidden="true"></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section home-why" aria-labelledby="why-h">
+ <div class="home-why-grid">
+  <div class="f-head"><p class="rj-n">A catch, up close</p><h2 id="why-h" class="f-h2">A fast machine still needs the plan.</h2><p class="f-lede">The GPU is a very fast sewing machine, but speed is not the plan. An agent clicking through someone else’s CAD cannot check its own work. PHLASMA does.</p></div>
+  <figure class="cmp-wrap">
+   <div class="cmp" style="--x:50%">
+    <img src="/assets/home/yoke-after.jpg" alt="Yoke after the fix, almost no movement" loading="lazy" decoding="async" width="918" height="630">
+    <img class="cmp-before" src="/assets/home/yoke-before.jpg" alt="Yoke before: red at the drum end, about 1 mm of twist" loading="lazy" decoding="async" width="918" height="630">
+    <span class="cmp-line" aria-hidden="true"></span>
+    <input class="cmp-range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the yoke before and after the fix">
+   </div>
+   <div class="cmp-keys"><span class="f-pill" data-s="later">Before: 1.07 mm</span><span class="cmp-hint">Drag to compare</span><span class="f-pill">After: 0.09 mm</span></div>
+   <figcaption class="f-small">A catch on the Stinger. The arm yoke twisted under load, the checks found it, and a taller beam fixed it. Calculated, not built.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="section kp" aria-labelledby="kp-h">
+ <div class="kp-grid">
+  <figure class="kp-fig">
+   <div class="kp-media"><video class="kp-video" muted loop playsinline preload="none" poster="/assets/home/k-mold.jpg" width="540" height="540" aria-label="The mold panels come away from the cast vessel in the demold check"><source src="/assets/home/k-demold.mp4" type="video/mp4"></video><span class="cm cm-tl" aria-hidden="true"></span><span class="cm cm-tr" aria-hidden="true"></span><span class="cm cm-bl" aria-hidden="true"></span><span class="cm cm-br" aria-hidden="true"></span></div>
+   <figcaption class="kp-cap"><span>K / Demold</span><span>0 collisions</span></figcaption>
+  </figure>
+  <div class="kp-text">
+   <p class="rj-n">Proof case / K</p>
+   <h2 id="kp-h" class="f-h2">A mold for a concrete vessel, checked panel by panel.</h2>
+   <dl class="kp-spec">
+    <div><dt>Stress</dt><dd><b>6.0</b> of 10 MPa<span>worst panel</span></dd></div>
+    <div><dt>Deflection</dt><dd><b>1.71</b> of 1.9 mm<span>worst panel</span></dd></div>
+    <div><dt>Demold</dt><dd><b>0</b> collisions<span>panels off the cast</span></dd></div>
+   </dl>
+   <p class="f-small">A second thickening pass grows only the skin zones below target, and every panel now passes. Simulation and CAD only: nothing is printed or poured, and the panel model, a conservative flat plate, has not been compared with a water-fill test.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section tl" aria-labelledby="tl-h">
+ <div class="tl-head"><h2 id="tl-h" class="f-h2">Gears, this week on the Timeline.</h2><a class="f-arrow" href="/timeline/">Everything, dated</a></div>
+ <ol class="tl-list">
+  <li><time datetime="2026-12-13">13 Dec</time><b>Spur gear screen</b><span>Lewis bending with the Barth factor, from Shigley’s full table. Its worked example comes out at 1620 N, as the book does.</span></li>
+  <li><time datetime="2026-12-15">15 Dec</time><b>Hertz contact</b><span>Contact stress against the weaker gear’s surface strength.</span></li>
+  <li><time datetime="2026-12-15">15 Dec</time><b>Hardness in</b><span>Brinell 180 to 400 and grade 1 or 2 give the AGMA contact fatigue strength. Outside that range it refuses.</span></li>
+  <li><time datetime="2026-12-15">15 Dec</time><b>Tooth outlines</b><span>Involute teeth written as DXF and STEP, meshed over one pitch in 40 steps.</span></li>
+  <li><time datetime="2026-12-15">15 Dec</time><b>Keyseat factor</b><span>Peterson’s fits for an end-milled keyseat: 2.62 in torsion, matching a second source.</span></li>
+ </ol>
+ <p class="f-small tl-note">Simulation only; nothing built. Limits and misses are written into each entry.</p>
+</section>
+
+<section class="section end" aria-labelledby="end-h">
+ <nav class="home-links" aria-label="More about PHLASMA">
+  <a href="/timeline/#catches"><span class="f-h3">It checks its own work.</span><span class="f-arrow">The catches log</span></a>
+  <a href="/checks/"><span class="f-h3">It is built for agents.</span><span class="f-arrow">How the checks run</span></a>
+  <a href="/built-on/"><span class="f-h3">It is ours to run.</span><span class="f-arrow">Built on open source</span></a>
+ </nav>
+ <div class="end-cta">
+  <h2 id="end-h" class="end-h">Have a part that has to work? <em>Tell us the requirements.</em></h2>
+  <a class="cta" href="https://alicanrowe.com/info">Get in touch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+ </div>
+ <p class="f-small home-note">CLO3D is still ahead on collars and overlaps. A language model only reads your request; which one is your choice, a cloud model or one you run yourself. Fully offline use is the aim and is untested.</p>
+</section>
+</main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt="" width="30" height="30"><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer>
+<script src="/assets/motion.js" defer></script><script src="/assets/loop.js?v=h1" defer></script><script src="/assets/seq.js?v=h1" defer></script><script src="/assets/compare.js" defer></script><script src="/assets/home-media.js?v=h1" defer></script></body></html>
