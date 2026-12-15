@@ -131,3 +131,78 @@ code,kbd,samp{font-family:var(--face-mono)}
   .pair{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== round 5: shared subpage chrome, brought to the home page's level =====
+   Everything below either matches what home.css already sets (so the home page is unchanged)
+   or uses selectors the home page does not contain. home.css loads after this file and still wins. */
+:root{--text-3:rgba(238,242,240,.5)}                 /* the home page's contrast floor, now on every page */
+::selection{background:rgba(197,219,172,.28);color:var(--paper)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+/* nav: current page in sage with the home page's hairline; touch-sized on phones (same as home round 4) */
+.f-nav a[aria-current=page]{color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.f-nav a:hover{color:var(--paper)}
+.f-foot .f-small{color:var(--text-2)}
+.f-foot a[aria-current=page]{color:var(--accent)}
+@media(max-width:860px){
+  .f-bar .f-mark,.f-foot .f-mark{min-height:44px}
+  .f-bar .f-btn{height:44px}
+  .f-foot nav a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* links inside running text: underlined hairline, sage on hover (zero specificity so any page rule wins) */
+:where(main :is(p,dd,td,figcaption,small,.fig-note)>a:not([class])){color:var(--paper);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:.22em;text-decoration-thickness:1px;transition:text-decoration-color var(--dur-hover) var(--ease-hover)}
+:where(main :is(p,dd,td,figcaption,small,.fig-note)>a:not([class])):hover{color:var(--paper);text-decoration-color:var(--accent)}
+
+/* type scale on subpages: light display heads with a sage second line, like the home page */
+.section-heading h2,.about h2{font-weight:300;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.section-heading h2 em,.about h2 em{display:block;font-style:normal;color:var(--accent)}
+.text-link:hover{border-color:var(--accent)}
+.badge{border-radius:0}
+
+/* tables: specimen ledger (mono heads, hairline rows, numbers in mono) */
+:where(main table){width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+:where(main th){text-align:left;font:400 11px/1.3 var(--face-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);padding:0 18px 12px 0;border-bottom:1px solid var(--line-2);vertical-align:bottom}
+:where(main td){text-align:left;padding:14px 18px 14px 0;border-bottom:1px solid var(--line-1);color:var(--text-2);vertical-align:baseline}
+:where(main tbody tr){transition:background var(--dur-hover) var(--ease-hover)}
+:where(main tbody tr:hover){background:rgba(197,219,172,.035)}
+
+/* ---------- subpage opening: copy + a plate, the home hero's grammar ----------
+   <section class="sub-hero"><div class="f-wrap sub-hero-grid">
+     <div class="sub-copy"><p class="sub-status"><span class="status status--wip">…</span><span>…</span></p>
+       <h1 class="sub-h">Line one. <em>Line two.</em></h1><p class="sub-lede">…</p><div class="sub-cta">…</div></div>
+     <figure class="sub-fig"><div class="plate plate-grid sub-art">…</div><figcaption class="fig-note">…</figcaption></figure>
+   </div></section>
+   Add .sub-hero--wide to put the plate full width under the copy. */
+.sub-hero{position:relative;padding:clamp(28px,4vh,56px) 0 clamp(56px,3rem + 3vw,112px);overflow-x:clip}
+.sub-hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-6) var(--s-7);align-items:center}
+.sub-copy{display:grid;gap:0;align-content:center;min-width:0}
+.sub-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);margin:0 0 clamp(18px,3vh,32px);font-size:var(--fs-small);color:var(--text-2)}
+.sub-h{margin:0;font-family:var(--face-display);font-weight:300;font-size:clamp(40px,1rem + 3.4vw,72px);line-height:.98;letter-spacing:-.045em;color:var(--paper);text-wrap:balance}
+.sub-h>span,.sub-h em{display:block}
+.sub-h em{font-style:normal;color:var(--accent)}
+.sub-lede{margin:clamp(16px,2.6vh,26px) 0 0;font-size:clamp(16px,.9rem + .2vw,18px);line-height:1.55;color:var(--text-2);max-width:34em;text-wrap:pretty}
+.sub-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-5);margin-top:clamp(18px,2.8vh,28px)}
+.sub-cta a{font-size:16px;color:var(--paper);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line-2);transition:border-color var(--dur-hover) var(--ease-hover)}
+.sub-cta a:hover{color:var(--paper);border-color:var(--accent)}
+.sub-cta a.is-main{display:inline-flex;align-items:center;gap:24px;height:52px;padding:0 20px 0 24px;background:var(--accent);color:var(--ink-0);border:1px solid var(--accent);font-weight:500}
+.sub-cta a.is-main:hover{background:#d6e7c1;color:var(--ink-0)}
+.sub-fig{margin:0;min-width:0}
+.sub-art{position:relative;width:100%}
+.sub-art>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.sub-lbls{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sub-hero--wide .sub-hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.sub-hero--wide .sub-fig{grid-column:1/-1}
+.sub-hero--wide .sub-lede{margin-top:0;align-self:end}
+@media(max-width:960px){
+  .sub-hero-grid,.sub-hero--wide .sub-hero-grid{grid-template-columns:1fr;gap:var(--s-5)}
+  .sub-hero--wide .sub-lede{margin-top:var(--s-3)}
+}
+@media(max-width:640px){.sub-h{font-size:clamp(34px,9.6vw,56px)}.sub-cta a.is-main{height:48px;gap:16px;font-size:15px}}
+
+/* ledger: specimen rows for lists that are not tables (index · name · body · meta) */
+.ledger{list-style:none;margin:0;padding:0;display:grid;counter-reset:lg}
+.ledger>li{counter-increment:lg;display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s-1) var(--s-4);padding:16px 0;border-top:1px solid var(--line-1);align-items:baseline}
+.ledger>li:last-child{border-bottom:1px solid var(--line-1)}
+.ledger>li::before{content:var(--lg-p,"") counter(lg,decimal-leading-zero);font:400 12px/1.4 var(--face-mono);color:var(--accent);letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.sub-art *{animation:none!important}}

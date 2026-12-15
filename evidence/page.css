@@ -1,0 +1,72 @@
+/* /evidence/ only. Loaded after style.css and assets/plates.css. */
+
+/* Pl. 01: the sealed record (evidence/page.js draws it; words are DOM) */
+.seal{aspect-ratio:720/600}
+.seal-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seal-lbls>span{position:absolute;left:0;top:0;white-space:nowrap;font:400 11px/1 var(--face-mono);letter-spacing:.02em;color:var(--text-3);transform:translate(var(--x),var(--y));transition:color .4s var(--ease-out),opacity .4s var(--ease-out)}
+.seal-lbls>span.on{color:var(--text-2)}
+.seal-lbls>.s-r{font-size:10px;color:var(--text-3)}
+.seal-lbls>.s-r.on{color:var(--paper)}
+.seal-lbls>.s-r.u{color:var(--text-2)}
+.seal-lbls>.s-f b{font-weight:400;color:var(--paper);margin-right:8px}
+.seal-lbls>.s-f.on b{color:var(--accent)}
+.seal-lbls>.s-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.seal-lbls>.s-seal{color:var(--accent);background:rgba(9,12,14,.88);border:1px solid rgba(197,219,172,.38);padding:5px 7px 4px;font-size:12px;opacity:0}
+.seal-lbls>.s-seal.on{opacity:1;color:var(--accent)}
+.seal-hud b{font-weight:400;color:var(--paper)}
+.seal code,.fig-note code{font-family:var(--face-mono);font-size:.92em;color:var(--paper)}
+@media(max-width:640px){.seal{aspect-ratio:360/440}.seal-lbls>.s-r{display:none}.seal-hud{display:none}}
+
+/* Pl. 02: three steps on a rail (home .fl-cols grammar) */
+.ev-how{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.ev-how:before{content:"";position:absolute;left:8px;right:0;top:8px;height:1px;background:rgba(197,219,172,.5)}
+.ev-how>li{position:relative;display:grid;align-content:start;gap:var(--s-2);padding:var(--s-6) var(--s-6) 0 0}
+.ev-node{position:absolute;left:0;top:0;width:17px;height:17px;border:1px solid var(--accent);background:var(--ink-0)}
+.ev-node:after{content:"";position:absolute;left:5px;top:5px;width:5px;height:5px;background:var(--accent)}
+.ev-n{margin:0;font:400 12px/1.4 var(--face-mono);color:var(--text-2)}
+.ev-n b{font-weight:400;color:var(--accent)}
+.ev-how h3{margin:0;font:400 var(--fs-h3)/1.2 var(--face-display);letter-spacing:-.01em;color:var(--paper)}
+.ev-how p:not(.ev-n){margin:0;color:var(--text-2);font-size:16px;line-height:1.55;max-width:40ch}
+@media(max-width:860px){
+  .ev-how{grid-template-columns:1fr;gap:var(--s-5);padding-left:34px}
+  .ev-how:before{left:8px;right:auto;bottom:8px;width:1px;height:auto}
+  .ev-how>li{padding:0}.ev-node{left:-34px}
+}
+
+/* Pl. 03 */
+.ev-diff-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-5) var(--s-7);align-items:start}
+.ev-diff-grid .sec-head{margin:0}
+.ev-diff{display:grid;gap:var(--s-4);padding-top:calc(12px + var(--s-4))}
+.ev-diff p{margin:0;font-size:var(--fs-lede);line-height:1.5;color:var(--text-2);max-width:var(--read)}
+.ev-diff p:first-child{color:var(--paper)}
+@media(max-width:960px){.ev-diff-grid{grid-template-columns:1fr}.ev-diff{padding-top:0}}
+
+/* Pl. 04: the records as a specimen ledger */
+.ev-tw{border-top:1px solid var(--line-2)}
+.ev-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ev-table thead th{padding:14px 18px 12px 0;border-bottom:1px solid var(--line-1)}
+.ev-table tbody th{text-align:left;text-transform:none;vertical-align:middle;font:400 var(--fs-h3)/1.2 var(--face-display);letter-spacing:-.01em;color:var(--paper);padding:20px 18px 20px 0;border-bottom:1px solid var(--line-1);white-space:nowrap}
+.ev-i{display:block;margin-bottom:6px;font:400 12px/1 var(--face-mono);color:var(--accent);letter-spacing:.02em}
+.ev-table td{padding:20px 18px 20px 0;vertical-align:middle}
+.ev-num{font:400 13px/1.5 var(--face-mono);color:var(--text-2)}
+.ev-table td:last-child{text-align:right;padding-right:0}
+.ev-dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:96px;height:44px;padding:0 14px;border:1px solid var(--line-2);font:400 12px/1 var(--face-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);transition:border-color var(--dur-hover) var(--ease-hover),background var(--dur-hover) var(--ease-hover)}
+.ev-dl:hover{color:var(--paper);border-color:var(--accent);background:rgba(197,219,172,.06)}
+.ev-dl span{color:var(--accent)}
+.ev-table tbody tr:last-child th{color:var(--text-2)}
+.ev-honest{margin:var(--s-6) 0 0;padding:var(--s-5);background:var(--ink-1);border:1px solid var(--line-1);display:grid;gap:var(--s-3)}
+.ev-honest>p:not(.plate-cap){margin:0;color:var(--paper);font-size:17px;line-height:1.6;max-width:72ch}
+.ev-next{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6);margin-top:var(--s-6)}
+@media(max-width:760px){
+  .ev-table thead{display:none}
+  .ev-table,.ev-table tbody{display:block}
+  .ev-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n d" "s d" "x x";gap:8px 16px;padding:18px 0;border-bottom:1px solid var(--line-1)}
+  .ev-table tbody th,.ev-table td{padding:0;border:0}
+  .ev-table tbody th{grid-area:n;white-space:normal}
+  .ev-table td:nth-child(2){grid-area:s}
+  .ev-table td.ev-num{grid-area:x;font-size:12px}
+  .ev-table td:last-child{grid-area:d;align-self:center}
+  .ev-dl{min-width:0}
+  .ev-honest{padding:var(--s-4)}
+}
+.ev-honest>.plate-cap{position:static}
