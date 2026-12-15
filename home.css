@@ -242,7 +242,7 @@ html:not(.js) .tb-foot,html:not(.js) .hud,html:not(.js) .sk-art{display:none}
   .seq-sbar i{display:block;height:1px;background:var(--accent);transform-origin:0 50%;transform:scaleX(.2);transition:transform .3s var(--ease-out)}
 }
 /* pinned (wide screens with motion; class set in the page head) */
-html.seq-pin .seq{height:320vh;height:320svh}
+html.seq-pin .seq{height:560vh;height:560svh}
 html.seq-pin .seq-stage{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));height:calc(100svh - var(--bar-h));overflow:hidden}
 html.seq-pin .seq-inner{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr;gap:0 var(--s-6);padding-block:0}
 html.seq-pin .seq-text{display:grid;grid-template-rows:1fr auto auto;padding:var(--s-6) 0;grid-column:1;grid-row:1;position:relative;z-index:2;min-width:0}

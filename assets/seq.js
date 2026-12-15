@@ -23,8 +23,8 @@
   function load(name,file){
     var im=new Image();im.decoding='async';
     im.onload=function(){im.ok=1;if(name==='hero')cv.classList.add('is-ready');drawn=-1;kick()};
-    im.onerror=function(){if(!im.fb){im.fb=1;im.src='/assets/stinger/'+file+'.jpg?v=r14b'}};
-    im.src=webp?'/assets/stinger/seq/'+file+'.webp?v=r14b':'/assets/stinger/'+file+'.jpg?v=r14b';IM[name]=im;
+    im.onerror=function(){if(!im.fb){im.fb=1;im.src='/assets/stinger/'+file+'.jpg?v=r14c'}};
+    im.src=webp?'/assets/stinger/seq/'+file+'.webp?v=r14c':'/assets/stinger/'+file+'.jpg?v=r14c';IM[name]=im;
   }
   // the assembled render first; the five index frames only once the scroll heads for them; the exploded view last
   var idxLoaded=false,expLoaded=false;
@@ -53,19 +53,20 @@
     camHero=true;
     if(p<.32){
       cam=camLerp({x:CA.x,y:CA.y,z:1+.05*seg(p,0,.22)},CD,push);heroAt(cam,1);
-      if(push>.55)idxAt(0,1,sm((push-.55)/.4),750,1000);
+      if(push>.5){ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.globalAlpha=sm((push-.5)/.25);ctx.fillRect(0,0,W,H)}
+      if(push>.75)idxAt(0,1,sm((push-.75)/.25),750,1000);
     }else if(p<.5){
-      var f=sweep*4,i=Math.min(4,Math.floor(f)),fr=f-i,z=1+.04*sweep;
-      var ic=ease(seg(p,.32,.37)),icx=lerp(750,800,ic),icy=lerp(1000,800,ic);idxAt(i,z,1,icx,icy);if(i<4)idxAt(i+1,z,sm(seg(fr,.25,.85)),icx,icy);
+      var i=Math.min(4,Math.floor(sweep*5)),z=1+.04*sweep;
+      var ic=ease(seg(p,.32,.37)),icx=lerp(750,800,ic),icy=lerp(1000,800,ic);idxAt(i,z,1-sm(toM/.45),icx,icy);
       cam={x:CM.x,y:CM.y,z:CM.z*(1.06-.06*toM)};camHero=toM>.5;
-      if(toM>0)heroAt(cam,toM);
+      if(toM>.55)heroAt(cam,sm((toM-.55)/.45));
     }else if(p<.8){
       cam=camLerp({x:CM.x,y:CM.y,z:CM.z+.08*seg(p,.5,.62)},{x:CY.x,y:CY.y,z:CY.z+.1*seg(p,.68,.8)},pan);heroAt(cam,1);
     }else{
-      cam=camLerp({x:CY.x,y:CY.y,z:CY.z+.1},CA,back);heroAt(cam,1-ex);
+      cam=camLerp({x:CY.x,y:CY.y,z:CY.z+.1},CA,back);heroAt(cam,1-sm(ex*2));
       // settle: a little overshoot on the exploded parts
       var k=seg(p,.83,.94),zz=1+.06*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
-      expAt(zz,ex);
+      expAt(zz,sm(ex*2-1));
     }
     // true colour (no tint), vignetted; then lift black to the page ground so the stage has no box
     ctx.globalAlpha=1;ctx.globalCompositeOperation='multiply';
@@ -104,7 +105,7 @@
   }
   var stage=sec.querySelector('.seq-stage');
   function measure(){var r=sec.getBoundingClientRect(),top=parseFloat(getComputedStyle(stage).top)||0,travel=sec.offsetHeight-stage.offsetHeight;tp=travel>0?cl((top-r.top)/travel,0,1):0}
-  function frame(){raf=0;if(!on)return;loadMore(tp);if(sp<0)sp=tp;else sp+=(tp-sp)*.2;if(Math.abs(tp-sp)<.0004)sp=tp;if(sp!==drawn){draw(sp);drawn=sp}if(sp!==tp)kick()}
+  function frame(){raf=0;if(!on)return;loadMore(tp);if(sp<0)sp=tp;else sp+=(tp-sp)*.12;if(Math.abs(tp-sp)<.0004)sp=tp;if(sp!==drawn){draw(sp);drawn=sp}if(sp!==tp)kick()}
   function kick(){if(!raf&&on)raf=requestAnimationFrame(frame)}
   function onScroll(){if(!on)return;measure();loadMore(tp);ui(tp);kick()}
   function onResize(){if(!on)return;size();onScroll()}

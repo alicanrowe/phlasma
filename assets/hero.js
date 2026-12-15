@@ -102,7 +102,7 @@ function layout() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   AL = 0; AT = 0; AW = W; AH = H;
   // the whole kept pair, its tags and dimensions fit inside the crop marks with air around them
-  M = phone ? 20 : 40; const TOP = phone ? 46 : 48, BOT = phone ? 40 : 52, LS = phone ? 0 : 52;
+  M = phone ? 26 : 76; const TOP = phone ? 54 : 70, BOT = phone ? 48 : 78, LS = phone ? 0 : 52;
   const xl = phone ? -(G1.ra + 18) : -31, xr = A + G2.ra + 3, yh = G2.ra + 9;
   s = Math.min((AW - 2 * M - LS) / (xr - xl), (AH - TOP - BOT) / (2 * yh));
   const used = LS + (xr - xl) * s;
