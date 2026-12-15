@@ -17,7 +17,9 @@
 'use strict';
 const D = document, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = D.querySelector('.sk'); if (!hero) return;
-const cv = hero.querySelector('.sk-cv'), ctx = cv.getContext('2d'); if (!ctx) return;
+const cv = hero.querySelector('.sk-cv'), ctx0 = cv.getContext('2d'); if (!ctx0) return;
+let ctx = ctx0;
+const LIVE = hero.querySelector('#tb-live');
 const art = hero.querySelector('.sk-art'), LB = hero.querySelector('.sk-labels');
 const tb = hero.querySelector('.tb'), $ = s => tb.querySelector(s);
 const tbNum = $('.tb-num'), tbName = $('.tb-name'), tbLine = $('.tb-line'), CK = [...tb.querySelectorAll('.tb-checks li')];
@@ -87,31 +89,34 @@ const W_PIN = [1.6, 2.8], W_GEAR = [2.2, 3.4, 4.0], W_CL = [1.6, 2.2], W_LOA = [
 const stageAt = t => { let si = 0; for (let i = 0; i < ST.length; i++) if (t >= ST[i].t - 1e-6) si = i; return si; };
 
 /* ---------- layout ---------- */
-let W = 0, H = 0, dpr = 1, s = 4, ox = 0, oy = 0, phone = false, grid = null, hatch = null, AL = 0, AT = 0, AW = 0, AH = 0, BL = 0;
+let M = 40, hatchJob = null, teethC = null;
+let phone = innerWidth < 861;
+let W = 0, H = 0, dpr = 1, s = 4, ox = 0, oy = 0, grid = null, hatch = null, AL = 0, AT = 0, AW = 0, AH = 0, BL = 0;
 const F = { k: 1, nx: 0, ny: 0, sx: 0, rq: [], slot: [] };
 function layout() {
-  const r = art.getBoundingClientRect(), vw = D.documentElement.clientWidth;
+  const r = art.getBoundingClientRect();
   phone = innerWidth < 861;
-  BL = phone ? 0 : Math.min(48, r.left);
-  const right = phone ? 0 : Math.max(0, vw - r.right);
-  W = Math.round(r.width + BL + right); H = Math.round(r.height);
-  for (const el of [cv, LB]) { el.style.transform = `translateX(${-BL}px)`; el.style.width = W + 'px'; }   // a transform, so no layout shift
+  BL = 0; W = Math.round(r.width); H = Math.round(r.height);
+  for (const el of [cv, LB]) { el.style.transform = ''; el.style.width = ''; }
   dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  AL = BL; AT = 0; AW = r.width; AH = H;
-  if (phone) { s = Math.min(AW / 126, AH * .94 / 136); ox = AL + 27 * s; oy = AT + AH * .5; }
-  else { s = Math.min(AW / 160, AH * .84 / 136); const gx = AL + AW - 40 * s; ox = gx - A * s; oy = AT + AH * .47; }
+  AL = 0; AT = 0; AW = W; AH = H;
+  // the whole kept pair, its tags and dimensions fit inside the crop marks with air around them
+  M = phone ? 20 : 40; const TOP = phone ? 34 : 48, BOT = phone ? 40 : 52, LS = phone ? 0 : 52;
+  const xl = phone ? -(G1.ra + 2) : -31, xr = A + G2.ra + 3, yh = G2.ra + 9;
+  s = Math.min((AW - 2 * M - LS) / (xr - xl), (AH - TOP - BOT) / (2 * yh));
+  const used = LS + (xr - xl) * s;
+  ox = AL + M + LS + (-xl) * s + Math.max(0, (AW - 2 * M - used) / 2); oy = AT + TOP + (AH - TOP - BOT) / 2;
   DIA = (phone ? 258 : 232) * PI / 180;
-  // fan-in: requirements from the left edge into one node, then out to four slots at one shared scale
-  F.nx = AL + AW * (phone ? .2 : .19); F.ny = AT + AH * .5;
-  F.rq = [.28, .5, .72].map(f => AT + AH * f);
+  // fan-in: requirements from inside the left edge into one node, then out to four slots at one shared scale
+  F.nx = AL + AW * (phone ? .24 : .22); F.ny = AT + AH * .5;
+  F.rq = [.3, .5, .7].map(f => AT + AH * f);
   const maxW = Math.max(...C.map(c => c.w)), maxD = Math.max(...C.map(c => c.g2.ra * 2));
-  F.k = Math.min(AH * (phone ? .2 : .19) / maxD, AW * (phone ? .27 : .3) / maxW);
-  F.sx = AL + AW * (phone ? .41 : .44);
-  F.slot = [.16, .388, .612, .84].map(f => AT + AH * f);
-  grid = mkGrid(); hatch = null;
-  if (!RM) (window.requestIdleCallback || setTimeout)(() => { if (!hatch) hatch = mkHatch(); });
-  else hatch = mkHatch();
+  F.k = Math.min(AH * (phone ? .19 : .19) / maxD, AW * (phone ? .27 : .28) / maxW);
+  F.sx = AL + AW * (phone ? .42 : .44);
+  F.slot = [.18, .395, .605, .82].map(f => AT + AH * f);
+  grid = mkGrid(); hatch = null; hatchJob = null; teethC = null;
+  if (RM) { while (!hatchStep()); } else idleHatch();
   state(Math.max(0, T - SK)); placeAll(true);
 }
 const X = x => ox + x * s, Y = y => oy + y * s;
@@ -140,7 +145,7 @@ function field(x, y) {
   const d = Math.sqrt(d2), base = .66 * Math.exp(-d / 12) + .3 * Math.exp(-d / 34);
   return Math.min(1, base + 1.1 * hz + .8 * lw);
 }
-function mkHatch() {
+function* mkHatch() {
   const c = D.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d');
   g.scale(dpr, dpr); g.lineWidth = phone ? .7 : .8; g.lineCap = 'butt';
   const sp = phone ? 2.6 : 3, stp = 1.25;
@@ -164,12 +169,20 @@ function mkHatch() {
           if (run !== null && (!on || b !== lb)) { const p = buckets[lb]; p.moveTo(cxp + wx * o + vx * run, cyp + wy * o + vy * run); p.lineTo(cxp + wx * o + vx * q, cyp + wy * o + vy * q); run = null; }
           if (on && run === null) { run = q; lb = b; }
         }
+        if (li % 6 === 5) yield 0;
       }
     }
   }
   buckets.forEach((p, i) => { g.strokeStyle = `rgba(197,219,172,${alph[i]})`; g.stroke(p); });
   return c;
 }
+
+function hatchStep() {
+  if (hatch) return true; if (!hatchJob) hatchJob = mkHatch();
+  const t0 = performance.now();
+  for (;;) { const r = hatchJob.next(); if (r.done) { hatch = r.value; hatchJob = null; return true; } if (performance.now() - t0 > 8) return false; }
+}
+function idleHatch() { const ric = window.requestIdleCallback || (f => setTimeout(f, 60)); ric(() => { if (!hatchStep()) idleHatch(); }); }
 
 /* ---------- drawing helpers ---------- */
 const nz = (u, t, k) => Math.sin(u * 3 + k * 1.7 + t * 1.3) * .5 + Math.sin(u * 7.1 - k * 2.3 + t * .9) * .3 + Math.sin(u * 13.3 + k * .7 - t * 2.1) * .2;
@@ -260,7 +273,7 @@ function lb(cls, text, at, dx, dy, al, on, off = 1e9, show = () => true, scr = f
 let cur = {}, DIA = 232 * PI / 180; const REF = 252 * PI / 180, SKT = t => t - SK;
 // requirements and candidates (screen space, global clock)
 ['20 N·m pinion torque', '600 rpm', 'ratio 3:1 · HB 300'].forEach((t, i) =>
-  lb('lb-q', t, () => [AL + 6, F.rq[i] - (phone ? 15 : 17)], 0, 0, 'l', .25 + i * .25, 6.6, () => true, true));
+  lb('lb-q', t, () => [AL + M, F.rq[i] - (phone ? 20 : 24)], 0, 0, 'l', .25 + i * .25, 6.6, () => true, true));
 const CT = C.map((c, i) => lb('lb-cand', [c.n, ''], () => [F.sx + (c.w * F.k) + 12, F.slot[i]], 0, 0, 'l', 3.25 + i * .3, 6.6, () => true, true));
 // the sketch (model space, sketch clock)
 lb('lb-f', 'Loose sketch of the kept pair · 7 free', () => [cur.px - 4, cur.py - 31], 0, 0, 'c', SK + .6, SK + 1.6, () => !phone);
@@ -274,7 +287,7 @@ lb('lb-d', '20°', () => [22 - 21 * Math.sin(PI / 18), 21 * Math.cos(PI / 18)], 
 const lew = lb('lb-c', 'Lewis bending · 54 of 123 MPa', () => phone ? [-20, 47] : [-24, 53], 0, 0, 'l', SK + 9.6);
 const hz = lb('lb-c', 'Hertz contact · 3.07 ≥ 3', () => phone ? [-22, -41] : [16, -45], 0, 0, phone ? 'l' : 'r', SK + 10.1);
 const fld = lb('lb-f', 'Field · illustrative', () => [0, 0], 0, 0, 'l', SK + 9.1, SK + TV + .2);
-const cal = lb('lb-n', 'Build, test, calibrate: not yet', () => [AL + 6, AT + AH - (phone ? 16 : 22)], 0, 0, 'l', SK + TV + .5, 1e9, () => true, true);
+const cal = lb('lb-n', 'Build, test, calibrate: not yet', () => [AL + M, AT + AH - (phone ? 20 : 26)], 0, 0, 'l', SK + TV + .5, 1e9, () => true, true);
 function placeAll(force) {
   for (const o of LBL) {
     const vis = T >= o.on && T < o.off && o.show();
@@ -301,7 +314,7 @@ function drawFan(T, now) {
   const n = phone ? 34 : 60;
   for (let i = 0; i < 3; i++) {
     const g = eo((T - .15 - i * .22) / 1.05);
-    ribbon(AL - BL, F.rq[i], F.nx, F.ny, n, phone ? 12 : 22, '197,219,172', .95 * fade, g, now, i * 2.3 + .4);
+    ribbon(AL + M, F.rq[i], F.nx, F.ny, n, phone ? 12 : 22, '197,219,172', .95 * fade, g, now, i * 2.3 + .4);
   }
   ctx.globalCompositeOperation = 'source-over';
   node(F.nx, F.ny, eo((T - .9) / .5) * fade);
@@ -352,7 +365,7 @@ function draw(T, now) {
   const st3 = t >= TM, teethP1 = eo((t - TM) / .9), teethP2 = eo((t - TM - .2) / 1.0);
   const wP = wobOf(W_PIN, t), wG = wobOf(W_GEAR, t), wC = wobOf(W_CL, t), wL = wobOf(W_LOA, t), sk = sm((t - .4) / .7);
   if (wC > .02) strandLine(c.px - 40, c.py, c.gx + 50, c.gy, wC, 1 - wC, .5 * sk, eo((t - .3) / .8), now, 1);
-  else chain(AL, Y(0), W, Y(0), .2);
+  else chain(AL + M, Y(0), AL + AW - M, Y(0), .2);
   if (st3 && teethP2 > .4) { ctx.globalCompositeOperation = 'source-over'; ctx.save(); ctx.setLineDash([16, 4, 2, 4]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(238,242,240,.24)';
     ctx.beginPath(); ctx.arc(X(0), Y(0), G1.rp * s, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(X(A), Y(0), G2.rp * s, 0, TAU); ctx.stroke();
     ctx.setLineDash([1, 5]); ctx.strokeStyle = `rgba(238,242,240,${(.3 * eo((t - TM - .7) / .8)).toFixed(3)})`; for (const [cx, g] of [[0, G1], [A, G2]]) for (const r of [g.rb, g.rf]) { ctx.beginPath(); ctx.arc(X(cx), Y(0), r * s, 0, TAU); ctx.stroke(); }
@@ -387,10 +400,15 @@ function draw(T, now) {
   if (st3) {
     const k = meshK(t); r1 = k >= 40 ? 0 : k * STEP;
     const fill = sm((t - TV) / 1.2) * .07;
-    tooth(O1, 0, r1, teethP1, fill); tooth(O2, A, g2rot(r1), teethP2, fill);
+    if (r1 === 0 && teethP1 >= 1 && teethP2 >= 1) {
+      if (!teethC) { teethC = D.createElement('canvas'); teethC.width = cv.width; teethC.height = cv.height; const g = teethC.getContext('2d'); g.scale(dpr, dpr);
+        ctx = g; tooth(O1, 0, 0, 1, 0); tooth(O2, A, g2rot(0), 1, 0); ctx = ctx0; }
+      if (fill > 0) for (const [o, cx, rt] of [[O1, 0, 0], [O2, A, g2rot(0)]]) { ctx.save(); ctx.translate(X(cx), Y(0)); ctx.rotate(rt); ctx.scale(s, s); ctx.fillStyle = `rgba(197,219,172,${fill.toFixed(3)})`; ctx.fill(o.p); ctx.restore(); }
+      ctx.drawImage(teethC, 0, 0, W, H);
+    } else { tooth(O1, 0, r1, teethP1, fill); tooth(O2, A, g2rot(r1), teethP2, fill); }
   }
   if (t >= TJ) {
-    if (!hatch) hatch = mkHatch();
+    if (!hatch) while (!hatchStep());
     const k = clamp((t - TJ - .1) / 1.5), x0 = X(-G1.ra - 2), x1 = Math.min(W, X(A + G2.ra + 3));
     scanX = x0 + (x1 - x0) * (1 - Math.pow(1 - k, 2));
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, scanX, H); ctx.clip(); ctx.drawImage(hatch, 0, 0, W, H); ctx.restore();
@@ -411,7 +429,7 @@ function draw(T, now) {
     // calibrate: the loop back to the requirements stays dashed and open (nothing built)
     const ca = eo((t - TV - .4) / .9);
     if (ca > 0) { // the open return path to the requirements: dashed, it never closes (nothing built)
-      const ey = AT + AH - (phone ? 16 : 22), x0 = Math.min(X(A * .5), AL + AW - 20), x1 = AL + (phone ? 236 : 256);
+      const ey = AT + AH - (phone ? 20 : 26), x0 = Math.min(X(A * .5), AL + AW - M), x1 = AL + M + (phone ? 232 : 250);
       ctx.save(); ctx.setLineDash([3, 6]); ctx.lineDashOffset = RM ? 0 : -now * 10; ctx.strokeStyle = `rgba(197,219,172,${(.5 * ca).toFixed(3)})`; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x0, ey); ctx.lineTo(x0 + (x1 - x0) * ca, ey); ctx.stroke(); ctx.restore();
       ctx.strokeStyle = `rgba(197,219,172,${(.6 * ca).toFixed(3)})`; ctx.strokeRect(x0 - 3, ey - 3, 6, 6); }
@@ -450,7 +468,7 @@ function ui(T) {
     for (const e of RO) { const f = e.dataset.ro;
       e.textContent = f === 'st' ? `${String(si + 1).padStart(2, '0')} / 06` : f === 'dof' ? String(dof) : (mk < 0 ? '— / 40' : `${String(mk).padStart(2, '0')} / 40`);
       if (f === 'dof') e.classList.toggle('is-zero', dof === 0); if (f === 'mesh') e.classList.toggle('is-zero', mk >= 40); } }
-  for (const li of CK) { const on = t >= +li.dataset.on; if (on !== (li._on || false)) { li._on = on; li.classList.toggle('on', on); li.querySelector('b').textContent = on ? li.dataset.a : 'pending'; } }
+  for (const li of CK) { const on = t >= +li.dataset.on; if (on !== (li._on || false)) { li._on = on; li.classList.toggle('on', on); } }
   if (line !== lastLine) { lastLine = line; tbLine.textContent = line; }
   const p = clamp(T / T_END); ruler.style.setProperty('--p', p.toFixed(4));
   if (!dragging) rng.value = Math.round(p * 1000);
@@ -462,28 +480,31 @@ function ui(T) {
 
 /* ---------- clock: autoplay once, hold; manual steps play their stage and hold ---------- */
 const Q = new URLSearchParams(location.search);
-let raf = 0, last = 0, visible = true, hold = RM ? T_END : T_END, dragging = false;
+let raf = 0, last = 0, lastDraw = 0, settleAt = 0, visible = true, hold = T_END, dragging = false;
+const SETTLE = 2400;   // after a stage settles, strands drift this long (ms), then the frame holds still
 function frame(now) {
   raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (!RM && T < hold) T = Math.min(hold, T + dt);
-  render(now / 1000);
-  if (!RM && visible && !D.hidden) raf = requestAnimationFrame(frame);   // strands and particles drift while on screen
+  if (!RM && T < hold) { T = Math.min(hold, T + dt); settleAt = now; }
+  const still = now - settleAt > SETTLE;
+  if (now - lastDraw >= 31 || still) { render(now / 1000); lastDraw = now; }   // about 30 fps
+  if (!RM && visible && !D.hidden && !still) raf = requestAnimationFrame(frame);
 }
 function render(nowS) { if (!grid) return; draw(T, RM ? 0 : nowS); ui(T); placeAll(false); }
-function kick() { if (!raf && !RM && visible && !D.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } else if (RM) render(0); }
+function kick() { if (!raf && !RM && visible && !D.hidden) { last = settleAt = performance.now(); raf = requestAnimationFrame(frame); } else if (RM) render(0); }
+function say(i) { if (LIVE) LIVE.textContent = `Stage ${i + 1} of 6, ${ST[i].n}` + (i === 5 ? ': 22 / 66 kept, every check passes.' : '.'); }
 function go(dir) {
   let si = stageAt(T);
-  if (dir > 0 && T >= T_END - .01) { T = 0; hold = T_END; kick(); return; }   // → on the held verdict replays
+  if (dir > 0 && T >= T_END - .01) { T = 0; hold = T_END; say(0); kick(); return; }   // → on the held verdict replays
   let ni = clamp(si + dir, 0, 5);
   if (dir < 0 && T - ST[si].t > 1.2 && hold <= T + .01) ni = si;               // ← first rewinds the current stage
-  const end = ni < 5 ? ST[ni + 1].t - .001 : T_END;
+  const end = ni < 5 ? ST[ni + 1].t - .001 : T_END; say(ni);
   if (RM) { T = end; hold = end; render(0); return; }
   T = ST[ni].t + .001; hold = end; kick();
 }
 tb.querySelectorAll('.sq').forEach(b => b.addEventListener('click', () => go(+b.dataset.dir)));
 // ruler scrub: pointer or touch drags, keys step stages
-rng.addEventListener('input', () => { dragging = true; T = rng.value / 1000 * T_END; hold = T; render(performance.now() / 1000); });
-rng.addEventListener('change', () => { dragging = false; });
+rng.addEventListener('input', () => { dragging = true; T = rng.value / 1000 * T_END; hold = T; render(performance.now() / 1000); kick(); });
+rng.addEventListener('change', () => { dragging = false; say(stageAt(T)); });
 rng.addEventListener('pointerup', () => { dragging = false; });
 rng.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); go(1); }
@@ -502,7 +523,9 @@ D.addEventListener('keydown', e => {
 });
 new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { threshold: 0 }).observe(art);
 D.addEventListener('visibilitychange', () => { if (!D.hidden) kick(); });
-let rz = 0, lw = 0; addEventListener('resize', () => { if (innerWidth === lw && phone) return; clearTimeout(rz); rz = setTimeout(() => { lw = innerWidth; layout(); render(performance.now() / 1000); kick(); }, 120); });
+let rz = 0, lw = 0, lh = 0;
+const relayout = () => { clearTimeout(rz); rz = setTimeout(() => { const r = art.getBoundingClientRect(); if (Math.round(r.width) === W && Math.round(r.height) === H) return; lw = innerWidth; layout(); render(performance.now() / 1000); kick(); }, 120); };
+if (window.ResizeObserver) new ResizeObserver(relayout).observe(art); else addEventListener('resize', relayout);
 if (RM) T = T_END;
 if (Q.has('t')) { T = +Q.get('t'); hold = Q.has('hold') ? T : T_END; }
 const start = () => { lw = innerWidth; layout(); render(performance.now() / 1000); kick(); };
