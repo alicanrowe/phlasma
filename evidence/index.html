@@ -1,26 +1,74 @@
 <!doctype html>
-<html lang="en" data-reveal-auto=".section-heading,.work-panel,.gate-grid article,.notes article,.timeline article,.application-grid article,.lab,.fit-split,.method-list article"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="What a PHLASMA evidence record is, how it differs from linking results by hand, and six real examples."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#090c0e"><title>Evidence record — PHLASMA</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
+<html lang="en" data-reveal-auto=".sec-head,.ev-how>li,.ev-diff>p"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="What a PHLASMA evidence record is, how it differs from linking results by hand, and six real examples."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#090c0e"><title>Evidence record — PHLASMA</title>
+<link rel="preload" href="/assets/fonts/SpaceGrotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/IBMPlexMono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/family.css">
 <link rel="stylesheet" href="/assets/glass.css">
-<link rel="stylesheet" href="/style.css?v=r3a">
-<script>document.documentElement.classList.add('js')</script><script type="importmap">{"imports":{"three":"/assets/three/three.module.js"}}</script><style>.evp{max-width:calc(var(--max) + 2*var(--gutter));margin:0 auto;padding:clamp(56px,2rem + 5vw,128px) var(--gutter) 0}.evp h1{font-size:var(--fs-h2);line-height:var(--lh-head);letter-spacing:var(--track-head);margin:0 0 22px}.evp h1 em{color:var(--accent);font-style:normal}.evp .lead{font-size:clamp(19px,2vw,24px);line-height:1.4;max-width:44ch;color:var(--paper);margin:0 0 56px}.evp h2{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;margin:64px 0 18px}.evp p{margin:0 0 14px}.evp p,.evp li{font-size:17px;line-height:1.55;color:var(--muted);max-width:62ch}.evp b{color:var(--paper);font-weight:500}.evp .how{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:8px 0 0}.evp .how>div{border-top:1px solid var(--line-1);padding-top:18px}.evp .how h3{font-size:22px;letter-spacing:-.4px;margin:0 0 8px}.evp .how p{font-size:16px;margin:0}.evp table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}.evp th,.evp td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}.evp th{font:500 12px/1.2 var(--face-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper)}.evp td:first-child{color:var(--paper)}.evp .honest{border-left:2px solid var(--line-2);padding-left:18px;margin:48px 0 0}.evp .honest p{color:var(--paper)}@media(max-width:900px){.evp .how{grid-template-columns:1fr}.evp table{font-size:14px}.evp .hide-m{display:none}}</style></head>
+<link rel="stylesheet" href="/style.css?v=r5">
+<link rel="stylesheet" href="/assets/plates.css?v=r5">
+<link rel="stylesheet" href="/evidence/page.css?v=r5">
+<script>(function(r){r.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rm')})(document.documentElement)</script></head>
 <body><a class="f-skip" href="#main">Skip to content</a><header class="glass glass-bar f-bar"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><nav class="f-nav" aria-label="Main navigation"><a class="f-hide-s" href="/checks/">Checks</a><a class="f-hide-s" href="/results/">Results</a><a class="f-hide-s" href="/research/">Research</a><a class="f-hide-s" href="/timeline/">Timeline</a><a class="f-btn" href="https://alicanrowe.com/info">Get in touch</a></nav></div></header>
-<main id="main"><article class="evp"><h1>Requirements in.<br><em>The evidence attached.</em></h1><p class="lead">PHLASMA turns a list of requirements into a design, judges the design, and writes one sealed record of what was checked. It does this in minutes, as part of the design run, with no PLM system.</p>
-<div class="how"><div><h3>1. Written during design</h3><p>Every requirement is tied to the check that answers it, and the check’s result goes into the record as the design is made. Nobody links them afterwards.</p></div><div><h3>2. Sealed</h3><p>The record is one file with a SHA-256 hash. Change a number, and the hash no longer matches. It can be verified offline, and every verdict can be re-run, with no server and no licence.</p></div><div><h3>3. Handed off clean</h3><p>The design leaves as a STEP AP242 assembly with units, names, colours and placements checked. Any CAD system that reads AP242 can open it, and the record stays beside it.</p></div></div>
-<h2>How this differs from what exists</h2>
-<p>Linking requirements to evidence is not new, and it is not unique to PHLASMA. PLM and requirements systems do it well, for large teams over long programmes. In those systems the links are normally made and kept up to date by people.</p>
-<p>PHLASMA changes where the record comes from. It is a by-product of the design run itself, one portable file rather than a database, which makes it quick to produce and easy to hand to someone outside your systems. It does not replace your CAD or PLM. It is a front end that hands a judged design and its evidence to them.</p>
-<h2>Six real records</h2>
-<p>Each was generated from one sentence, such as “a 2 kg camera, under 20 kg, 22 m/s”. The full PHLASMA run took about 3 minutes for WAYFARER and 14 to 15 minutes for TERN on our own machine. Each PDF is the record, as written.</p>
-<table><thead><tr><th>Design</th><th>Status</th><th class="hide-m">Numbers</th><th>Record</th></tr></thead><tbody>
-<tr><td>TERN, 15 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">19 imported · 0 failed · 5 unverified</td><td><a class="text-link" href="/assets/evidence/tern-15kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>TERN, 20 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">19 imported · 0 failed · 5 unverified</td><td><a class="text-link" href="/assets/evidence/tern-20kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>TERN, 25 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">20 imported · 0 failed · 5 unverified</td><td><a class="text-link" href="/assets/evidence/tern-25kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>WAYFARER, 10 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">15 imported · 0 failed · 4 unverified</td><td><a class="text-link" href="/assets/evidence/wayfarer-10kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>WAYFARER, 14 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">15 imported · 0 failed · 4 unverified</td><td><a class="text-link" href="/assets/evidence/wayfarer-14kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>WAYFARER, 18 kg</td><td><span class="f-pill" data-s="next">Not fully verified</span></td><td class="hide-m">15 imported · 0 failed · 4 unverified</td><td><a class="text-link" href="/assets/evidence/wayfarer-18kg-evidence.pdf">PDF</a></td></tr>
-<tr><td>DART speed drone</td><td><span class="f-pill" data-s="later">Failed</span></td><td class="hide-m">9 simulated · 1 failed · 5 unverified</td><td><a class="text-link" href="/timeline/#dart">Timeline</a></td></tr>
+<main id="main">
+
+<section class="sub-hero" aria-labelledby="ev-title">
+ <div class="f-wrap sub-hero-grid">
+  <div class="sub-copy">
+   <p class="sub-status"><span class="status status--wip">Simulation only</span><span>Six real records. Nothing built, ordered or tested.</span></p>
+   <h1 id="ev-title" class="sub-h"><span>Requirements in.</span> <em>The evidence attached.</em></h1>
+   <p class="sub-lede">PHLASMA turns a list of requirements into a design, judges the design, and writes one sealed record of what was checked. It does this in minutes, as part of the design run, with no PLM system.</p>
+   <div class="sub-cta"><a class="is-main" href="#records">Six real records<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a href="/assets/evidence/tern-15kg-evidence.pdf">Open the TERN 15 kg record</a></div>
+  </div>
+  <figure class="sub-fig" aria-labelledby="seal-note">
+   <div class="plate plate-grid sub-art seal" data-seal>
+    <canvas class="seal-cv" aria-hidden="true"></canvas>
+    <div class="sub-lbls seal-lbls" aria-hidden="true"></div>
+    <p class="plate-cap"><span><b>Pl. 01</b> / TERN 15 kg, sealed</span><span class="seal-hud"><b data-ro="v">19</b> verified · <b data-ro="u">5</b> unverified · <b>0</b> failed</span></p>
+   </div>
+   <figcaption class="fig-note" id="seal-note">Drawn from the TERN 15 kg record: 24 requirements, 19 verified with numbers imported from earlier runs, 5 unverified, and the five input files whose hashes go into its seal (<code>66c5db2c…0367</code>). The drawing re-hashes nothing; the PDF lists every hash in full.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="how-h">
+ <div class="f-wrap">
+  <header class="sec-head"><p class="plate-cap"><span><b>Pl. 02</b> / What a record is</span></p><h2 id="how-h">Written while it designs. <em>Sealed when it is done.</em></h2></header>
+  <ol class="ev-how">
+   <li><span class="ev-node" aria-hidden="true"></span><p class="ev-n"><b>01</b> / Trace</p><h3>Written during design</h3><p>Every requirement is tied to the check that answers it, and the check’s result goes into the record as the design is made. Nobody links them afterwards.</p></li>
+   <li><span class="ev-node" aria-hidden="true"></span><p class="ev-n"><b>02</b> / Seal</p><h3>Sealed</h3><p>The record is one file with a SHA-256 hash. Change a number, and the hash no longer matches. It can be verified offline, and every verdict can be re-run, with no server and no licence.</p></li>
+   <li><span class="ev-node" aria-hidden="true"></span><p class="ev-n"><b>03</b> / Hand off</p><h3>Handed off clean</h3><p>The design leaves as a STEP AP242 assembly with units, names, colours and placements checked. Any CAD system that reads AP242 can open it, and the record stays beside it.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="sec" id="differs" aria-labelledby="diff-h">
+ <div class="f-wrap ev-diff-grid">
+  <header class="sec-head"><p class="plate-cap"><span><b>Pl. 03</b> / Against what exists</span></p><h2 id="diff-h">How this differs <em>from what exists.</em></h2></header>
+  <div class="ev-diff">
+   <p>Linking requirements to evidence is not new, and it is not unique to PHLASMA. PLM and requirements systems do it well, for large teams over long programmes. In those systems the links are normally made and kept up to date by people.</p>
+   <p>PHLASMA changes where the record comes from. It is a by-product of the design run itself, one portable file rather than a database, which makes it quick to produce and easy to hand to someone outside your systems. It does not replace your CAD or PLM. It is a front end that hands a judged design and its evidence to them.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="records" aria-labelledby="rec-h">
+ <div class="f-wrap">
+  <header class="sec-head"><p class="plate-cap"><span><b>Pl. 04</b> / The records</span></p><h2 id="rec-h">Six real records. <em>One that failed.</em></h2><p>Each was generated from one sentence, such as “a 2 kg camera, under 20 kg, 22 m/s”. The full PHLASMA run took about 3 minutes for WAYFARER and 14 to 15 minutes for TERN on our own machine. Each PDF is the record, as written.</p></header>
+  <div class="ev-tw">
+  <table class="ev-table"><caption class="vh">Evidence records: design, status, numbers and the record itself</caption><thead><tr><th scope="col">Design</th><th scope="col">Status</th><th scope="col">Numbers</th><th scope="col">Record</th></tr></thead><tbody>
+<tr><th scope="row"><span class="ev-i">Rec. 01</span>TERN, 15 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">19 imported · 0 failed · 5 unverified</td><td><a class="ev-dl" href="/assets/evidence/tern-15kg-evidence.pdf" aria-label="Open the PDF record for TERN, 15 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 02</span>TERN, 20 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">19 imported · 0 failed · 5 unverified</td><td><a class="ev-dl" href="/assets/evidence/tern-20kg-evidence.pdf" aria-label="Open the PDF record for TERN, 20 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 03</span>TERN, 25 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">20 imported · 0 failed · 5 unverified</td><td><a class="ev-dl" href="/assets/evidence/tern-25kg-evidence.pdf" aria-label="Open the PDF record for TERN, 25 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 04</span>WAYFARER, 10 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">15 imported · 0 failed · 4 unverified</td><td><a class="ev-dl" href="/assets/evidence/wayfarer-10kg-evidence.pdf" aria-label="Open the PDF record for WAYFARER, 10 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 05</span>WAYFARER, 14 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">15 imported · 0 failed · 4 unverified</td><td><a class="ev-dl" href="/assets/evidence/wayfarer-14kg-evidence.pdf" aria-label="Open the PDF record for WAYFARER, 14 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 06</span>WAYFARER, 18 kg</th><td><span class="status status--wip">Not fully verified</span></td><td class="ev-num">15 imported · 0 failed · 4 unverified</td><td><a class="ev-dl" href="/assets/evidence/wayfarer-18kg-evidence.pdf" aria-label="Open the PDF record for WAYFARER, 18 kg">PDF<span aria-hidden="true">↓</span></a></td></tr>
+<tr><th scope="row"><span class="ev-i">Rec. 07</span>DART speed drone</th><td><span class="status status--no">Failed</span></td><td class="ev-num">9 simulated · 1 failed · 5 unverified</td><td><a class="ev-dl" href="/timeline/#dart" aria-label="DART on the Timeline">Timeline<span aria-hidden="true">→</span></a></td></tr>
 </tbody></table>
-<div class="honest"><p><b>What these do and do not show.</b> Every result is from simulation, and nothing has been built, ordered or tested. In the TERN and WAYFARER records the numbers are imported from earlier runs and are not re-run inside the record, and several requirements are listed as unverified rather than hidden. The DART record says FAILED, and we show it as such. The STEP files pass our own file checker, and have not yet been confirmed in a real NX session. Part values are assumptions until a bench test calibrates them.</p></div>
-<p style="margin-top:36px"><a class="text-link" href="/checks/">How the checks run <span>→</span></a> &nbsp; <a class="text-link" href="/research/">Research behind it <span>→</span></a> &nbsp; <a class="text-link" href="/timeline/">Timeline <span>→</span></a></p>
-</article></main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer><script src="/assets/motion.js" defer></script></body></html>
+  </div>
+  <aside class="ev-honest plate" aria-label="What these do and do not show"><p class="plate-cap"><span><b>Note</b> / What these do and do not show</span></p><p>Every result is from simulation, and nothing has been built, ordered or tested. In the TERN and WAYFARER records the numbers are imported from earlier runs and are not re-run inside the record, and several requirements are listed as unverified rather than hidden. The DART record says FAILED, and we show it as such. The STEP files pass our own file checker, and have not yet been confirmed in a real NX session. Part values are assumptions until a bench test calibrates them.</p></aside>
+  <nav class="ev-next" aria-label="Read next"><a class="f-arrow" href="/checks/">How the checks run</a><a class="f-arrow" href="/research/">Research behind it</a><a class="f-arrow" href="/timeline/">Timeline</a></nav>
+ </div>
+</section>
+</main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer><script src="/assets/motion.js" defer></script><script src="/evidence/page.js?v=r5" defer></script></body></html>

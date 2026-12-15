@@ -1,0 +1,60 @@
+/* PHLASMA plate kit for subpages (round 5). Link after style.css: /assets/plates.css?v=r5
+   Extracted from the home page's plate look (home.css: .cm crop marks, .plate-n / .rj-n captions, .rj section rhythm).
+   Classes: .plate .plate-cap .plate-grid .sec .sec-head .status(--ok|--wip|--no) .fig-note
+   The home page does not load this file. */
+
+:root{--plate-cm:rgba(197,219,172,.55);--plate-dot:rgba(238,242,240,.085)}
+
+/* .plate: a crop-marked frame. Four "+" marks sit 6px outside the corners (same geometry as home .cm).
+   Uses ::before only; ::after is free for page use. Put art (svg/canvas/img) inside. */
+.plate{position:relative;isolation:isolate}
+.plate::before{content:"";position:absolute;inset:-6px;pointer-events:none;z-index:3;
+  background:
+    linear-gradient(var(--plate-cm),var(--plate-cm)) left 6px top 0/1px 13px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) left 0 top 6px/13px 1px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) right 6px top 0/1px 13px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) right 0 top 6px/13px 1px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) left 6px bottom 0/1px 13px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) left 0 bottom 6px/13px 1px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) right 6px bottom 0/1px 13px no-repeat,
+    linear-gradient(var(--plate-cm),var(--plate-cm)) right 0 bottom 6px/13px 1px no-repeat}
+.plate>svg,.plate>canvas,.plate>img{display:block;width:100%;height:auto;max-width:100%}
+@media(max-width:640px){.plate::before{inset:-4px}}
+
+/* .plate-cap: mono caption row, e.g. <p class="plate-cap"><b>Pl. 02</b> / Results <span>right side</span></p>
+   In flow it is a row; inside a .plate as a direct child it overlays the top edge. */
+.plate-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px;margin:0;font:400 12px/1.4 var(--face-mono);letter-spacing:.02em;color:var(--text-2)}
+.plate-cap b{font-weight:400;color:var(--accent)}
+.plate-cap span:last-child:not(:first-child){color:var(--text-2)}
+.plate>.plate-cap{position:absolute;left:14px;right:14px;top:12px;z-index:2;pointer-events:none}
+.plate>.plate-cap a{pointer-events:auto}
+@media(max-width:640px){.plate-cap{font-size:11px}.plate>.plate-cap{left:12px;right:12px;top:10px}}
+
+/* .plate-grid: the faint dot grid the art sits on */
+.plate-grid{background-image:radial-gradient(var(--plate-dot) 1px,transparent 1.3px);background-size:24px 24px;background-position:12px 12px}
+
+/* .sec: section rhythm (same as home .rj): full-bleed hairline, generous block padding */
+.sec{padding-block:var(--sec);border-top:1px solid var(--line-1)}
+main>.sec:first-child{border-top:0}
+
+/* .sec-head: label + h2 + lede
+   <header class="sec-head"><p class="plate-cap"><b>Pl. 02</b> / Ledger</p><h2>Heading <em>accent line.</em></h2><p>Lede</p></header> */
+.sec-head{display:grid;gap:var(--s-4);margin:0 0 var(--s-6);max-width:52rem}
+.sec-head>.plate-cap{justify-content:flex-start;margin-bottom:calc(-1*var(--s-1))}
+.sec-head h2{margin:0;font-family:var(--face-display);font-weight:300;font-size:clamp(34px,1rem + 3vw,60px);line-height:1.02;letter-spacing:-.035em;color:var(--paper);max-width:18ch;text-wrap:balance}
+.sec-head h2 em{display:block;font-style:normal;color:var(--accent)}
+.sec-head>p:not(.plate-cap){margin:0;font-size:var(--fs-lede);line-height:1.5;color:var(--text-2);max-width:var(--read);text-wrap:pretty}
+
+/* .status: honest status mark. Square, mono, no rounding.
+   <span class="status status--ok">Passing</span> / --wip In progress / --no Not built */
+.status{display:inline-flex;align-items:center;gap:8px;height:24px;padding:0 9px 0 8px;border:1px solid var(--line-2);font:400 11px/1 var(--face-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--paper);white-space:nowrap;vertical-align:middle}
+.status::before{content:"";flex:none;width:6px;height:6px;box-shadow:inset 0 0 0 1px var(--text-2)}
+.status--ok{border-color:rgba(197,219,172,.42);color:var(--accent)}
+.status--ok::before{background:var(--accent);box-shadow:none}
+.status--wip::before{background:linear-gradient(90deg,var(--accent) 50%,transparent 50%);box-shadow:inset 0 0 0 1px var(--accent)}
+.status--no{color:var(--text-2)}
+.status--no::before{box-shadow:inset 0 0 0 1px var(--text-3)}
+
+/* .fig-note: 14px note under a figure */
+.fig-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--text-2);max-width:70ch;text-wrap:pretty}
+.fig-note b{font-weight:500;color:var(--paper)}
