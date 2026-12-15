@@ -37,10 +37,18 @@
     var bc=new Path2D();bc.arc(0,0,rb,0,7);
     return {z:z,m:m,r:r,rb:rb,ra:ra,o:p,h:h,w:w,b:b,pc:pc,bc:bc};
   }
-  // candidates: module, pinion teeth, verdict; ratio 3:1. c2 is the gear screen's own test example.
-  var C=[{m:1.5,z:17,v:-1,y:.13},{m:2,z:17,v:-1,y:.38},{m:2,z:22,v:1,y:.63,keep:1},{m:2.5,z:17,v:1,y:.88}];
+  /* Candidates: real, from the spur gear screen in alicanrowe/phlasma-studio (phlasma/cad/spur_gear.py at 95e0521),
+     run on its test input (tests/test_verify.py): torque_nm 20, pinion_rpm 600, ratio 3, hardness_hb 300
+     (Sc = 2.22 x 300 + 200 = 866 MPa), defaults: 1018 cold drawn Sy 370 MPa, design factor 3 (bending limit 123.3 MPa),
+     milled. It tries modules 1 to 2, 17 to 28 pinion teeth, faces of 3 to 5 circular pitches: 66 combinations, first pass kept.
+     Shown at the widest face (5 pitches):
+       m 1.25 17/51 F19: pinion bending 290 MPa > 123  -> fails Lewis bending
+       m 1.5  28/84 F23: bending 95 MPa ok; (Sc/sigma_c)^2 = (866/599)^2 = 2.09 < 3 -> fails Hertz contact
+       m 2    20/60 F31: bending 60 MPa ok; (866/539)^2 = 2.58 < 3 -> fails Hertz contact
+       m 2    22/66 F31: bending 54 MPa ok; (866/494)^2 = 3.07 >= 3, contact ratio 1.69 -> first to pass, kept; a = 88 mm */
+  var C=[{m:1.25,z:17,v:-1,y:.13,why:'✕ Lewis bending'},{m:1.5,z:28,v:-1,y:.38,why:'✕ Hertz contact'},{m:2,z:20,v:-1,y:.63,why:'✕ Hertz contact'},{m:2,z:22,v:1,y:.88,keep:1,why:'✓ first to pass'}];
   C.forEach(function(c){c.g1=gear(c.z,c.m);c.g2=gear(c.z*3,c.m);c.a=c.g1.r+c.g2.r;c.app=0;c.jud=0;c.fade=0;c.ph=Math.random()*6});
-  var KEEP=C[2];
+  var KEEP=C[3];
 
   /* ---- state ---- */
   var W=0,H=0,dpr=1,step=0,t=0,ac=0,last=0,raf=0,visible=false,manual=0,hover=false,grid=null;
@@ -203,12 +211,12 @@
         ctx.strokeStyle='rgba('+SAGE+',.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.x-c.g1.ra*L.k-14,yy);ctx.lineTo(c.x+c.a*L.k+c.g2.ra*L.k+14,yy);ctx.stroke();
       }
       // tag beside the wheel
-      var tx=c.x+c.a*L.k+c.g2.ra*L.k+14,ty=c.yy-(c.jud>.5?12:6),label=c.t0||(c.t0=tags['c'+i]&&tags['c'+i].textContent);if(W<560)label='m '+c.m;
+      var tx=c.x+c.a*L.k+c.g2.ra*L.k+14,ty=c.yy-(c.jud>.5?12:6),label=c.t0||(c.t0=tags['c'+i]&&tags['c'+i].textContent);if(W<560)label=c.z+'/'+c.z*3;
       var st=c.jud>.5?(c.v<0?'fail':(step>=3&&c===KEEP?'keep':'pass')):'';
       var el=tags['c'+i];
       if(el){
         var txt=label;
-        if(c.jud>.5)txt=label+(W<560?(c.v<0?'  ✕':'  ✓'):'\n'+(c.v<0?(i===0?'✕ Lewis bending':'✕ Hertz contact'):(c===KEEP?'✓ passes, smallest':'✓ passes, larger')));
+        if(c.jud>.5)txt=W<560?(c.v<0?'✕ ':'✓ ')+label:label+'\n'+c.why;
         if(el.textContent!==txt)el.textContent=txt;
         var on=c.app>.6&&(c===KEEP?z<.3:z<.5);
         place(el,tx,ty,on,st);
