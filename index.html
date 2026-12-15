@@ -1,12 +1,58 @@
 <!doctype html>
-<html lang="en" data-reveal-auto=".f-head,.f-rows>div,.home-fig,.pair,.home-lede"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PHLASMA is an independent toolset for designing physical things. Robot and mechanism design, simulation and checks built for agent-driven work."><link rel="icon" type="image/svg+xml" href="/assets/phlasma-favicon.svg"><meta name="theme-color" content="#090c0e"><meta property="og:title" content="PHLASMA — Software for physical things"><meta property="og:description" content="Designs robots and parts, then checks them before anything is made."><meta property="og:type" content="website"><meta property="og:url" content="https://phlasma.com/"><meta property="og:image" content="https://phlasma.com/assets/stinger/hero.jpg"><meta name="twitter:card" content="summary_large_image"><title>PHLASMA — Requirements to a judged design, with the evidence attached</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/family.css">
-<link rel="stylesheet" href="/assets/glass.css">
-<link rel="stylesheet" href="/style.css?v=r3a">
-<script>document.documentElement.classList.add('js')</script><script type="importmap">{"imports":{"three":"/assets/three/three.module.js"}}</script></head>
-<body><a class="f-skip" href="#main">Skip to content</a><header class="glass glass-bar f-bar"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><nav class="f-nav" aria-label="Main navigation"><a class="f-hide-s" href="/checks/">Checks</a><a class="f-hide-s" href="/results/">Results</a><a class="f-hide-s" href="/research/">Research</a><a class="f-hide-s" href="/timeline/">Timeline</a><a class="f-btn" href="https://alicanrowe.com/info">Get in touch</a></nav></div></header>
-<main id="main"><section class="f-hero home-hero"><h1 class="f-display">Requirements in.<em>A judged design out, with the evidence attached.</em></h1><p class="f-lede">In minutes, with no PLM system. PHLASMA writes one sealed record while it designs, so anyone can check it offline. <a class="f-link" href="/evidence/">See an evidence record</a></p><figure class="home-fig"><img src="/assets/stinger/hero.jpg" alt="Stinger, an automatic chisel sharpener: tower, tilting drum of six chisels and three stones" fetchpriority="high" decoding="async" width="2000" height="1599"><figcaption><span>Stinger, an automatic chisel sharpener. Designed and checked in PHLASMA.</span><a class="f-arrow" href="/results/">See the results</a></figcaption></figure></section>
-<section class="section" id="evidence"><div class="f-rows"><div><h2 class="f-h3">Written while it designs.</h2><p>Each requirement is tied to the check that answers it, as the design is made. Nobody links them by hand afterwards.</p></div><div><h2 class="f-h3">One sealed file.</h2><p>The record carries a hash, so any change to it shows. It can be checked offline, with no server and no licence.</p></div><div><h2 class="f-h3">Hands off to your CAD.</h2><p>PHLASMA writes clean STEP AP242 assemblies. It does not replace your CAD or PLM.</p></div></div><p class="f-small home-note">Results come from simulation, and nothing has been built. Traceability is not new: PLM systems do it well. What is new here is that the record comes out of the design run itself. <a class="f-link" href="/evidence/">How it works</a></p></section>
-<section class="section"><p class="home-lede">PHLASMA designs robots and parts, then checks them before anything is made.</p><a href="/results/heat-maps/"><figure class="home-fig" style="margin:0"><img src="/assets/heat/motors.jpg" alt="Stinger before and after, each motor coloured by how much reserve it has" loading="lazy" decoding="async" width="1640" height="740"><figcaption><b>Stinger</b><span>Before and after: every motor now has at least 2&times; reserve. Calculated from the CAD, not measured.</span></figcaption></figure></a></section>
-<section class="section home-why" id="garments"><div class="f-head"><h2 class="f-h2">A fast machine still needs the plan.</h2><p class="f-lede">The GPU is a very fast sewing machine, but speed is not the plan. An agent clicking through someone else's CAD cannot check its own work. PHLASMA does.</p></div><figure class="pair"><div><span class="f-pill" data-s="later">Before: 1.07 mm</span><img src="/assets/home/yoke-before.jpg" alt="Yoke before: red at the drum end, about 1 mm of twist" loading="lazy" decoding="async" width="918" height="630"></div><div><span class="f-pill">After: 0.09 mm</span><img src="/assets/home/yoke-after.jpg" alt="Yoke after the fix, almost no movement" loading="lazy" decoding="async" width="918" height="630"></div><figcaption>A catch on the Stinger. The arm yoke twisted under load, the checks found it, and a taller beam fixed it. Calculated, not built.</figcaption></figure><div class="f-rows"><div><h3 class="f-h3">It checks its own work.</h3><a class="f-arrow" href="/timeline/#catches">The catches log</a></div><div><h3 class="f-h3">It is built for agents.</h3><a class="f-arrow" href="/checks/">How the checks run</a></div><div><h3 class="f-h3">It is ours to run.</h3><a class="f-arrow" href="/built-on/">Built on open source</a></div></div><p class="f-small home-note">CLO3D is still ahead on collars and overlaps. A language model only reads your request; which one is your choice, a cloud model or one you run yourself. Fully offline use is the aim and is untested.</p></section>
-</main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt=""><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer><script src="/assets/motion.js" defer></script></body></html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHLASMA | Constraint-driven CAD</title>
+<meta name="description" content="PHLASMA turns requirements into CAD assemblies and checks the geometry and loads before you build.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/phlasma-favicon.svg">
+
+<link rel="stylesheet" href="/assets/edition.css">
+
+<script defer src="/assets/plate.js"></script>
+</head>
+<body class="edition cad">
+<a class="bypass" href="#main">Skip to content</a><header class="mast"><a class="logo" href="/" aria-label="PHLASMA home"><svg viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="18" r="12"/><path d="M16 0v36"/></svg>PHLASMA</a><nav aria-label="Main"><a href="/checks/" class="">Checks</a><a href="/results/" class="">Results</a><a href="/research/" class="">Research</a><a href="/timeline/" class="">Timeline</a></nav><a href="https://alicanrowe.com/info" class="external">Contact</a></header>
+<main id="main">
+<section class="lead">
+<div><div class="kicker">Constraint-driven CAD</div>
+<h1>CAD under<br><span>constraint.</span></h1>
+<p class="deck">PHLASMA turns requirements into CAD assemblies and checks the geometry and loads before you build.</p>
+<div class="actions"><a href="/evidence/" class="primary">View evidence <span aria-hidden="true">↗</span></a><a href="/results/" class="">Explore results</a></div></div>
+<figure class="plate">
+<img src="/assets/stinger/hero.jpg" width="2000" height="1599" alt="Stinger chisel sharpener, assembled CAD model" fetchpriority="high">
+<figcaption><span id="caption" aria-live="polite">01 / Stinger · Assembly</span>
+<span class="tools"><button aria-label="Previous view">←</button><button aria-label="Next view">→</button></span></figcaption>
+</figure></section>
+<section class="chapter" id="method">
+<div><span class="section-no">01 / The process</span><h2>From a brief to a part</h2></div>
+<div><p>Start with a load, a dimension or a clearance. Each requirement travels with the check that answers it.</p>
+
+<dl class="spec">
+<div><dt>Geometry</dt><dd>The design run produces an assembly that can be opened in CAD as STEP AP242.</dd></div>
+<div><dt>Verification</dt><dd>Checks compare the design with its constraints. A failed check identifies what needs another pass.</dd></div>
+<div><dt>Evidence</dt><dd>A sealed record connects the inputs and results. Its hash can be checked offline.</dd></div>
+</dl><div class="actions"><a href="/checks/" class="primary">Read the checks <span aria-hidden="true">↗</span></a></div></div>
+</section>
+<section class="chapter" id="stinger">
+<div><span class="section-no">02 / Case study</span><h2>A stiffer arm</h2></div>
+<div><p>The first Stinger yoke twisted under load. Increasing the beam height brought calculated displacement down from 1.07 mm to 0.09 mm.</p>
+
+<dl class="spec">
+<div><dt>Application</dt><dd>Stinger, an automatic chisel sharpener.</dd></div>
+<div><dt>Status</dt><dd>Simulation only. The machine has yet to be built or tested on a bench.</dd></div>
+</dl><div class="actions"><a href="/results/heat-maps/" class="primary">Compare heat maps <span aria-hidden="true">↗</span></a><a href="/timeline/#catches" class="">See the catches</a></div></div>
+</section>
+<section class="chapter" id="records">
+<div><span class="section-no">03 / Design records</span><h2>Open the record</h2></div>
+<div><p>Follow a design from the original goal through the checks, or trace the changes to Stinger.</p>
+
+<dl class="spec">
+<div><dt>01</dt><dd><a href="/results/design-from-goal/">Design from a goal ↗</a></dd></div>
+<div><dt>02</dt><dd><a href="/results/stinger/">Stinger results ↗</a></dd></div>
+<div><dt>03</dt><dd><a href="/built-on/">Open source foundations ↗</a></dd></div>
+</dl></div>
+</section>
+</main>
+<footer class="colophon"><a class="logo" href="/" aria-label="PHLASMA home"><svg viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="18" r="12"/><path d="M16 0v36"/></svg>PHLASMA</a><nav aria-label="Footer"><a href="/checks/" class="">Checks</a><a href="/results/" class="">Results</a><a href="/research/" class="">Research</a><a href="/timeline/" class="">Timeline</a><a href="https://alicanrowe.com/info" class="">Contact</a></nav><small>© Alican Rowe</small></footer>
+</body></html>
