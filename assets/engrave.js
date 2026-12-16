@@ -61,11 +61,11 @@ function layout() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); phone = W < 520;
 }
 const INK = '238,242,240', ACC = '197,219,172';
-let cur = RM ? 3 : 0, e = RM ? 9 : 0, speed = 1, theta = 0, user = RM; const visited = [false, false, false, false];
+let scr = 0, scrT = 0, cur = RM ? 3 : 0, e = RM ? 9 : 0, speed = 1, theta = 0, user = RM; const visited = [false, false, false, false];
 visited[cur] = true;
 
 function fit(c) {
-  const padX = phone ? 12 : 32, top = phone ? 34 : 84, bot = phone ? 22 : 40;
+  const padX = phone ? 12 : 32, top = phone ? 34 : 84, bot = phone ? 36 : 40;
   const s = Math.min((W - 2 * padX) / c.ext, (H - top - bot - 28) / (2 * c.g2.ra));
   const cy = top + 28 + (H - top - bot - 28) / 2;
   const x0 = (W - c.ext * s) / 2 + c.g1.ra * s;
@@ -103,7 +103,7 @@ function draw() {
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const tr = eo(e / .9), close = eo((e - .35) / .8), spread = (1 - close) * c.ext * .22 * s;
   const c1 = [F.x0 - spread / 2, F.cy], c2 = [F.x0 + c.a * s + spread / 2, F.cy];
-  const rot1 = theta, rot2 = c.base2 - theta / 3;
+  const th = theta + scr, rot1 = th, rot2 = c.base2 - th / 3;
   const dim = rej && e > 2.2 ? .5 : 1;
   const rg = eo((e - .15) / 1);
   const eng = (cx, cy, g, step, rIn, a) => { const n = Math.floor((g.rf - 1.2 - rIn) / step); for (let i = 0; i <= n; i++) { ctx.strokeStyle = `rgba(${INK},${a * dim * (i % 5 === 0 ? 1.8 : 1)})`; ring(cx, cy, (rIn + i * step) * s, clamp(rg * 1.5 - i / n * .5), -PI / 2 + i * .21); } };
@@ -169,6 +169,7 @@ function frame(t) {
   raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
   e += dt * speed;
   if (e > 1) theta += dt * .8 * io(e - 1);
+  scr += (scrT - scr) * Math.min(1, dt * 7);
   if (!user && cur < 3 && e > 4.6) go(cur + 1, true);
   draw(); readout();
   if (vis) raf = requestAnimationFrame(frame);
@@ -192,6 +193,12 @@ if (RM) { render(); } else {
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(hero);
   D.fonts && D.fonts.ready.then(() => { layout(); });
   last = performance.now(); raf = requestAnimationFrame(frame);
+}
+if (!RM) { // pointer or touch scrubs the mesh angle; pinion and gear stay locked at 3:1
+  const sb = hero.querySelector('.pb-stagebox'); let dragX = null, base = 0;
+  sb.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && ev.buttons === 0) { const r = sb.getBoundingClientRect(); scrT = ((ev.clientX - r.left) / r.width - .5) * PI * 4; } else if (dragX !== null) { scrT = base + (ev.clientX - dragX) / 80; } });
+  sb.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') { dragX = ev.clientX; base = scrT; } });
+  const end = () => { dragX = null; }; sb.addEventListener('pointerup', end); sb.addEventListener('pointercancel', end);
 }
 const links = [...hero.querySelectorAll('.pb-idx a')];
 if ('IntersectionObserver' in window && links.length) {
