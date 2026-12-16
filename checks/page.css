@@ -3,9 +3,9 @@
 /* Pl. 01: the lattice (checks/page.js draws it; labels are DOM) */
 .lat{aspect-ratio:1200/560;margin-top:var(--s-4)}
 .lat-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lat-lbls>span{position:absolute;left:0;top:0;white-space:nowrap;font:400 11px/1 var(--face-mono);letter-spacing:.02em;color:var(--text-3);transform:translate(var(--x),var(--y));transition:color .4s var(--ease-out)}
+.lat-lbls>span{position:absolute;left:0;top:0;white-space:nowrap;font:400 12px/1 var(--face-mono);letter-spacing:.02em;color:var(--text-3);transform:translate(var(--x),var(--y));transition:color .4s var(--ease-out)}
 .lat-lbls>span.on{color:var(--paper)}
-.lat-lbls>.lat-d{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
+.lat-lbls>.lat-d{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2)}
 .lat-lbls>.lat-d b{font-weight:400;color:var(--accent);margin-left:6px}
 .lat-lbls>.lat-io{color:var(--accent);background:rgba(9,12,14,.88);border:1px solid rgba(197,219,172,.38);padding:5px 7px 4px;font-size:12px}
 .lat-hud b{font-weight:400;color:var(--paper);display:inline-block;min-width:2ch;text-align:right}
@@ -24,7 +24,7 @@
 .rf-step h3{margin:0;font:400 var(--fs-h3)/1.2 var(--face-display);letter-spacing:-.01em;color:var(--paper)}
 .rf-step p:not(.rf-n){margin:0;font-size:15px;line-height:1.55;color:var(--text-2);max-width:34ch}
 .rf-chips{list-style:none;padding:0;margin:var(--s-1) 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.rf-chips li{font:400 11px/1 var(--face-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-2);padding:6px 8px;color:var(--paper)}
+.rf-chips li{font:400 12px/1 var(--face-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-2);padding:6px 8px;color:var(--paper)}
 .rf-loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--s-6);position:relative}
 .rf-loop>.rf-step{padding:var(--s-5) var(--s-5) var(--s-5) var(--s-4);border:1px dashed rgba(197,219,172,.4)}
 .rf-loop>.rf-fail{grid-column:3/5;grid-row:1;margin-left:0}
@@ -74,8 +74,8 @@
 .ck-f [fill="rgba(197,219,172,.25)"],.ck-f [fill="rgba(197,219,172,.3)"]{fill:rgba(238,242,240,.12)}
 .ck-f [stroke="#1D847E"]{stroke:rgba(238,242,240,.75)}
 .ck-f [fill="rgba(107,115,98,.2)"]{fill:rgba(238,242,240,.06)}
-.ck-r img{display:block;width:100%;height:100%;object-fit:contain;filter:url(#duo) contrast(1.1);mix-blend-mode:lighten}
-.ck-r img[src*="bracket_topology"]{filter:invert(1) url(#duo) contrast(1.1)}
+.ck-r img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten}
+.ck-r img[src*="bracket_topology"]{filter:invert(1)}
 .ck-note{margin-top:var(--s-5)}
 @media(max-width:900px){
   .ck-row{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"f i" "f n" "d d";align-items:start;gap:6px var(--s-4);padding:16px 0}
