@@ -29,7 +29,7 @@
   // the assembled render first; the five index frames only once the scroll heads for them; the exploded view last
   var idxLoaded=false,expLoaded=false;
   function loadAll(){if(loaded)return;loaded=true;load('hero','hero')}
-  function loadMore(p){if(!loaded)return;if(!idxLoaded&&p>.1){idxLoaded=true;for(var i=0;i<5;i++)load('i'+i,'index-'+i)}if(!expLoaded&&p>.55){expLoaded=true;load('exploded','exploded')}}
+  function loadMore(p){if(!loaded)return;if(!idxLoaded&&p>.04){idxLoaded=true;for(var i=0;i<5;i++)load('i'+i,'index-'+i)}if(!expLoaded&&p>.3){expLoaded=true;load('exploded','exploded')}}
   function near(){
     if(loaded)return;
     if(!('IntersectionObserver' in window)){loadAll();return}
@@ -41,7 +41,10 @@
   function sF(){return Math.min(W/1624,H/1481)*.94}
   function sI(){return Math.max(W,H)/1600*1.02}
   function heroAt(c,a){if(!IM.hero||!IM.hero.ok||a<=0)return;var s=sF()*c.z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(IM.hero,W/2-c.x*s,H/2-c.y*s,DIM.hero[0]*s,DIM.hero[1]*s)}
-  function idxAt(i,z,a,cx,cy){var im=IM['i'+i];if(!im||!im.ok||a<=0)return;var s=sI()*z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,W/2-cx*s,H/2-cy*s,1600*s,1600*s)}
+  // the five index frames are full-bleed close renders: shown whole, as a hard-edged square plate on black (no feathering)
+  function idxAt(i,z,a,cx,cy){var im=IM['i'+i];if(!im||!im.ok||a<=0)return;var side=Math.min(W,H)*.9,x0=(W-side)/2,y0=(H-side)/2,s=side/1600*z;
+    ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.beginPath();ctx.rect(x0,y0,side,side);ctx.clip();ctx.drawImage(im,W/2-800*s,H/2-800*s,1600*s,1600*s);ctx.restore();
+    ctx.globalAlpha=Math.min(1,a)*.5;ctx.strokeStyle='#eef2f0';ctx.lineWidth=1;ctx.strokeRect(x0+.5,y0+.5,side-1,side-1);ctx.globalAlpha=1}
   function expAt(z,a){var im=IM.exploded;if(!im||!im.ok||a<=0)return;var s=Math.min(W/1264,H/1281)*.86*z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,W/2-1000*s,H/2-692*s,2000*s,1384*s)}
   function camLerp(a,b,k){return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),z:lerp(a.z,b.z,k)}}
   var cam=CA,camHero=true;
@@ -68,12 +71,8 @@
       var k=seg(p,.83,.94),zz=1+.06*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
       expAt(zz,sm(ex*2-1));
     }
-    // true colour (no tint), vignetted; then lift black to the page ground so the stage has no box
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='multiply';
-    var g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.12,W/2,H/2,Math.max(W,H)*.62);
-    g.addColorStop(0,'rgb(255,255,255)');g.addColorStop(.7,'rgb(196,196,196)');g.addColorStop(1,'rgb(52,52,52)');
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    ctx.globalCompositeOperation='lighten';ctx.fillStyle='#090c0e';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+    // true colour, no tint, no vignette: the renders sit straight on the page's black
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     place(p);
   }
   function proj(x,y){var s=sF()*cam.z;return[W/2+(x-cam.x)*s,H/2+(y-cam.y)*s]}

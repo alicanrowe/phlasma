@@ -13,6 +13,7 @@ const D = document, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = D.querySelector('.pb-hero'); if (!hero) return;
 const cv = hero.querySelector('.pb-cv'), ctx = cv.getContext('2d'); if (!ctx) return;
 const LB = hero.querySelector('.pb-labels'), tagEl = D.getElementById('pb-tag'), noteEl = D.getElementById('pb-note');
+const BIG = hero.querySelector('.pz-big'), bA = hero.querySelector('.pz-a'), bB = hero.querySelector('.pz-b'), bI = hero.querySelector('.pz-i'), bV = hero.querySelector('.pz-v'), bS = hero.querySelector('.pz-s');
 const bPrev = hero.querySelector('[data-dir="-1"]'), bNext = hero.querySelector('[data-dir="1"]');
 const chips = [...hero.querySelectorAll('.pb-chip')];
 const CK = {}; hero.querySelectorAll('.pb-ck').forEach(e => CK[e.dataset.k] = { root: e, v: e.querySelector('.pb-ck-v'), s: e.querySelector('.pb-ck-s') });
@@ -65,7 +66,7 @@ let scr = 0, scrT = 0, cur = RM ? 3 : 0, e = RM ? 9 : 0, speed = 1, theta = 0, u
 visited[cur] = true;
 
 function fit(c) {
-  const padX = phone ? 12 : 32, top = phone ? 34 : 84, bot = phone ? 36 : 40;
+  const padX = phone ? 12 : 32, top = phone ? 34 : 44, bot = phone ? 36 : 40;
   const s = Math.min((W - 2 * padX) / c.ext, (H - top - bot - 28) / (2 * c.g2.ra));
   const cy = top + 28 + (H - top - bot - 28) / 2;
   const x0 = (W - c.ext * s) / 2 + c.g1.ra * s;
@@ -133,7 +134,7 @@ function draw() {
     const xm = c1[0] + (c2[0] - c1[0]) * eo(dp); ctx.beginPath(); ctx.moveTo(c1[0], y); ctx.lineTo(xm, y); ctx.stroke();
     for (const x of [c1[0], xm]) { ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); ctx.stroke(); }
   }
-  if (rej) { const sp = eo((e - 2.3) / .6); if (sp > 0) { ctx.strokeStyle = `rgba(${INK},.85)`; ctx.lineWidth = 1.5; ctx.beginPath(); const a = [W * .04, H * .93], b = [W * .96, H * .2]; ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + (b[0] - a[0]) * sp, a[1] + (b[1] - a[1]) * sp); ctx.stroke(); } }
+  // a rejected pair is not slashed on the canvas: the gears dim, and only its label (the big pair numeral) is engraved out
   place(lPin, Math.max(4, c1[0] - c.g1.ra * s), c1[1] + c.g1.ra * s + 12, phone ? 0 : clamp((e - .8) * 3));
   place(lGear, c2[0] + c.g2.ra * s * .12 - 70, c2[1] + c.g2.ra * s * .5, phone ? 0 : clamp((e - .9) * 3));
   place(lA, (c1[0] + c2[0]) / 2 - 38, y - 26, clamp((e - 1.4) * 3));
@@ -160,6 +161,12 @@ function readout() {
     x.root.classList.toggle('is-ok', done && v != null && ok); x.root.classList.toggle('is-no', done && v != null && !ok);
   }
   const rej = !!c.bad;
+  if (BIG) {
+    bA.textContent = c.z; bB.textContent = c.z * 3; bI.textContent = `Pair ${cur + 1} of 4 tried`;
+    bV.textContent = judged ? (rej ? 'Rejected' : 'Kept') : 'Judging';
+    bS.textContent = judged ? (rej ? `module ${c.m} · fails ${c.bad === 'lewis' ? 'Lewis bending' : 'Hertz contact'}` : `module ${c.m} · first to pass · a = ${+c.a.toFixed(1)} mm`) : `module ${c.m}`;
+    BIG.classList.toggle('is-no', judged && rej); BIG.classList.toggle('is-ok', judged && !rej);
+  }
   tagEl.innerHTML = `<span><b>${cur + 1}</b> / 4 · ${c.z} / ${c.z * 3} · module ${c.m}</span><span class="${judged ? (rej ? 'no' : 'ok') : ''}">${judged ? c.word : 'Judging'}</span>`;
   chips.forEach((b, i) => { b.classList.toggle('is-no', visited[i] && !!C[i].bad && (i < cur || (i === cur && judged))); b.classList.toggle('is-ok', visited[i] && !C[i].bad && i === cur && judged); });
 }

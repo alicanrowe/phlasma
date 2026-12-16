@@ -232,7 +232,7 @@
 .rj-note{margin-top:clamp(20px,2.4vw,32px)}
 .pl-t .pl-txt,.pl-t .pl-img{align-self:center}
 @media(max-width:900px){
-  .pb-hero .pb-cap{display:none}
+  .pb-hero .pb-cap{display:block;font-size:12.5px;margin-bottom:6px}
   .pb-grid{padding-top:14px}
   .pb-mid,.pb-right{display:contents}
   .pb-h{order:1;font-size:clamp(28px,8.2vw,40px);margin:0}
