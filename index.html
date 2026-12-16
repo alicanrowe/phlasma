@@ -26,18 +26,18 @@
     <p class="pb-lede">Requirements in. PHLASMA generates designs backwards from them, judges each with deterministic checks, keeps the first that passes, and writes the record as it goes.</p>
     <div class="pb-act"><a class="cta" href="/results/">See the results<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="pb-sec" href="/evidence/">Read a run record</a></div>
    </div>
-   <div class="pz-big" aria-hidden="true">
-    <p class="pz-k"><span class="pz-i">Pair 1 of 4 tried</span><span class="pz-v">Judging</span></p>
+   <div class="pz-big is-no" aria-hidden="true">
+    <p class="pz-k"><span class="pz-i">Pair 1 of 4 tried</span><span class="pz-v">Rejected</span></p>
     <p class="pz-n"><span class="pz-pair"><span class="pz-a">17</span><i>/</i><span class="pz-b">51</span></span><span class="pz-x"><i></i><i></i></span></p>
-    <p class="pz-s">module 1.25</p>
+    <p class="pz-s">module 1.25 · fails Lewis bending</p>
    </div>
   </div>
   <figure class="pb-right">
    <div class="pb-stagebox"><canvas class="pb-cv" aria-hidden="true"></canvas><div class="pb-labels" aria-hidden="true"></div><p class="pb-tag" id="pb-tag" aria-hidden="true"></p><p class="pb-hint" aria-hidden="true">Move or drag across the gears to turn them</p></div>
    <div class="pb-checks" aria-label="Checks on this candidate">
-    <div class="pb-ck" data-k="lewis"><span class="pb-ck-n">Lewis bending</span><b class="pb-ck-v">0</b><span class="pb-ck-s"></span></div>
-    <div class="pb-ck" data-k="hertz"><span class="pb-ck-n">Hertz contact</span><b class="pb-ck-v">0</b><span class="pb-ck-s"></span></div>
-    <div class="pb-ck" data-k="cr"><span class="pb-ck-n">Contact ratio</span><b class="pb-ck-v">0</b><span class="pb-ck-s"></span></div>
+    <div class="pb-ck is-no" data-k="lewis"><span class="pb-ck-n">Lewis bending</span><b class="pb-ck-v">290</b><span class="pb-ck-s">of 123 MPa · fails</span></div>
+    <div class="pb-ck is-skip" data-k="hertz"><span class="pb-ck-n">Hertz contact</span><b class="pb-ck-v">—</b><span class="pb-ck-s">not run, stopped at Lewis</span></div>
+    <div class="pb-ck is-skip" data-k="cr"><span class="pb-ck-n">Contact ratio</span><b class="pb-ck-v">—</b><span class="pb-ck-s">not run, stopped at Lewis</span></div>
    </div>
    <figcaption class="pb-ctl" role="group" aria-label="Candidate pairs, in the order the screen tries them">
     <div class="pb-btns">
@@ -45,13 +45,13 @@
      <button type="button" class="sq pb-b" data-dir="1" aria-label="Next candidate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
     </div>
     <div class="pb-chips">
-     <button type="button" class="pb-chip" data-i="0"><b>17 / 51</b><span>m 1.25</span></button>
+     <button type="button" class="pb-chip is-no" data-i="0" aria-current="true"><b>17 / 51</b><span>m 1.25</span></button>
      <button type="button" class="pb-chip" data-i="1"><b>28 / 84</b><span>m 1.5</span></button>
      <button type="button" class="pb-chip" data-i="2"><b>20 / 60</b><span>m 2</span></button>
      <button type="button" class="pb-chip" data-i="3"><b>22 / 66</b><span>m 2</span></button>
     </div>
    </figcaption>
-   <p class="pb-note" id="pb-note" aria-live="polite"></p>
+   <p class="pb-note" id="pb-note" aria-live="polite">Pinion bending stress 290 MPa against a 123 MPa limit: it fails Lewis bending. Struck.</p>
   </figure>
   <nav class="pb-idx" aria-label="Plates on this page"><a href="#pl-2"><b>02</b>Who decides</a><a href="#pl-3"><b>03</b>Torque</a><a href="#pl-4"><b>04</b>Yoke</a><a href="#pl-5"><b>05</b>Stinger</a><a href="#pl-6"><b>06</b>K mold</a><a href="#pl-7"><b>07</b>IKIYA</a></nav>
  </div>
@@ -291,4 +291,4 @@
  <p class="f-small home-note">A language model only reads your request; which one is your choice, a cloud model or one you run yourself. Fully offline use is the aim and is untested.</p>
 </section>
 </main><footer class="f-foot"><div class="f-wrap"><a class="f-mark" href="/" aria-label="PHLASMA home"><img class="phlasma-mark" src="/assets/phlasma-mark.svg" alt="" width="30" height="30"><span class="f-word">PHLASMA</span></a><span class="f-small">Software for physical things. Independent. In development.</span><nav aria-label="Footer"><a href="/checks/">Checks</a><a href="/results/">Results</a><a href="/research/">Research</a><a href="/timeline/">Timeline</a><a href="/built-on/">Built on open source</a><a href="/evidence/">Evidence</a><a href="https://alicanrowe.com/info">Contact</a></nav></div></footer>
-<script src="/assets/motion.js" defer></script><script src="/assets/engrave.js?v=b3" defer></script><script src="/assets/seq.js?v=r9" defer></script><script src="/assets/compare.js" defer></script><script src="/assets/home-media.js?v=r7" defer></script><script src="/assets/tl-live.js?v=h4" defer></script><script src="/assets/z-scrub.js?v=z1" defer></script><script src="/assets/rd.js?v=1" defer></script></body></html>
+<script src="/assets/motion.js" defer></script><script src="/assets/engrave.js?v=b4" defer></script><script src="/assets/seq.js?v=r9" defer></script><script src="/assets/compare.js" defer></script><script src="/assets/home-media.js?v=r7" defer></script><script src="/assets/tl-live.js?v=h4" defer></script><script src="/assets/z-scrub.js?v=z1" defer></script><script src="/assets/rd.js?v=1" defer></script></body></html>

@@ -252,3 +252,24 @@ html:not(.js) .rd{display:none}
   .rd-count{grid-column:1/-1;order:2}
   .rd-cap{grid-column:1/-1;order:3;font-size:15px;min-height:2.9em}
 }
+/* hero polish: label legibility, check states that agree with the verdict, phone order */
+.pb-lb{font-size:13px;padding:3px 7px;background:#000;color:var(--paper)}
+.pb-lb-a{font-size:14px;color:var(--accent)}
+.pb-ck.is-pass .pb-ck-v{color:var(--paper)}
+.pb-ck.is-pass .pb-ck-s{color:var(--text-2)}
+.pb-ck.is-skip .pb-ck-v{color:var(--text-3)}
+.pb-ck.is-skip .pb-ck-s{color:var(--text-2)}
+@media(min-width:641px) and (max-width:1280px){.pb-ck-s{min-height:2.6em}}
+@media(max-width:900px){
+  .pb-act{order:2;margin-top:14px}
+  .pb-stagebox{order:3;margin-top:6px}
+  .pz-big{order:4}.pb-ctl{order:5}.pb-checks{order:6}.pb-lede{order:7}.pb-idx{order:8}
+}
+@media(max-width:640px){
+  .pb-checks{grid-template-columns:minmax(0,1fr)}
+  .pb-ck{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "s v";gap:2px 12px;align-items:center;padding:10px 0;margin-right:0;border-right:0;border-bottom:1px solid var(--pb-rule)}
+  .pb-ck:last-child{border-bottom:0}
+  .pb-ck-n{grid-area:n}.pb-ck-s{grid-area:s;margin-top:0;min-height:0}
+  .pb-ck-v{grid-area:v;margin-top:0;font-size:30px;text-align:right}
+}
+@media(max-width:380px){.pb-hint{font-size:12px;letter-spacing:-.01em}}
