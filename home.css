@@ -230,9 +230,9 @@ html:not(.js) .tb-foot,html:not(.js) .hud,html:not(.js) .sk-art{display:none}
 /* phone: a swipe strip */
 @media(max-width:899px){
   .seq-how{display:none}.seq-how-s{display:inline}
-  .seq-steps{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
+  .seq-steps{display:flex;gap:calc(var(--gutter) * 2);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none;overscroll-behavior-x:contain}
   .seq-steps::-webkit-scrollbar{display:none}
-  .seq-step{flex:0 0 86%;scroll-snap-align:start;align-content:start;padding:0;border:0;gap:var(--s-3)}
+  .seq-step{flex:0 0 100%;scroll-snap-align:start;align-content:start;padding:0;border:0;gap:var(--s-3)}
   .seq-step:last-child{border:0}
   .seq-dl>div{grid-template-columns:1fr;gap:4px;padding:10px 0}
   .seq-dl .seq-res{font-size:34px}
@@ -324,8 +324,8 @@ html.seq-pin .ov.is-on .g-now{animation:g-grow .9s var(--ease-out) both}
 /* ---------- K mold (rev d, drawn live: assets/kmold/) ---------- */
 .kp-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s-6) var(--s-7);align-items:center}
 .kp-fig{margin:0;max-width:600px}
-.kp-media{position:relative;aspect-ratio:1/1;isolation:isolate;background:#000}
-.kp-st{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0;transition:opacity .45s var(--ease-out)}
+.kp-media{position:relative;aspect-ratio:1/1;isolation:isolate;background:var(--ink-0)}
+.kp-st{mix-blend-mode:lighten;position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0;transition:opacity .45s var(--ease-out)}
 .kp-st.is-on{opacity:1}
 @media (prefers-reduced-motion:reduce){.kp-st{transition:none}}
 .kp-still,.kp-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
