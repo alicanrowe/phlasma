@@ -13,7 +13,7 @@
       ovs=[].slice.call(sec.querySelectorAll('.ov')),ovDeg=sec.querySelector('.ov-deg'),ovLock=sec.querySelector('.ov-lock');
   var webp=false;try{webp=d.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp')===0}catch(e){}
   var DIM={hero:[2000,1599],idx:[1600,1600],exploded:[2000,1384]};
-  var IM={},on=false,W=0,H=0,dpr=1,tp=0,sp=-1,drawn=-1,raf=0,cur=-2,loaded=false;
+  var IM={},on=false,W=0,H=0,FW=0,FH=0,OX=0,OY=0,dpr=1,tp=0,sp=-1,drawn=-1,raf=0,cur=-2,loaded=false;
   var B=[.08,.26,.46,.64,.82];
   function cl(x,a,b){return x<a?a:x>b?b:x}
   function seg(p,a,b){return cl((p-a)/(b-a),0,1)}
@@ -35,7 +35,10 @@
     if(!('IntersectionObserver' in window)){loadAll();return}
     var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();loadAll()}},{rootMargin:'900px 0px'});o.observe(sec);
   }
-  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));drawn=-1}
+  function size(){var r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);FW=r.width;FH=r.height;cv.width=Math.max(1,Math.round(FW*dpr));cv.height=Math.max(1,Math.round(FH*dpr));
+    // the render plate sits inside the frame: a margin all round, and the label gets its own line above it
+    var m=Math.round(Math.max(16,Math.min(28,FW*.03))),lab=sec.querySelector('.seq-pl'),lb=lab?lab.offsetTop+lab.offsetHeight:30;
+    OX=m;OY=Math.max(m,lb+12);W=Math.max(1,FW-2*m);H=Math.max(1,FH-OY-m);root.style.setProperty('--seq-ox',OX+'px');drawn=-1}
   // cameras on the assembled render: centre (image px) and zoom over the fitted view
   var CA={x:1000,y:790,z:1},CD={x:1080,y:760,z:0},CM={x:840,y:650,z:2.05},CY={x:905,y:480,z:2.35};
   function sF(){return Math.min(W/1624,H/1481)*.94}
@@ -49,33 +52,36 @@
   function camLerp(a,b,k){return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),z:lerp(a.z,b.z,k)}}
   var cam=CA,camHero=true;
   function draw(p){
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,FW,FH);
+    ctx.save();ctx.translate(OX,OY);ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
     // the drum close-up matches the hero's drum (1080,760) when the hero is at zoom zD
     CD.z=sI()*1.55/sF();
     var push=ease(seg(p,.22,.32)),sweep=seg(p,.33,.44),toM=sm(seg(p,.44,.5)),pan=ease(seg(p,.62,.68)),back=ease(seg(p,.8,.88)),ex=sm(seg(p,.83,.9));
     camHero=true;
     if(p<.32){
       cam=camLerp({x:CA.x,y:CA.y,z:1+.05*seg(p,0,.22)},CD,push);heroAt(cam,1);
-      if(push>.5){ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.globalAlpha=sm((push-.5)/.25);ctx.fillRect(0,0,W,H)}
-      if(push>.75)idxAt(0,1,sm((push-.75)/.25),750,1000);
+      if(push>.45){ctx.globalAlpha=sm((push-.45)/.55)*.82;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+      if(push>.55)idxAt(0,1,sm((push-.55)/.45),750,1000);
     }else if(p<.5){
       var i=Math.min(4,Math.floor(sweep*5)),z=1+.04*sweep;
-      var ic=ease(seg(p,.32,.37)),icx=lerp(750,800,ic),icy=lerp(1000,800,ic);idxAt(i,z,1-sm(toM/.45),icx,icy);
-      cam={x:CM.x,y:CM.y,z:CM.z*(1.06-.06*toM)};camHero=toM>.5;
-      if(toM>.55)heroAt(cam,sm((toM-.55)/.45));
+      var ic=ease(seg(p,.32,.37)),icx=lerp(750,800,ic),icy=lerp(1000,800,ic);cam={x:CM.x,y:CM.y,z:CM.z*(1.06-.06*toM)};camHero=toM>.5;
+      if(toM>0)heroAt(cam,sm(toM/.55));
+      idxAt(i,z,1-sm((toM-.25)/.6),icx,icy);
     }else if(p<.8){
       cam=camLerp({x:CM.x,y:CM.y,z:CM.z+.08*seg(p,.5,.62)},{x:CY.x,y:CY.y,z:CY.z+.1*seg(p,.68,.8)},pan);heroAt(cam,1);
     }else{
-      cam=camLerp({x:CY.x,y:CY.y,z:CY.z+.1},CA,back);heroAt(cam,1-sm(ex*2));
+      cam=camLerp({x:CY.x,y:CY.y,z:CY.z+.1},CA,back);var ea=sm(ex);if(ea<1)heroAt(cam,1);if(ea>0){ctx.globalAlpha=ea*ea*ea;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
       // settle: a little overshoot on the exploded parts
       var k=seg(p,.83,.94),zz=1+.06*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
-      expAt(zz,sm(ex*2-1));
+      expAt(zz,ea);
     }
     // true colour, no tint, no vignette: the renders sit straight on the page's black
-    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.restore();
+    // the plate's own hairline edge
+    ctx.strokeStyle='rgba(238,242,240,.14)';ctx.lineWidth=1;ctx.strokeRect(OX+.5,OY+.5,W-1,H-1);
     place(p);
   }
-  function proj(x,y){var s=sF()*cam.z;return[W/2+(x-cam.x)*s,H/2+(y-cam.y)*s]}
+  function proj(x,y){var s=sF()*cam.z;return[OX+W/2+(x-cam.x)*s,OY+H/2+(y-cam.y)*s]}
   function place(p){
     var idx=-1;for(var i=0;i<B.length;i++)if(p>=B[i])idx=i;
     ovs.forEach(function(o,i){
@@ -85,9 +91,10 @@
       var xy;
       if(i===0)xy=proj(1560,1230);
       else if(i===3)xy=proj(880,440);
-      else if(i===1)xy=[W*.08,H*.12];
-      else if(i===2)xy=[W*.06,H*.1];
-      else xy=[W*.97,H*.06];
+      else if(i===1)xy=[OX+20,OY+20];
+      else if(i===2)xy=[OX+20,OY+20];
+      else xy=[OX+W-20,OY+20];
+      if(i===0||i===3){xy[0]=cl(xy[0],OX+40,OX+W-40);xy[1]=cl(xy[1],OY+60,OY+H-60)}
       o.style.transform='translate('+Math.round(xy[0])+'px,'+Math.round(xy[1])+'px)';
     });
     var a=Math.round(seg(p,.33,.44)*60);
