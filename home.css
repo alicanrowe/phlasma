@@ -448,3 +448,5 @@ html:not(.js) .kp-hud{display:none}
 
 /* r9: tighter rhythm between home sections */
 :root{--sec:clamp(56px,2.5rem + 3.4vw,100px)}
+/* judge round 4: no repeated result over the render; the step card already states it */
+.seq-ov .ov[data-i="3"],.seq-ov .ov[data-i="4"]{display:none}
