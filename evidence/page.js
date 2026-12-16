@@ -7,7 +7,7 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var UNV={15:1,19:1,20:1,22:1,23:1};
   var FILES=[['design.json','bb3cdb99'],['mech_report.json','a17558dd'],['tern….step','f4236ba4'],['tern….nx.json','ceecc133'],['nx_check.json','55238584']];
-  var SAGE='197,219,172',PAPER='238,242,240';
+  var SAGE='240,165,58',PAPER='238,242,240';
   var W,H,dpr,k,narrow,rows=[],files=[],seal={},parts=[],t0=0,raf=0,visible=true,sealLb,lbAll=[];
   function el(c,t,x,y){var s=document.createElement('span');s.className=c;if(t!=null)s.textContent=t;s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');lbls.appendChild(s);return s}
   function build(){

@@ -6,22 +6,22 @@
   /* ground and ink */
   --ink-0:#090c0e;                         /* page */
   --ink-1:#0d1113;                         /* raised fill (solid) */
-  --paper:#eef2f0;                         /* primary text */
-  --text-2:rgba(238,242,240,.68);          /* secondary text */
-  --text-3:rgba(238,242,240,.46);          /* tertiary text, labels; floor for running text */
-  --fill-1:rgba(238,242,240,.03);          /* card fill */
-  --line-0:rgba(238,242,240,.05);          /* faint: rows inside a list */
-  --line-1:rgba(238,242,240,.09);          /* standard hairline */
-  --line-2:rgba(238,242,240,.16);          /* strong: hover, active, outlines */
+  --paper:#f1ede4;                         /* primary text */
+  --text-2:rgba(241,237,228,.68);          /* secondary text */
+  --text-3:rgba(241,237,228,.46);          /* tertiary text, labels; floor for running text */
+  --fill-1:rgba(241,237,228,.03);          /* card fill */
+  --line-0:rgba(241,237,228,.05);          /* faint: rows inside a list */
+  --line-1:rgba(241,237,228,.09);          /* standard hairline */
+  --line-2:rgba(241,237,228,.16);          /* strong: hover, active, outlines */
   /* identity: each site overrides these three */
-  --accent:#c5dbac;
+  --accent:#f0a53a;
   --face-display:system-ui,sans-serif;
   --face-text:system-ui,sans-serif;
   --face-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   /* status colours (pill dots) */
   --ok:var(--accent);
-  --next:#eef2f0;
-  --later:rgba(238,242,240,.38);
+  --next:#f1ede4;
+  --later:rgba(241,237,228,.38);
   /* type scale: fluid between 390 and 1440 wide */
   --fs-display:clamp(44px,2.6rem + 4.2vw,104px);
   --fs-h2:clamp(30px,1.4rem + 2vw,48px);
@@ -88,7 +88,7 @@ img,svg,video,canvas{max-width:100%}
 
 /* buttons: one outline style, one filled style, both pills */
 .f-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line-2);color:var(--paper);background:transparent;font:inherit;font-size:var(--fs-small);text-decoration:none;cursor:pointer;transition:border-color var(--dur-hover) var(--ease-hover),background var(--dur-hover) var(--ease-hover)}
-.f-btn:hover{border-color:rgba(238,242,240,.34);background:var(--fill-1)}
+.f-btn:hover{border-color:rgba(241,237,228,.34);background:var(--fill-1)}
 .f-btn.is-solid{background:var(--paper);color:var(--ink-0);border-color:var(--paper)}
 .f-btn.is-solid:hover{background:#fff}
 

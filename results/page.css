@@ -1,8 +1,8 @@
 /* Results and its subpages (round 5). Loads after /assets/plates.css?v=r5.
    One sage ramp for every heat picture: dark is calm, pale is where the design falls short. */
 :root{
-  --ramp:linear-gradient(90deg,#000 0%,#121a15 12%,#2c3d30 30%,#4f6a49 50%,#8aa877 70%,#c5dbac 85%,#f1f7e6 100%);
-  --ramp-ratio:linear-gradient(90deg,#f1f7e6 0%,#dbe9c9 16.6%,#c5dbac 33.3%,#728f65 33.4%,#4e6949 50%,#394e39 66.6%,#253328 83.3%,#253328 100%);
+  --ramp:linear-gradient(90deg,#000 0%,#121a15 12%,#2c3d30 30%,#4f6a49 50%,#8aa877 70%,#f0a53a 85%,#f1f7e6 100%);
+  --ramp-ratio:linear-gradient(90deg,#f1f7e6 0%,#dbe9c9 16.6%,#f0a53a 33.3%,#728f65 33.4%,#4e6949 50%,#394e39 66.6%,#253328 83.3%,#253328 100%);
   --rs-w:calc(var(--max) + 2*var(--gutter));
 }
 .rs-wrap{width:100%;max-width:var(--rs-w);margin-inline:auto;padding-inline:var(--gutter)}

@@ -173,7 +173,7 @@ function* mkHatch() {
       }
     }
   }
-  buckets.forEach((p, i) => { g.strokeStyle = `rgba(197,219,172,${alph[i]})`; g.stroke(p); });
+  buckets.forEach((p, i) => { g.strokeStyle = `rgba(240,165,58,${alph[i]})`; g.stroke(p); });
   return c;
 }
 
@@ -252,8 +252,8 @@ function ribbon(x0, y0, x1, y1, n, wid, rgb, a, grow, time, seed) {
   }
 }
 function node(x, y, a) {
-  if (a <= 0) return; ctx.lineWidth = 1; ctx.strokeStyle = `rgba(197,219,172,${a})`;
-  ctx.strokeRect(x - 8, y - 8, 16, 16); ctx.fillStyle = `rgba(197,219,172,${a})`; ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+  if (a <= 0) return; ctx.lineWidth = 1; ctx.strokeStyle = `rgba(240,165,58,${a})`;
+  ctx.strokeRect(x - 8, y - 8, 16, 16); ctx.fillStyle = `rgba(240,165,58,${a})`; ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
 }
 function glyph(o, x, y, k, rot, rgb, a, pr) {
   if (a <= .004 || pr <= 0) return;
@@ -314,7 +314,7 @@ function drawFan(T, now) {
   const n = phone ? 34 : 60;
   for (let i = 0; i < 3; i++) {
     const g = eo((T - .15 - i * .22) / 1.05);
-    ribbon(AL + M, F.rq[i], F.nx, F.ny, n, phone ? 12 : 22, '197,219,172', .95 * fade, g, now, i * 2.3 + .4);
+    ribbon(AL + M, F.rq[i], F.nx, F.ny, n, phone ? 12 : 22, '240,165,58', .95 * fade, g, now, i * 2.3 + .4);
   }
   ctx.globalCompositeOperation = 'source-over';
   node(F.nx, F.ny, eo((T - .9) / .5) * fade);
@@ -322,7 +322,7 @@ function drawFan(T, now) {
   C.forEach((c, i) => {
     const g = eo((T - 2.9 - i * .22) / 1.0), j = T >= JUD[i] + .35, rej = j && !c.ok;
     const a = (rej ? .4 : 1) * fade;
-    ribbon(F.nx, F.ny, F.sx - 6, F.slot[i], phone ? 18 : 30, phone ? 6 : 9, rej ? '238,242,240' : '197,219,172', a, g, now, i * 1.7 + 5);
+    ribbon(F.nx, F.ny, F.sx - 6, F.slot[i], phone ? 18 : 30, phone ? 6 : 9, rej ? '238,242,240' : '240,165,58', a, g, now, i * 1.7 + 5);
   });
   ctx.globalCompositeOperation = 'source-over';
   // ghost slots: the four places candidates will land, faint and dashed from the start
@@ -334,7 +334,7 @@ function drawFan(T, now) {
     const pr = eo((T - 3.2 - i * .3) / 1.1), jk = clamp((T - JUD[i]) / .45), done = T >= JUD[i] + .35, rej = done && !c.ok;
     const fly = c.ok ? sm((T - 6.0) / .9) : 0;
     const k = F.k + (s - F.k) * fly, x0 = F.sx + c.g1.ra * F.k, x = x0 + (X(0) - x0) * fly, y = F.slot[i] + (Y(0) - F.slot[i]) * fly;
-    const a = (c.ok ? 1 - sm((T - 6.5) / .7) : fade) * (rej ? .38 : 1), rgb = rej ? '238,242,240' : '197,219,172';
+    const a = (c.ok ? 1 - sm((T - 6.5) / .7) : fade) * (rej ? .38 : 1), rgb = rej ? '238,242,240' : '240,165,58';
     const rot = RM ? 0 : now * .12;
     glyph(c.o1, x, y, k, rot, rgb, a * .95, pr);
     glyph(c.o2, x + c.a * k, y, k, PI + PI / c.g2.z - rot / 3, rgb, a * .95, pr);
@@ -342,7 +342,7 @@ function drawFan(T, now) {
     if (jk > 0 && jk < 1 && !RM) {
       const x1 = F.sx - 4, x2 = F.sx + c.w * F.k + 4, xx = x1 + (x2 - x1) * jk, r = c.g2.ra * F.k, px0 = F.sx + c.g1.ra * F.k;
       ctx.save(); ctx.beginPath(); ctx.arc(px0, F.slot[i], c.g1.ra * F.k, 0, TAU); ctx.moveTo(px0 + c.a * F.k + r, F.slot[i]); ctx.arc(px0 + c.a * F.k, F.slot[i], r, 0, TAU); ctx.clip();
-      const gr = ctx.createLinearGradient(xx - 36, 0, xx, 0); gr.addColorStop(0, 'rgba(197,219,172,0)'); gr.addColorStop(1, 'rgba(197,219,172,.13)');
+      const gr = ctx.createLinearGradient(xx - 36, 0, xx, 0); gr.addColorStop(0, 'rgba(240,165,58,0)'); gr.addColorStop(1, 'rgba(240,165,58,.13)');
       ctx.fillStyle = gr; ctx.fillRect(xx - 36, F.slot[i] - r - 4, 36, 2 * r + 8); ctx.restore();
     }
     if (rej && fade > 0) { // strike through the rejected pair
@@ -380,8 +380,8 @@ function draw(T, now) {
   ctx.globalCompositeOperation = 'source-over';
   const dimC = 'rgba(238,242,240,.5)';
   if (t >= 4.6) { const a = eo((t - 4.6) / .5) * .35; seg(X(22), Y(-30), X(22), Y(30), `rgba(238,242,240,${a})`);
-    ctx.strokeStyle = `rgba(197,219,172,${a * 2})`; ctx.beginPath(); ctx.arc(X(22), Y(0), 15 * s, PI / 2, PI / 2 + an * eo((t - 4.6) / .5)); ctx.stroke(); }
-  if (t >= 1.6) { const a = eo((t - 1.6) / .4), x = X(c.px), y = Y(c.py); ctx.strokeStyle = `rgba(197,219,172,${.9 * a})`; ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(240,165,58,${a * 2})`; ctx.beginPath(); ctx.arc(X(22), Y(0), 15 * s, PI / 2, PI / 2 + an * eo((t - 4.6) / .5)); ctx.stroke(); }
+  if (t >= 1.6) { const a = eo((t - 1.6) / .4), x = X(c.px), y = Y(c.py); ctx.strokeStyle = `rgba(240,165,58,${.9 * a})`; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x - 7, y); ctx.lineTo(x + 7, y); ctx.moveTo(x, y - 7); ctx.lineTo(x, y + 7); ctx.stroke(); ctx.strokeRect(x - 3.5, y - 3.5, 7, 7); }
   if (t >= 2.2) { const x = X(c.gx), y = Y(c.gy); seg(x - 7, y, x + 7, y, dimC); seg(x, y - 7, x, y + 7, dimC); }
   if (t >= 2.8) { const a = eo((t - 2.8) / .45), r = c.rp * s, cx = X(c.px), cy = Y(c.py), ux = Math.cos(DIA), uy = Math.sin(DIA);
@@ -395,7 +395,7 @@ function draw(T, now) {
       seg(gx + ux * r, gy + uy * r, gx + ux * (r + 7 * s), gy + uy * (r + 7 * s), b); seg(gx + ux * (r + 7 * s), gy + uy * (r + 7 * s), gx + ux * (r + 7 * s) - 4 * s, gy + uy * (r + 7 * s), b); arrow(gx + ux * r, gy + uy * r, -ux, -uy, b); } }
   for (let i = 0; i < CN.length; i++) { const k = (t - CN[i].t) / .7; if (k < 0 || k > 1 || RM) continue;
     const at = [[c.px, c.py], [-31, 0], [c.px + c.rp * Math.cos(DIA), c.py + c.rp * Math.sin(DIA)], c.pp, [44, phone ? 36 : 40], [22, 0]][i];
-    const r = 4 + 20 * eo(k); ctx.strokeStyle = `rgba(197,219,172,${(1 - k) * .8})`; ctx.lineWidth = 1; ctx.strokeRect(X(at[0]) - r, Y(at[1]) - r, 2 * r, 2 * r); }
+    const r = 4 + 20 * eo(k); ctx.strokeStyle = `rgba(240,165,58,${(1 - k) * .8})`; ctx.lineWidth = 1; ctx.strokeRect(X(at[0]) - r, Y(at[1]) - r, 2 * r, 2 * r); }
   let r1 = 0;
   if (st3) {
     const k = meshK(t); r1 = k >= 40 ? 0 : k * STEP;
@@ -403,7 +403,7 @@ function draw(T, now) {
     if (r1 === 0 && teethP1 >= 1 && teethP2 >= 1) {
       if (!teethC) { teethC = D.createElement('canvas'); teethC.width = cv.width; teethC.height = cv.height; const g = teethC.getContext('2d'); g.scale(dpr, dpr);
         ctx = g; tooth(O1, 0, 0, 1, 0); tooth(O2, A, g2rot(0), 1, 0); ctx = ctx0; }
-      if (fill > 0) for (const [o, cx, rt] of [[O1, 0, 0], [O2, A, g2rot(0)]]) { ctx.save(); ctx.translate(X(cx), Y(0)); ctx.rotate(rt); ctx.scale(s, s); ctx.fillStyle = `rgba(197,219,172,${fill.toFixed(3)})`; ctx.fill(o.p); ctx.restore(); }
+      if (fill > 0) for (const [o, cx, rt] of [[O1, 0, 0], [O2, A, g2rot(0)]]) { ctx.save(); ctx.translate(X(cx), Y(0)); ctx.rotate(rt); ctx.scale(s, s); ctx.fillStyle = `rgba(240,165,58,${fill.toFixed(3)})`; ctx.fill(o.p); ctx.restore(); }
       ctx.drawImage(teethC, 0, 0, W, H);
     } else { tooth(O1, 0, r1, teethP1, fill); tooth(O2, A, g2rot(r1), teethP2, fill); }
   }
@@ -412,14 +412,14 @@ function draw(T, now) {
     const k = clamp((t - TJ - .1) / 1.5), x0 = X(-G1.ra - 2), x1 = Math.min(W, X(A + G2.ra + 3));
     scanX = x0 + (x1 - x0) * (1 - Math.pow(1 - k, 2));
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, scanX, H); ctx.clip(); ctx.drawImage(hatch, 0, 0, W, H); ctx.restore();
-    if (k < 1 && !RM) { const g = ctx.createLinearGradient(scanX - 70, 0, scanX, 0); g.addColorStop(0, 'rgba(197,219,172,0)'); g.addColorStop(1, `rgba(197,219,172,${(.07 * (1 - k)).toFixed(3)})`);
+    if (k < 1 && !RM) { const g = ctx.createLinearGradient(scanX - 70, 0, scanX, 0); g.addColorStop(0, 'rgba(240,165,58,0)'); g.addColorStop(1, `rgba(240,165,58,${(.07 * (1 - k)).toFixed(3)})`);
       ctx.save(); ctx.beginPath(); ctx.arc(X(0), Y(0), G1.ra * s, 0, TAU); ctx.moveTo(X(A) + G2.ra * s, Y(0)); ctx.arc(X(A), Y(0), G2.ra * s, 0, TAU); ctx.clip();
       ctx.fillStyle = g; ctx.fillRect(scanX - 70, AT, 70, AH); ctx.restore(); }
     if (t >= 9.6) { const a = eo((t - 9.6) / .4), rx = G1.rf * Math.cos(G1.pa * 3 + beta(G1, G1.rb)), ry = G1.rf * Math.sin(G1.pa * 3 + beta(G1, G1.rb));
       const [lx, ly] = phone ? [-20, 47] : [-24, 53];
-      seg(X(rx), Y(ry), X(lx) - 2, Y(ly), `rgba(197,219,172,${.6 * a})`); ctx.fillStyle = `rgba(197,219,172,${a})`; ctx.fillRect(X(rx) - 2, Y(ry) - 2, 4, 4); }
+      seg(X(rx), Y(ry), X(lx) - 2, Y(ly), `rgba(240,165,58,${.6 * a})`); ctx.fillStyle = `rgba(240,165,58,${a})`; ctx.fillRect(X(rx) - 2, Y(ry) - 2, 4, 4); }
     if (t >= 10.1) { const a = eo((t - 10.1) / .4), [lx, ly] = phone ? [-22, -41] : [16, -45];
-      seg(X(22), Y(0), X(22), Y(ly), `rgba(197,219,172,${.6 * a})`); seg(X(22), Y(ly), X(lx) + 4, Y(ly), `rgba(197,219,172,${.6 * a})`); ctx.fillStyle = `rgba(197,219,172,${a})`; ctx.fillRect(X(22) - 2, Y(0) - 2, 4, 4); }
+      seg(X(22), Y(0), X(22), Y(ly), `rgba(240,165,58,${.6 * a})`); seg(X(22), Y(ly), X(lx) + 4, Y(ly), `rgba(240,165,58,${.6 * a})`); ctx.fillStyle = `rgba(240,165,58,${a})`; ctx.fillRect(X(22) - 2, Y(0) - 2, 4, 4); }
   }
   if (t >= TV) { const a = eo((t - TV) / .8);
     ctx.globalCompositeOperation = 'lighter';
@@ -430,20 +430,20 @@ function draw(T, now) {
     const ca = eo((t - TV - .4) / .9);
     if (ca > 0) { // the open return path to the requirements: dashed, it never closes (nothing built)
       const ey = AT + AH - (phone ? 20 : 26), x0 = Math.min(X(A * .5), AL + AW - M), x1 = AL + M + (phone ? 232 : 250);
-      ctx.save(); ctx.setLineDash([3, 6]); ctx.lineDashOffset = RM ? 0 : -now * 10; ctx.strokeStyle = `rgba(197,219,172,${(.5 * ca).toFixed(3)})`; ctx.lineWidth = 1;
+      ctx.save(); ctx.setLineDash([3, 6]); ctx.lineDashOffset = RM ? 0 : -now * 10; ctx.strokeStyle = `rgba(240,165,58,${(.5 * ca).toFixed(3)})`; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x0, ey); ctx.lineTo(x0 + (x1 - x0) * ca, ey); ctx.stroke(); ctx.restore();
-      ctx.strokeStyle = `rgba(197,219,172,${(.6 * ca).toFixed(3)})`; ctx.strokeRect(x0 - 3, ey - 3, 6, 6); }
+      ctx.strokeStyle = `rgba(240,165,58,${(.6 * ca).toFixed(3)})`; ctx.strokeRect(x0 - 3, ey - 3, 6, 6); }
   }
 }
 const meshK = t => clamp(Math.floor((t - TS) / .06), 0, 40);
 function tooth(o, cx, rot, pr, fill) {
   if (pr <= 0) return;
   ctx.save(); ctx.translate(X(cx), Y(0)); ctx.rotate(rot); ctx.lineJoin = 'round';
-  if (fill > 0) { ctx.save(); ctx.scale(s, s); ctx.fillStyle = `rgba(197,219,172,${fill.toFixed(3)})`; ctx.fill(o.p); ctx.restore(); }
+  if (fill > 0) { ctx.save(); ctx.scale(s, s); ctx.fillStyle = `rgba(240,165,58,${fill.toFixed(3)})`; ctx.fill(o.p); ctx.restore(); }
   if (pr < 1) ctx.setLineDash([o.len * pr, o.len]);
   for (let k = 0; k < 4; k++) {
     const sc = s * (1 - k * (cx ? .006 : .016)); ctx.save(); ctx.scale(sc, sc);
-    ctx.lineWidth = (k ? .7 : 1.1) / sc; ctx.strokeStyle = `rgba(197,219,172,${k ? .34 / k : .95})`; ctx.stroke(o.p); ctx.restore();
+    ctx.lineWidth = (k ? .7 : 1.1) / sc; ctx.strokeStyle = `rgba(240,165,58,${k ? .34 / k : .95})`; ctx.stroke(o.p); ctx.restore();
   }
   ctx.restore();
 }

@@ -126,7 +126,7 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-keys{display:flex;flex-wrap:wrap;gap:8px 26px;font:400 12px/1.4 var(--face-mono);color:var(--text-2)}
 .rs-keys i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
 .c-ok{background:var(--accent)}
-.c-imp{background:repeating-linear-gradient(135deg,rgba(197,219,172,.75) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px rgba(197,219,172,.6)}
+.c-imp{background:repeating-linear-gradient(135deg,rgba(240,165,58,.75) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px rgba(240,165,58,.6)}
 .c-no{box-shadow:inset 0 0 0 1px var(--text-3)}
 .c-fail{box-shadow:inset 0 0 0 1px var(--text-3);background:linear-gradient(135deg,transparent 45%,var(--text-3) 45% 55%,transparent 55%)}
 .c-blk{box-shadow:inset 0 0 0 1px var(--text-3);background:repeating-linear-gradient(90deg,rgba(238,242,240,.18) 0 1px,transparent 1px 4px)}
@@ -155,7 +155,7 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-refs li::before{content:counter(ref);position:absolute;left:0;top:13px;width:32px;font:400 12px/1.4 var(--face-mono);color:var(--accent)}
 .rs-refs li a{display:block;max-width:100%;margin-top:2px;font:400 12px/1.5 var(--face-mono);color:var(--text-3)!important;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rs-refs li a:hover{color:var(--accent)!important}
-.rs-refs li:target{background:rgba(197,219,172,.07);box-shadow:-12px 0 0 rgba(197,219,172,.07),12px 0 0 rgba(197,219,172,.07)}
+.rs-refs li:target{background:rgba(240,165,58,.07);box-shadow:-12px 0 0 rgba(240,165,58,.07),12px 0 0 rgba(240,165,58,.07)}
 .rs-refs li:target::before{color:var(--paper)}
 .rs-end{margin-top:var(--s-6)!important}
 

@@ -12,7 +12,7 @@
 
 /* Pl. 02: stages on a rail */
 .bo-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
-.bo-stages:before{content:"";position:absolute;left:8px;right:0;top:8px;height:1px;background:rgba(197,219,172,.5)}
+.bo-stages:before{content:"";position:absolute;left:8px;right:0;top:8px;height:1px;background:rgba(240,165,58,.5)}
 .bo-stage{position:relative;display:grid;align-content:start;gap:var(--s-2);padding:var(--s-6) var(--s-5) 0 0;min-width:0}
 .bo-node{position:absolute;left:0;top:0;width:17px;height:17px;border:1px solid var(--accent);background:var(--ink-0)}
 .bo-node:after{content:"";position:absolute;left:5px;top:5px;width:5px;height:5px;background:var(--accent)}
@@ -22,9 +22,9 @@
 .bo-stage>p:not(.bo-n),.bo-aux>p:not(.bo-n){margin:0;font-size:15px;line-height:1.55;color:var(--text-2);max-width:34ch}
 .bo-tools{list-style:none;margin:var(--s-1) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .bo-tools a{display:inline-flex;align-items:center;min-height:32px;padding:0 9px;border:1px solid var(--line-2);font:400 13px/1 var(--face-mono);color:var(--paper);transition:border-color var(--dur-hover) var(--ease-hover),background var(--dur-hover) var(--ease-hover)}
-.bo-tools a:hover{color:var(--paper);border-color:var(--accent);background:rgba(197,219,172,.06)}
+.bo-tools a:hover{color:var(--paper);border-color:var(--accent);background:rgba(240,165,58,.06)}
 .bo-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4);margin-top:var(--s-6)}
-.bo-aux{display:grid;align-content:start;gap:var(--s-2);padding:var(--s-5) var(--s-4);border:1px dashed rgba(197,219,172,.4)}
+.bo-aux{display:grid;align-content:start;gap:var(--s-2);padding:var(--s-5) var(--s-4);border:1px dashed rgba(240,165,58,.4)}
 .pipeline .fig-note{margin-top:var(--s-4)}
 @media(max-width:900px){
   .bo-stages{grid-template-columns:1fr;gap:var(--s-5);padding-left:34px}

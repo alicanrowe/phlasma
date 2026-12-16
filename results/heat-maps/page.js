@@ -2,7 +2,7 @@
    Dark is calm, pale is where the design falls short. Data loads only when a map nears the viewport. */
 (function(){
 'use strict';
-var RAMP=[[0,[0,0,0]],[.12,[18,26,21]],[.3,[44,61,48]],[.5,[79,106,73]],[.7,[138,168,119]],[.85,[197,219,172]],[1,[241,247,230]]];
+var RAMP=[[0,[0,0,0]],[.12,[18,26,21]],[.3,[44,61,48]],[.5,[79,106,73]],[.7,[138,168,119]],[.85,[240,165,58]],[1,[241,247,230]]];
 function sage(b){b=Math.max(0,Math.min(1,b));for(var i=1;i<RAMP.length;i++)if(b<=RAMP[i][0]){var a=RAMP[i-1],c=RAMP[i],t=(b-a[0])/(c[0]-a[0]);return a[1].map(function(v,k){return (v+(c[1][k]-v)*t)/255})}return RAMP[RAMP.length-1][1].map(function(v){return v/255})}
 function lerp(xs,ys,x){if(x<=xs[0])return ys[0];for(var i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(ys[i]-ys[i-1])*(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[ys.length-1]}
 // scales: ratio = value / required (1 = pass line, hard step there); gap = mm; move = mm

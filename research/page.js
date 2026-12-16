@@ -9,7 +9,7 @@
     var ctx=cv.getContext('2d'),labs={};
     [].forEach.call(art.querySelectorAll('[data-l]'),function(e){labs[e.getAttribute('data-l')]=e});
     var W=0,H=0,dpr=1,G={},parts=[],t0=0,raf=0,vis=true,shown=!d.hidden,s=reduce?1:0;
-    var A='197,219,172',P='238,242,240';
+    var A='240,165,58',P='238,242,240';
     function hash(i,j){var x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)}
     function f(x){return x*x*(3-x)/2} /* normalised cantilever deflection, tip load */
     function geo(){

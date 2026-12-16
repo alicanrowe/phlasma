@@ -202,7 +202,7 @@ export async function start(root){
     gl.useProgram(P2.p); const u2=P2.u;
     [[tC,'tC'],[tG,'tG'],[tD,'tD']].forEach(([t,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u2[n],i)});
     gl.uniform2f(u2.uPx,1/W,1/H); gl.uniform1f(u2.uN,P2.near); gl.uniform1f(u2.uF,P2.far); gl.uniform1f(u2.uS,SS*0.75);
-    gl.uniform3fv(u2.uInk,[0.035,0.047,0.055]); gl.uniform3fv(u2.uSage,[0.773,0.859,0.675]);
+    gl.uniform3fv(u2.uInk,[0.035,0.047,0.055]); gl.uniform3fv(u2.uSage,[0.941,0.647,0.227]);
     gl.drawArrays(gl.TRIANGLES,0,3);
     place(u);
   }

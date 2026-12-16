@@ -36,7 +36,7 @@
   function tools(n){return [].map.call(n.querySelectorAll('.bo-tools a'),function(a){return a.textContent})}
   var stages=[].map.call(document.querySelectorAll('.bo-stage'),function(s){return{name:s.getAttribute('data-stage'),tools:tools(s)}});
   var loopT=tools(document.querySelector('[data-aux=loop]')),clothT=tools(document.querySelector('[data-aux=branch]'));
-  var SAGE='197,219,172',PAPER='238,242,240';
+  var SAGE='240,165,58',PAPER='238,242,240';
   var W,H,dpr,narrow,buses=[],cloth,edges=[],parts=[],t0=0,raf=0,visible=true,loop;
   function lab(c,t,x,y){var s=document.createElement('span');s.className=c;s.textContent=t;s.style.setProperty('--x',x+'px');s.style.setProperty('--y',y+'px');lbls.appendChild(s);return s}
   function bus(name,list,x,y0,y1,k,small){

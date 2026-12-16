@@ -3,8 +3,8 @@
 (function(){
 'use strict';
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var S='197,219,172',P='238,242,240';
-var RAMP=[[0,[0,0,0]],[.12,[18,26,21]],[.3,[44,61,48]],[.5,[79,106,73]],[.7,[138,168,119]],[.85,[197,219,172]],[1,[241,247,230]]];
+var S='240,165,58',P='238,242,240';
+var RAMP=[[0,[0,0,0]],[.12,[18,26,21]],[.3,[44,61,48]],[.5,[79,106,73]],[.7,[138,168,119]],[.85,[240,165,58]],[1,[241,247,230]]];
 function ramp(b){b=Math.max(0,Math.min(1,b));for(var i=1;i<RAMP.length;i++)if(b<=RAMP[i][0]){var a=RAMP[i-1],c=RAMP[i],t=(b-a[0])/(c[0]-a[0]);return a[1].map(function(v,k){return Math.round(v+(c[1][k]-v)*t)})}return RAMP[RAMP.length-1][1]}
 function ease(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}

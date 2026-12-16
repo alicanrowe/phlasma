@@ -10,7 +10,7 @@
   if(!doms.length)return;
   var total=doms.reduce(function(s,d){return s+d.checks.length},0);
   var W=0,H=0,dpr=1,layers=[],edges=[],nodes=[],labelEls=[],parts=[],t0=0,raf=0,visible=true,done=false,narrow=false;
-  var SAGE='197,219,172',PAPER='238,242,240';
+  var SAGE='240,165,58',PAPER='238,242,240';
 
   function el(cls,txt){var s=document.createElement('span');s.className=cls;s.textContent=txt;lbls.appendChild(s);return s}
   function build(){
