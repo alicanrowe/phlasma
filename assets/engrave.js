@@ -13,7 +13,6 @@ const D = document, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hero = D.querySelector('.pb-hero'); if (!hero) return;
 const cv = hero.querySelector('.pb-cv'), ctx = cv.getContext('2d'); if (!ctx) return;
 const LB = hero.querySelector('.pb-labels'), tagEl = D.getElementById('pb-tag'), noteEl = D.getElementById('pb-note');
-const BIG = hero.querySelector('.pz-big'), bA = hero.querySelector('.pz-a'), bB = hero.querySelector('.pz-b'), bI = hero.querySelector('.pz-i'), bV = hero.querySelector('.pz-v'), bS = hero.querySelector('.pz-s');
 const bPrev = hero.querySelector('[data-dir="-1"]'), bNext = hero.querySelector('[data-dir="1"]');
 const chips = [...hero.querySelectorAll('.pb-chip')];
 const CK = {}; hero.querySelectorAll('.pb-ck').forEach(e => CK[e.dataset.k] = { root: e, v: e.querySelector('.pb-ck-v'), s: e.querySelector('.pb-ck-s') });
@@ -62,11 +61,11 @@ function layout() {
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); phone = W < 520;
 }
 const INK = '238,242,240', ACC = '197,219,172';
-let scr = 0, scrT = 0, cur = RM ? 3 : 0, e = RM ? 9 : 2.4, speed = 1, theta = 0, user = RM; const visited = [false, false, false, false];
+let scr = 0, scrT = 0, cur = RM ? 3 : 0, e = RM ? 9 : 0, speed = 1, theta = 0, user = RM; const visited = [false, false, false, false];
 visited[cur] = true;
 
 function fit(c) {
-  const padX = phone ? 12 : 32, top = phone ? 34 : 44, bot = phone ? 36 : 62; // desktop: a label row under the gears, then the hint
+  const padX = phone ? 12 : 32, top = phone ? 34 : 84, bot = phone ? 36 : 40;
   const s = Math.min((W - 2 * padX) / c.ext, (H - top - bot - 28) / (2 * c.g2.ra));
   const cy = top + 28 + (H - top - bot - 28) / 2;
   const x0 = (W - c.ext * s) / 2 + c.g1.ra * s;
@@ -96,8 +95,6 @@ function ring(cx, cy, r, p, a0) { if (p <= 0 || r <= 0) return; ctx.beginPath();
 const LBS = [];
 function mk(cls) { const el = D.createElement('span'); el.className = 'pb-lb ' + (cls || ''); LB.appendChild(el); LBS.push(el); return el; }
 const lPin = mk(), lGear = mk(), lA = mk('pb-lb-a');
-const LW = { p: 180, g: 180, a: 100 };
-const measure = () => { LW.p = lPin.offsetWidth; LW.g = lGear.offsetWidth; LW.a = lA.offsetWidth; };
 const place = (el, x, y, op) => { el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; el.style.opacity = op; };
 
 function draw() {
@@ -107,7 +104,7 @@ function draw() {
   const tr = eo(e / .9), close = eo((e - .35) / .8), spread = (1 - close) * c.ext * .22 * s;
   const c1 = [F.x0 - spread / 2, F.cy], c2 = [F.x0 + c.a * s + spread / 2, F.cy];
   const th = theta + scr, rot1 = th, rot2 = c.base2 - th / 3;
-  const dim = rej && e > 2.2 ? .62 : 1;
+  const dim = rej && e > 2.2 ? .5 : 1;
   const rg = eo((e - .15) / 1);
   const eng = (cx, cy, g, step, rIn, a) => { const n = Math.floor((g.rf - 1.2 - rIn) / step); for (let i = 0; i <= n; i++) { ctx.strokeStyle = `rgba(${INK},${a * dim * (i % 5 === 0 ? 1.8 : 1)})`; ring(cx, cy, (rIn + i * step) * s, clamp(rg * 1.5 - i / n * .5), -PI / 2 + i * .21); } };
   ctx.lineWidth = .8;
@@ -136,46 +133,33 @@ function draw() {
     const xm = c1[0] + (c2[0] - c1[0]) * eo(dp); ctx.beginPath(); ctx.moveTo(c1[0], y); ctx.lineTo(xm, y); ctx.stroke();
     for (const x of [c1[0], xm]) { ctx.beginPath(); ctx.moveTo(x - 4, y + 4); ctx.lineTo(x + 4, y - 4); ctx.stroke(); }
   }
-  // a rejected pair is not slashed on the canvas: the gears dim, and only its label (the big pair numeral) is engraved out
-  // labels sit on one row under both gears, clear of the teeth, each centred under its own gear
-  const yl = c2[1] + c.g2.ra * s + 10, xP = clamp(c1[0] - LW.p / 2, 0, W - LW.p);
-  const xG = clamp(Math.max(c2[0] - LW.g / 2, xP + LW.p + 18), 0, W - LW.g);
-  place(lPin, xP, yl, phone ? 0 : clamp((e - .8) * 3));
-  place(lGear, xG, yl, phone ? 0 : clamp((e - .9) * 3));
-  place(lA, clamp((c1[0] + c2[0]) / 2 - LW.a / 2, 0, W - LW.a), y - 30, clamp((e - 1.4) * 3));
+  if (rej) { const sp = eo((e - 2.3) / .6); if (sp > 0) { ctx.strokeStyle = `rgba(${INK},.85)`; ctx.lineWidth = 1.5; ctx.beginPath(); const a = [W * .04, H * .93], b = [W * .96, H * .2]; ctx.moveTo(a[0], a[1]); ctx.lineTo(a[0] + (b[0] - a[0]) * sp, a[1] + (b[1] - a[1]) * sp); ctx.stroke(); } }
+  place(lPin, Math.max(4, c1[0] - c.g1.ra * s), c1[1] + c.g1.ra * s + 12, phone ? 0 : clamp((e - .8) * 3));
+  place(lGear, c2[0] + c.g2.ra * s * .12 - 70, c2[1] + c.g2.ra * s * .5, phone ? 0 : clamp((e - .9) * 3));
+  place(lA, (c1[0] + c2[0]) / 2 - 38, y - 26, clamp((e - 1.4) * 3));
 }
 function setText() {
   const c = C[cur];
   lPin.textContent = `Pinion, ${c.z} teeth, m ${c.m}`; lGear.textContent = `Gear, ${c.z * 3} teeth, m ${c.m}`;
-  lA.textContent = `a = ${+c.a.toFixed(1)} mm`; measure();
+  lA.textContent = `a = ${+c.a.toFixed(1)} mm`;
   noteEl.textContent = c.note;
   chips.forEach((b, i) => { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 let lastKey = '';
 function readout() {
   const c = C[cur], cnt = clamp((e - 1.2) / 1.1), k = eo(cnt), done = cnt >= 1;
-  // the screen runs Lewis, then Hertz, then contact ratio, and stops a candidate at the first check it fails
-  const stop = c.bad === 'lewis' ? 'Lewis' : 'Hertz', rej = !!c.bad;
   const rows = [
     ['lewis', Math.round(c.bend * k), `of ${BEND_LIM} MPa`, c.bend <= BEND_LIM],
-    ['hertz', c.bad === 'lewis' ? null : (c.hz * k).toFixed(2), `needs ${HZ_NEED}`, c.hz >= HZ_NEED],
-    ['cr', rej ? null : (c.cr * k).toFixed(2), `needs ${CR_NEED}`, c.cr >= CR_NEED]];
+    ['hertz', c.hz == null ? null : (c.hz * k).toFixed(2), c.hz == null ? 'not recorded' : `needs ${HZ_NEED}`, c.hz != null && c.hz >= HZ_NEED],
+    ['cr', (c.cr * k).toFixed(2), `needs ${CR_NEED}`, c.cr >= CR_NEED]];
   const judged = e > 2.3;
   const key = cur + '|' + rows.map(r => r[1]).join() + done + judged;
   if (key === lastKey) return; lastKey = key;
   for (const [id, v, sub, ok] of rows) {
-    const x = CK[id], run = v != null;
-    x.v.textContent = run ? v : '—';
-    x.s.textContent = !run ? (done ? `not run, stopped at ${stop}` : '') : done ? sub + (ok ? ' · passed' : ' · fails') : sub;
-    x.root.classList.toggle('is-ok', done && run && ok && !rej); x.root.classList.toggle('is-pass', done && run && ok && rej);
-    x.root.classList.toggle('is-no', done && run && !ok); x.root.classList.toggle('is-skip', done && !run);
+    const x = CK[id]; x.v.textContent = v == null ? '—' : v; x.s.textContent = done ? sub + (v == null ? '' : ok ? ' · pass' : ' · fails') : sub;
+    x.root.classList.toggle('is-ok', done && v != null && ok); x.root.classList.toggle('is-no', done && v != null && !ok);
   }
-  if (BIG) {
-    bA.textContent = c.z; bB.textContent = c.z * 3; bI.textContent = `Pair ${cur + 1} of 4 tried`;
-    bV.textContent = judged ? (rej ? 'Rejected' : 'Kept') : 'Judging';
-    bS.textContent = judged ? (rej ? `module ${c.m} · fails ${c.bad === 'lewis' ? 'Lewis bending' : 'Hertz contact'}` : `module ${c.m} · first to pass · a = ${+c.a.toFixed(1)} mm`) : `module ${c.m}`;
-    BIG.classList.toggle('is-no', judged && rej); BIG.classList.toggle('is-ok', judged && !rej);
-  }
+  const rej = !!c.bad;
   tagEl.innerHTML = `<span><b>${cur + 1}</b> / 4 · ${c.z} / ${c.z * 3} · module ${c.m}</span><span class="${judged ? (rej ? 'no' : 'ok') : ''}">${judged ? c.word : 'Judging'}</span>`;
   chips.forEach((b, i) => { b.classList.toggle('is-no', visited[i] && !!C[i].bad && (i < cur || (i === cur && judged))); b.classList.toggle('is-ok', visited[i] && !C[i].bad && i === cur && judged); });
 }
@@ -207,7 +191,7 @@ layout(); setText();
 if (RM) { render(); } else {
   speed = .85; render();
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }).observe(hero);
-  D.fonts && D.fonts.ready.then(() => { layout(); measure(); });
+  D.fonts && D.fonts.ready.then(() => { layout(); });
   last = performance.now(); raf = requestAnimationFrame(frame);
 }
 if (!RM) { // pointer or touch scrubs the mesh angle; pinion and gear stay locked at 3:1
