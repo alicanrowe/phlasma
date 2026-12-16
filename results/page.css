@@ -69,13 +69,13 @@
 .fg figcaption span{color:var(--text-3)}
 
 /* HTML legend for the sage ramp */
-.lg{display:grid;justify-content:start;grid-template-columns:auto minmax(120px,280px) auto;align-items:center;gap:6px 12px;margin:16px 0 0;font:400 11px/1.3 var(--face-mono);letter-spacing:.02em;color:var(--text-2)}
+.lg{display:grid;justify-content:start;grid-template-columns:auto minmax(120px,280px) auto;align-items:center;gap:6px 12px;margin:16px 0 0;font:400 12px/1.3 var(--face-mono);letter-spacing:.02em;color:var(--text-2)}
 .lg-bar{position:relative;height:8px;background:var(--ramp);box-shadow:inset 0 0 0 1px var(--line-1)}
 .lg--ratio .lg-bar{background:var(--ramp-ratio)}
 .lg--two .lg-bar{background:none;box-shadow:none;display:flex;gap:14px;height:auto}
 .lg-bar i{position:absolute;top:-5px;bottom:-5px;width:1px;background:var(--paper)}
 .lg-bar i::after{content:attr(data-l);position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:3px;font-style:normal;white-space:nowrap;color:var(--paper)}
-.lg-cap{grid-column:1/-1;color:var(--text-3);font-size:11px;padding-top:6px}
+.lg-cap{grid-column:1/-1;color:var(--text-3);font-size:12px;padding-top:6px}
 .lg--tick{padding-bottom:20px;row-gap:24px}
 .sw{display:inline-flex;align-items:center;gap:7px}
 .sw::before{content:"";width:9px;height:9px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(238,242,240,.2)}
@@ -106,7 +106,7 @@
 .mt-mark{position:absolute;top:-5px;bottom:-5px;left:var(--at);width:1px;background:var(--paper)}
 .mt-seg{display:flex;height:10px;gap:2px}
 .mt-seg span{flex:var(--n);background:var(--c)}
-.mt-key{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 11px/1.3 var(--face-mono);color:var(--text-2)}
+.mt-key{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 12px/1.3 var(--face-mono);color:var(--text-2)}
 
 .rs-note{margin:clamp(40px,3vw,64px) 0 0;max-width:72ch;font-size:var(--fs-small);line-height:1.6;color:var(--text-2)}
 .rs-end{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
@@ -122,7 +122,7 @@
 .rp--wide .rp-unit{padding-bottom:6px}
 .lg-scale{max-width:440px;margin:6px 0 18px}
 .lg-scale .lg-bar{height:8px;box-shadow:inset 0 0 0 1px var(--line-1)}
-.lg-ticks{display:flex;justify-content:space-between;margin-top:6px;font:400 11px/1.3 var(--face-mono);color:var(--text-2)}
+.lg-ticks{display:flex;justify-content:space-between;margin-top:6px;font:400 12px/1.3 var(--face-mono);color:var(--text-2)}
 .hm-view{position:relative;background:transparent}
 .hm-view canvas{display:block;width:100%;height:clamp(280px,30vw,420px);touch-action:none;cursor:grab}
 .hm-view canvas:active{cursor:grabbing}
@@ -138,10 +138,10 @@
 .tbl{overflow-x:auto;margin-top:18px}
 .tbl table{border-collapse:collapse;width:100%;max-width:680px;font:400 13px/1.4 var(--face-mono);font-variant-numeric:tabular-nums}
 .tbl td,.tbl th{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line-1);font-weight:400;color:var(--paper)}
-.tbl th{color:var(--text-3);font-size:11px;letter-spacing:.04em}
+.tbl th{color:var(--text-3);font-size:12px;letter-spacing:.04em}
 .tbl td:first-child{color:var(--text-2)}
 .dot{display:inline-block;width:9px;height:9px;margin-right:8px;vertical-align:0;box-shadow:inset 0 0 0 1px rgba(238,242,240,.2)}
-.tg{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;align-items:center;font:400 11px/1.3 var(--face-mono);color:var(--text-2);margin:8px 0 18px}
+.tg{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;align-items:center;font:400 12px/1.3 var(--face-mono);color:var(--text-2);margin:8px 0 18px}
 .tg canvas{display:block;width:100%;height:18px;image-rendering:pixelated}
 .tg-side{margin:14px 0 0;font:400 12px var(--face-mono);color:var(--accent)}
 .hm-list{margin:0;padding:0;list-style:none;max-width:64ch}
@@ -181,8 +181,8 @@
 }
 @media(max-width:640px){
   .op-art{aspect-ratio:1/1;min-height:0}
-  .op-lab{font-size:10.5px}
-  .op-foot{font-size:11px}
+  .op-lab{font-size:12px}
+  .op-foot{font-size:12px}
   .op-lab .hide-s{display:none}
   .op-art>.plate-cap span:last-child:not(:first-child){display:none}
   .rp{padding-top:20px}
@@ -195,7 +195,7 @@
   .mt-row{grid-template-columns:72px 1fr auto}
 }
 @media(prefers-reduced-motion:reduce){.src a::after{transition:none}}
-.duo img,img.duo{filter:url(#duo) contrast(1.08)}
+.duo img,img.duo{filter:none}
 .rp.duo>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#000}
 .st-grid img,.st-g4 img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;background:#000}
 .st-g4 img{aspect-ratio:3/2}

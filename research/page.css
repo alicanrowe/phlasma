@@ -92,11 +92,11 @@
 .rs-body .status{margin-right:4px;transform:translateY(-1px)}
 
 /* footnote marks */
-sup.fn{font:400 11px/0 var(--face-mono);vertical-align:super;margin-left:2px;color:var(--text-3);white-space:nowrap}
+sup.fn{font:400 12px/0 var(--face-mono);vertical-align:super;margin-left:2px;color:var(--text-3);white-space:nowrap}
 sup.fn a{color:var(--accent)!important;text-decoration:none;border:0!important;padding:2px 1px}
 sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-pop{position:fixed;left:0;top:0;z-index:50;width:min(380px,calc(100vw - 24px));padding:14px 16px;background:#0f1416;border:1px solid var(--line-2);box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:14px;line-height:1.5;color:var(--text-2);pointer-events:none}
-.rs-pop b{display:block;margin-bottom:4px;font:400 11px/1.4 var(--face-mono);color:var(--accent)}
+.rs-pop b{display:block;margin-bottom:4px;font:400 12px/1.4 var(--face-mono);color:var(--accent)}
 .rs-pop i{display:block;margin-top:6px;font:400 11.5px/1.4 var(--face-mono);font-style:normal;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* related work */
@@ -134,7 +134,7 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 /* ledger */
 .rs-ledger{margin:0}
 .rs-t{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
-.rs-t th{text-align:left;font:400 11px/1.4 var(--face-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:0 16px 10px 0;border-bottom:1px solid var(--line-2)}
+.rs-t th{text-align:left;font:400 12px/1.4 var(--face-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:0 16px 10px 0;border-bottom:1px solid var(--line-2)}
 .rs-t td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line-1);vertical-align:top;color:var(--rs-body)}
 .rs-t td:first-child{font:400 13px/1.6 var(--face-mono);color:var(--accent);width:3.2em}
 .rs-t td:nth-child(3){font:400 13px/1.6 var(--face-mono);color:var(--text-3);white-space:nowrap;width:5.5em}
@@ -177,7 +177,7 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){
  .rs-h{font-size:clamp(34px,10vw,52px)}
  .rs-art{height:min(104vw,440px)}
- .rs-labels span{font-size:10.5px}
+ .rs-labels span{font-size:12px}
  .rs-g-row{grid-template-columns:96px 1fr 40px;gap:10px}
  .rs-spec{grid-template-columns:1fr}
  .rs-rw>div{grid-template-columns:1fr;gap:6px}
