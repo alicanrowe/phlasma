@@ -50,7 +50,9 @@
   function idxAt(i,z,a,cx,cy,g){var im=IM['i'+i];if(!im||!im.ok||a<=0)return;g=g||0;var side=Math.min(W,H)*.9,rw=lerp(side,W,g),rh=lerp(side,H,g),x0=(W-rw)/2,y0=(H-rh)/2,s=lerp(side/1600,sI(),g)*z;
     ctx.save();ctx.globalAlpha=Math.min(1,a);ctx.beginPath();ctx.rect(x0,y0,rw,rh);ctx.clip();ctx.drawImage(im,W/2-800*s,H/2-800*s,1600*s,1600*s);ctx.restore();
     if(g>0)return;ctx.globalAlpha=Math.pow(Math.min(1,a),3)*.5;ctx.strokeStyle='#eef2f0';ctx.lineWidth=1;ctx.strokeRect(x0+.5,y0+.5,rw-1,rh-1);ctx.globalAlpha=1}
-  function expAt(z,a){var im=IM.exploded;if(!im||!im.ok||a<=0)return;var s=Math.min(W/1264,H/1281)*.86*z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,W/2-1000*s,H/2-692*s,2000*s,1384*s)}
+  // the exploded parts fill the plate: fitted to their own extent in the render (x 365..1635, y 26..1356 of 2000x1384),
+  // never drawn past the render's native resolution
+  function expAt(z,a){var im=IM.exploded;if(!im||!im.ok||a<=0)return;var s=Math.min(W/1310,H/1370,1/dpr)*z;ctx.globalAlpha=Math.min(1,a);ctx.drawImage(im,W/2-1000*s,H/2-691*s,2000*s,1384*s)}
   function camLerp(a,b,k){return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),z:lerp(a.z,b.z,k)}}
   var cam=CA,camHero=true;
   function draw(p){
@@ -77,7 +79,7 @@
     }else{
       cam=camLerp({x:CY.x,y:CY.y,z:CY.z+.1},CA,back);var dk=sm(seg(p,.81,.845)),ea=sm(seg(p,.835,.875));if(dk<1){heroAt(cam,1);ctx.globalAlpha=dk;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
       // settle: a little overshoot on the exploded parts
-      var k=seg(p,.83,.94),zz=1+.06*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
+      var k=seg(p,.83,.94),zz=1-.05*Math.exp(-5*k)*Math.cos(9*k)*(k<1?1:0);
       expAt(zz,ea);
     }
     // true colour, no tint, no vignette: the renders sit straight on the page's black

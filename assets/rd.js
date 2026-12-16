@@ -60,13 +60,15 @@
     var r=plate.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
     cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));
     vert=W<640;
-    if(vert){L={x0:16,y0:16,w:W-32,h:H-28,chip:.035,node:.1,fan:.19,gate:[.24,.375,.51],end:.55};L.gut=Math.round(Math.min(204,L.w*.55));L.lx=L.x0+L.gut;L.lw=L.w-L.gut}
+    if(vert){L={x0:14,y0:14,w:W-28,h:900,chip:.03,node:.11,fan:.19,gate:[.235,.38,.585],end:.66};L.gut=Math.round(Math.min(168,L.w*.44));L.lx=L.x0+L.gut;L.lw=L.w-L.gut}
     else{L={x0:28,y0:W<1100?70:54,w:W-56,h:H-84,chip:.045,node:.12,fan:.215,gate:[.31,.42,.53],end:.565}}
     // gear pair: line of centres runs across the flow; scale fits the space after the last check
     var R2=G2.ra,pairMM=G1.ra+A+G2.ra,s0,e=P(L.end,.5);
-    if(vert){s0=Math.min(L.w*.9/pairMM,1.6);L.s=s0;
-      // phones: the pinion sits on the right, under the lanes, so the kept strand drops onto it clear of the words
-      var ppy=L.y0+L.h-R2*s0-46,ppx=L.x0+L.w/2+pairMM*s0/2-(G1.ra+G1.rp)*s0;L.pp=[ppx,ppy];L.c1=[ppx+G1.rp*s0,ppy];L.c2=[ppx-G2.rp*s0,ppy];
+    if(vert){var laneX=L.lx+L.lw/2;s0=Math.min((L.x0+L.w-laneX-4)/(G1.rp+G1.ra),(laneX-L.x0-4)/(G2.rp+G2.ra),1.5);L.s=s0;
+      // phones: the pitch point sits straight under the kept lane, pinion right and wheel left, under the last word;
+      // the plate is then cut to fit, so there is no empty band at its foot
+      var kEnd=stack(),ppx=laneX,ppy=Math.max(kEnd+18,P(L.end,.5)[1])+R2*s0+12,need=Math.ceil(ppy+R2*s0+14+64);
+      if(Math.abs(need-H)>1){plate.style.height=need+'px';H=need;cv.height=Math.max(1,Math.round(H*dpr))}L.pp=[ppx,ppy];L.c1=[ppx+G1.rp*s0,ppy];L.c2=[ppx-G2.rp*s0,ppy];
       L.ap=[ppx,ppy-R2*s0-12]}
     else{var right=L.x0+L.w-100,avail=right-Math.max(e[0]+110,P(L.gate[2]+.012,.5)[0]+keepL.offsetWidth+28);s0=Math.min(L.h*.94/pairMM,avail/(2*R2),2.6);L.s=s0;
       var cx=right-R2*s0,top=L.y0+L.h/2-pairMM*s0/2,ppy2=top+(G1.ra+G1.rp)*s0;L.pp=[cx,ppy2];L.c1=[cx,ppy2-G1.rp*s0];L.c2=[cx,ppy2+G2.rp*s0];
@@ -77,6 +79,15 @@
     tokPos=toks.map(function(t){var b=t.getBoundingClientRect();return[b.left-pr.left+b.width/2,b.top-pr.top+b.height/2]});
     chipSz=chips.map(function(c){return[c.offsetWidth,c.offsetHeight]});
     drawn=-1;
+  }
+  function stack(){
+    var gw=L.gut-14,cur=0;
+    gl.forEach(function(e,g){if(e._mw!==gw){e._mw=gw;e.style.maxWidth=gw+'px';e.style.whiteSpace='normal';e.style.textAlign='left'}
+      var y0=Math.max(P(L.gate[g],.03)[1]-9,cur);e._y=y0;cur=y0+e.offsetHeight+10;
+      for(var ix in NAMED)if(S[ix].g===g){var ex=xl[NAMED[ix]];if(ex._mw!==gw){ex._mw=gw;ex.style.maxWidth=gw+'px';ex.style.whiteSpace='normal'}ex._y=cur;cur+=ex.offsetHeight+8}
+      L['gy'+g]=cur});
+    if(keepL._mw!==gw){keepL._mw=gw;keepL.style.maxWidth=gw+'px';keepL.style.whiteSpace='normal'}
+    keepL._y=L.gy2;return L.gy2+keepL.offsetHeight;
   }
   function chipSlot(k){if(vert)return[L.x0+L.w*(.125+.25*k),L.y0+L.chip*L.h];return P(L.chip,.2+.2*k)}
   function chipOut(k){var c=chipSlot(k),z=chipSz[k]||[80,30];return vert?[c[0],c[1]+z[1]/2+6]:[c[0]+z[0]/2+8,c[1]]}
@@ -104,11 +115,11 @@
     // the drawn underlay: every strand to where it will stop, the three gate columns and the kept pair's outline are
     // on the plate from the first frame, so the stage reads at any scroll depth; the live drawing then inks over it
     var gh=1-.55*sm(seg(p,.3,.6)),gk=1-sm(seg(p,.82,.95));
-    ctx.lineWidth=hl;ctx.strokeStyle=rgba(.11*gh);
+    ctx.lineWidth=hl;ctx.strokeStyle=rgba(.16*gh);
     for(var gg=0;gg<N;gg++){var sg=S[gg];stroke(strandPath(sg,sg.i===KEEP?L.end:L.gate[sg.g]))}
-    ctx.strokeStyle=rgba(.26*gh);ctx.beginPath();for(var g9=0;g9<3;g9++){var ga=P(L.gate[g9],.03),gb=P(L.gate[g9],.97);ctx.moveTo(ga[0],ga[1]);ctx.lineTo(gb[0],gb[1])}ctx.stroke();
-    if(gk>0){ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=rgba(.14*gk);ctx.beginPath();ctx.arc(L.c1[0],L.c1[1],G1.rp*L.s,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(L.c2[0],L.c2[1],G2.rp*L.s,0,TAU);ctx.stroke();ctx.restore();
-      ctx.strokeStyle=rgba(.34*gk);[[L.c1,O1,0],[L.c2,O2,G2.pa/2]].forEach(function(o){ctx.save();ctx.translate(o[0][0],o[0][1]);ctx.rotate(L.rot+o[2]);ctx.scale(L.s,L.s);ctx.lineWidth=hl/L.s;ctx.stroke(o[1].p);ctx.restore();
+    ctx.strokeStyle=rgba(.36*gh);ctx.beginPath();for(var g9=0;g9<3;g9++){var ga=P(L.gate[g9],.03),gb=P(L.gate[g9],.97);ctx.moveTo(ga[0],ga[1]);ctx.lineTo(gb[0],gb[1])}ctx.stroke();
+    if(gk>0){ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle=rgba(.3*gk);ctx.beginPath();ctx.arc(L.c1[0],L.c1[1],G1.rp*L.s,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(L.c2[0],L.c2[1],G2.rp*L.s,0,TAU);ctx.stroke();ctx.restore();
+      ctx.strokeStyle=rgba(.62*gk);[[L.c1,O1,0],[L.c2,O2,G2.pa/2]].forEach(function(o){ctx.save();ctx.translate(o[0][0],o[0][1]);ctx.rotate(L.rot+o[2]);ctx.scale(L.s,L.s);ctx.lineWidth=Math.max(hl,1)/L.s;ctx.stroke(o[1].p);ctx.restore();
         ctx.beginPath();ctx.moveTo(o[0][0]-4,o[0][1]);ctx.lineTo(o[0][0]+4,o[0][1]);ctx.moveTo(o[0][0],o[0][1]-4);ctx.lineTo(o[0][0],o[0][1]+4);ctx.stroke()})}
     // 01 read: chips fly from their words to their slots, leaders run to the node
     var lead=eio(seg(p,.13,.21)),node=eo(seg(p,.17,.23));
@@ -117,10 +128,10 @@
       if(lead<=0)break;var a=chipOut(k),b=NODE;
       ctx.strokeStyle=rgba(.5);ctx.lineWidth=hl;
       // an engraved elbow: out from the chip, then into the node
-      var m=vert?[a[0],lerp(a[1],b[1],.55)]:[lerp(a[0],b[0],.55),a[1]];
-      var l1=Math.hypot(m[0]-a[0],m[1]-a[1]),l2=Math.hypot(b[0]-m[0],b[1]-m[1]),Ld=(l1+l2)*lead;
-      ctx.beginPath();ctx.moveTo(a[0],a[1]);
-      if(Ld<=l1){ctx.lineTo(lerp(a[0],m[0],Ld/l1),lerp(a[1],m[1],Ld/l1))}else{ctx.lineTo(m[0],m[1]);var f=(Ld-l1)/l2;ctx.lineTo(lerp(m[0],b[0],f),lerp(m[1],b[1],f))}
+      var pl=vert?(function(){var by=lerp(a[1],b[1],.45);return[a,[a[0],by],[b[0],by],b]})():[a,[lerp(a[0],b[0],.55),a[1]],b];
+      var tot=0,ls=[];for(var q1=1;q1<pl.length;q1++){ls.push(Math.hypot(pl[q1][0]-pl[q1-1][0],pl[q1][1]-pl[q1-1][1]));tot+=ls[q1-1]}
+      var Ld=tot*lead;ctx.beginPath();ctx.moveTo(a[0],a[1]);
+      for(var q2=1;q2<pl.length&&Ld>0;q2++){var f=Math.min(1,Ld/Math.max(ls[q2-1],1e-6));ctx.lineTo(lerp(pl[q2-1][0],pl[q2][0],f),lerp(pl[q2-1][1],pl[q2][1],f));Ld-=ls[q2-1]}
       ctx.stroke();
     }
     if(node>0){ctx.strokeStyle=rgba(.9);ctx.lineWidth=hl;ctx.beginPath();ctx.arc(NODE[0],NODE[1],6*node,0,TAU*node);ctx.stroke();
@@ -205,7 +216,7 @@
     toks.forEach(function(t,k){t.classList.toggle('is-on',p>=.02+.025*k)});
     chips.forEach(function(c,k){var f=eio(seg(p,.035+.025*k,.12+.025*k)),a=tokPos[k]||chipSlot(k),b=chipSlot(k),z=chipSz[k]||[0,0];
       tf(c,lerp(a[0],b[0],f)-z[0]/2,lerp(a[1],b[1],f)-z[1]/2,sm(seg(p,.03+.025*k,.06+.025*k)))});
-    var n6=P(L.fan,S[0].v);if(vert)tf(n66,L.x0,P(L.node,0)[1]-n66.offsetHeight/2,1);else tf(n66,n6[0]-n66.offsetWidth-14,n6[1]-n66.offsetHeight/2-14,1);
+    var n6=P(L.fan,S[0].v);if(vert)tf(n66,L.x0,P((L.node+L.fan)/2,0)[1]-n66.offsetHeight/2,1);else tf(n66,n6[0]-n66.offsetWidth-14,n6[1]-n66.offsetHeight/2-14,1);
     var gw=vert?L.gut-14:Math.round((L.gate[1]-L.gate[0])*L.w)-10;
     // phones: every word sits in the left gutter, level with its gate, never over a strand
     var gy=[0,0,0],cur=0;
@@ -221,7 +232,7 @@
     if(L.dimA){var mx=(L.dimA[0]+L.dimB[0])/2,my=(L.dimA[1]+L.dimB[1])/2;
       if(vert)tf(dimL,mx-dimL.offsetWidth/2,my+8,dv);else tf(dimL,mx+10,my-dimL.offsetHeight/2,dv)}else dimL.style.opacity=0;
     var mo=sm(seg(p,.95,1));
-    if(vert)tf(meshL,L.x0,L.kEnd||L.ap[1]+6,mo);else if(L.dimA)tf(meshL,(L.dimA[0]+L.dimB[0])/2+10,(L.dimA[1]+L.dimB[1])/2+dimL.offsetHeight/2+10,mo);
+    if(vert){if(L.dimA)tf(meshL,(L.dimA[0]+L.dimB[0])/2-meshL.offsetWidth/2,(L.dimA[1]+L.dimB[1])/2+8+dimL.offsetHeight+2,mo)}else if(L.dimA)tf(meshL,(L.dimA[0]+L.dimB[0])/2+10,(L.dimA[1]+L.dimB[1])/2+dimL.offsetHeight/2+10,mo);
     keepL.classList.toggle('is-kept',p>=.9);
     // the foot: step, caption, the running count
     var st=p<.26?0:p<.38?1:p<.8?2:3;
@@ -235,7 +246,7 @@
     var r=rd.getBoundingClientRect(),vh=innerHeight;
     if(pinned()){var travel=rd.offsetHeight-stage.offsetHeight;tp=travel>0?cl(-r.top/travel,0,1):1}
     else{var pr=plate.getBoundingClientRect(),bar=parseFloat(getComputedStyle(d.documentElement).getPropertyValue('--bar-h'))||56,
-      a=vh*.72,b=vh*.96-pr.height;tp=cl((a-pr.top)/Math.max(1,a-b),0,1)}
+      a=vh*.9,b=vh*.62-pr.height+300;tp=cl((a-pr.top)/Math.max(1,a-b),0,1)}
   }
   function pinned(){return pinMq.matches&&!rm.matches}
   function frame(){raf=0;if(!vis)return;if(sp<0)sp=tp;else sp+=(tp-sp)*.16;if(Math.abs(tp-sp)<.0005)sp=tp;if(sp!==drawn){draw(sp);drawn=sp}if(sp!==tp)kick()}
