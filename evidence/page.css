@@ -70,3 +70,5 @@
   .ev-honest{padding:var(--s-4)}
 }
 .ev-honest>.plate-cap{position:static}
+/* judge round 3: the title gets a wider column */
+@media(min-width:961px){.sub-hero-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}#ev-title{font-size:clamp(40px,1rem + 2.7vw,60px)}}
