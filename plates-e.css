@@ -1,0 +1,126 @@
+/* plates-e: judge-list fixes (Pl. 02 stage, Pl. 03 plate, Pl. 05 step 05 + phone controls, Pl. 06 phone cards,
+   Pl. 07 IKIYA without mannequin heads, Pl. 08 ledger). Loaded last; home page only. */
+
+/* ---------- Pl. 02: the screen stage. Labels 13px, no dead band under the stage ---------- */
+.rd{margin-bottom:clamp(16px,2vw,28px)}
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){.rd-stage{padding-bottom:6px!important}}
+.rd-k,.rd-steps,.rd-count,.rd-lb>span{font-size:13px}
+.rd-chip{font-size:13px!important}
+.rd-lb>span{letter-spacing:0}
+@media(max-width:639px){
+  .rd-plate{height:auto;min-height:900px}
+  .rd-keep em{font-size:21px!important}
+  .rd-chip{font-size:13px!important;padding:5px 7px 6px}
+  .rd-chip b{font-size:18px}
+  .rd-mesh{text-align:center!important;white-space:normal!important;width:19em;max-width:92%}
+  .rd-mesh i{display:inline!important;margin-left:.55em}
+}
+
+/* ---------- Pl. 03: one settled plate in the viewport. Number, words and bars in the left column, the model centred
+   in a frame on the right; both columns close on one shared hairline ---------- */
+@media(min-width:901px){
+  .pz-t{min-height:calc(100svh - var(--bar-h,64px))}
+  .pz-t .pz-in{box-sizing:border-box;width:100%;min-height:calc(100svh - var(--bar-h,64px));display:grid;grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"k fig" "num fig" "txt fig";gap:0 clamp(40px,4.4vw,80px);padding:clamp(40px,5.5vh,64px) var(--z-pad) clamp(36px,5vh,56px)}
+  .pz-t .pz-row{display:contents}
+  .pz-t .pl-k{grid-area:k}
+  .pz-t .pz-mega{grid-area:num;display:block;margin:clamp(20px,3.4vh,36px) 0 0;font-size:min(13vw,21svh,196px);line-height:.82}
+  .pz-t .pz-mega{display:grid;grid-template-columns:max-content 1fr;justify-content:start;justify-items:start;align-items:center;gap:.1em .12em}
+  .pz-t .pz-was{font-size:.36em;line-height:1}
+  .pz-t .pz-arr{font-size:.3em;line-height:1;transform:none}
+  .pz-t .pz-now{grid-column:1/-1;line-height:.8;margin-left:-.05em}
+  .pz-t .pz-txt{grid-area:txt;align-self:end;display:flex;flex-direction:column;gap:0;padding:0}
+  .pz-t .pz-txt .pl-lead{margin:clamp(14px,2.4vh,28px) 0 0;max-width:40ch;font-size:clamp(16px,.9rem + .3vw,19px)}
+  .pz-t .pz-txt .pl-bars{margin-top:calc(1.7em + clamp(14px,2.4vh,28px))}
+  .pz-t .pl-bars>div{padding:10px 0}
+  .pz-t .pz-txt .pl-src,.pz-t .pz-fc{margin:clamp(16px,2.6vh,28px) 0 0;padding-top:12px;border-top:1px solid var(--z-rule);min-height:3.1em;box-sizing:content-box}
+  .pz-t .pz-txt .pl-src{font-size:13px;line-height:1.55}
+  .pz-t .pz-img{grid-area:fig;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;border-left:1px solid var(--z-rule);padding-left:clamp(28px,3vw,56px)}
+  .pz-t .pz-img img{position:absolute;top:0;right:0;left:clamp(28px,3vw,56px);bottom:auto;width:calc(100% - clamp(28px,3vw,56px));height:calc(100% - 92px);max-height:none;object-fit:contain;object-position:center bottom}
+  .pz-t .pz-fc{font-size:13px;line-height:1.55}
+}
+
+/* ---------- Pl. 05 Stinger, pinned: a wider render frame, the text column as one centred block ---------- */
+html.seq-pin .seq-inner{grid-template-columns:minmax(0,4.3fr) minmax(0,7.7fr);gap:0 clamp(32px,3.6vw,64px)}
+html.seq-pin .seq-view{margin:clamp(16px,2.4vh,28px) 0}
+html.seq-pin .seq-text{grid-template-rows:auto auto auto;align-content:center;padding:clamp(16px,2.4vh,28px) 0}
+html.seq-pin .seq-hero,html.seq-pin .seq-steps{align-self:start}
+html.seq-pin .seq-step{justify-content:flex-start;gap:clamp(20px,3.2vh,36px)}
+html.seq-pin .seq-meter{margin-top:clamp(24px,4vh,44px)}
+html.seq-pin .seq-note{margin-top:14px}
+
+/* ---------- Pl. 05 on phones: the controls sit above the strip, where the eye is when it says "Swipe" ---------- */
+@media(max-width:899px){
+  .seq-swipe{order:2;margin-top:calc(-1*var(--s-3,12px));padding:12px 0;border-block:1px solid var(--z-rule,rgba(238,242,240,.16))}
+  .seq-sbar{height:2px;background:rgba(238,242,240,.18)}
+  .seq-sbar i{height:2px}
+  .seq-steps:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+}
+.sq:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- Pl. 06 on phones: Start and End stacked whole, never clipped at the edge ---------- */
+@media(max-width:900px){
+  .pl-y.pl-kk .pl-pair{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important;gap:14px;overflow:visible;margin-inline:0;padding-inline:0;scroll-snap-type:none}
+  .pl-kk .pl-pair figure{flex:none;width:auto;border:1px solid var(--z-rule)!important}
+  .pl-kk .pl-pair figcaption{white-space:normal}
+}
+
+/* ---------- Pl. 07 IKIYA: no mannequin. The leather close-up, the pattern numbers set large, the panel crop ---------- */
+.ik8{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "lea" "data" "body";gap:32px;max-width:1560px;margin-inline:auto}
+.ik8 .ik7-txt{grid-area:txt}
+.ik8-leather{grid-area:lea}
+.ik8-data{grid-area:data;min-width:0;display:grid;gap:22px}
+.ik8-body{grid-area:body}
+.ik8-src{margin:0;max-width:62ch}
+.ik8 .ik7-f img{filter:none}
+.ik8-leather img{max-width:1120px}
+.ik8-body img{max-width:850px}
+.ik8 .ik-dl{border-top:1px solid var(--pb-rule)}
+.ik8 .ik-dl>div{padding:clamp(16px,2.4vh,26px) 0 clamp(18px,2.6vh,28px)}
+.ik8 .ik-dl dt{font:400 13px/1.3 var(--face-mono);color:var(--text-2);margin:0 0 8px}
+.ik8 .ik-dl dd{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px 20px}
+.ik8 .ik-dl b{grid-row:1;grid-column:1;font:300 clamp(72px,1rem + 6.4vw,150px)/.8 var(--face-display);letter-spacing:-.06em;color:var(--accent)}
+.ik8 .ik-dl b small{font-size:.24em;letter-spacing:0;margin-left:.2em;color:var(--text-2)}
+.ik8 .ik-dl .ik-s{grid-row:1;grid-column:2;justify-self:end;align-self:end;font:400 13px/1.4 var(--face-mono);color:var(--text-2);text-align:right;max-width:32ch;padding-bottom:.2em}
+.ik8 .ik-bar{grid-row:2;grid-column:1/-1;height:8px;margin-top:12px}
+.ik8 .ik-bar::after{top:-7px;bottom:-7px;width:2px;background:var(--paper)}
+.ik8 .ik-open b{color:var(--paper)}
+.ik8 .ik8-st{margin-top:8px}
+.ik8 .ik8-st>div{padding:14px 0 16px;border-bottom:1px solid var(--pb-rule)}
+.ik8 .ik8-st b{font-size:40px;line-height:1}
+.ik8 .ik8-st .ik-bar{height:6px;margin-top:8px}
+@media(min-width:901px){
+  .ik8{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"txt lea" "body data";gap:clamp(40px,5.5vh,64px) clamp(40px,4vw,72px);align-items:center}
+  .ik8 .ik7-txt{align-self:center}
+  .ik8-data{align-self:center}
+  .ik8-body{align-self:center}
+}
+@media(min-width:901px) and (max-width:1180px){.ik8 .ik-dl b{font-size:clamp(60px,7vw,96px)}}
+
+/* ---------- Pl. 08 Timeline strip as a ledger: entry number, date in mono, the title large, one hairline per row.
+   CSS only: assets/tl-live.js still renders the rows from /investors/ ---------- */
+.tl .tl-list{counter-reset:tl;border-top:1px solid var(--z-rule,rgba(238,242,240,.16))}
+.tl .tl-list li{counter-increment:tl;position:relative;display:grid;grid-template-columns:4.5em 7.5em minmax(0,1fr) 2.5em;gap:0 clamp(16px,2vw,32px);align-items:baseline;padding:clamp(20px,2.6vh,28px) 0;border-top:0;border-bottom:1px solid var(--z-rule,rgba(238,242,240,.16));
+  background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.tl .tl-list li:last-child{border-bottom:1px solid var(--z-rule,rgba(238,242,240,.16))}
+.tl .tl-list li::before{content:counter(tl,decimal-leading-zero);grid-column:1;font:400 13px/1 var(--face-mono);color:var(--text-2);letter-spacing:.04em;opacity:.7}
+.tl .tl-list time{grid-column:2;display:block;font:400 13px/1 var(--face-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+.tl .tl-list time::before{content:none}
+.tl .tl-list b{grid-column:3;font:300 clamp(22px,1rem + 1.1vw,34px)/1.15 var(--face-display);letter-spacing:-.025em;color:var(--paper);text-wrap:balance;transition:color .3s}
+.tl .tl-list b a{display:inline;padding:0;color:inherit;text-decoration:none}
+.tl .tl-list b a::after{content:"";position:absolute;inset:0}
+.tl .tl-list b a:hover{text-decoration:none}
+.tl .tl-list li::after{content:"\2192";grid-column:4;justify-self:end;font:300 22px/1 var(--face-display);color:var(--text-2);transform:translateX(-8px);opacity:.5;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s,color .3s}
+.tl .tl-list li:hover,.tl .tl-list li:focus-within{background-size:100% 1px;background-color:rgba(238,242,240,.025)}
+.tl .tl-list li:hover b,.tl .tl-list li:focus-within b{color:var(--accent)}
+.tl .tl-list li:hover::after,.tl .tl-list li:focus-within::after{transform:none;opacity:1;color:var(--accent)}
+.tl .tl-list li:hover::before,.tl .tl-list li:focus-within::before{color:var(--accent);opacity:1}
+.tl .tl-list b a:focus-visible{outline:none}
+.tl .tl-list li:has(a:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){
+  .tl .tl-list li{grid-template-columns:2.6em minmax(0,1fr) 1.4em;gap:10px 10px;padding:18px 0 20px}
+  .tl .tl-list li::before{grid-row:1}
+  .tl .tl-list time{grid-column:2;grid-row:1}
+  .tl .tl-list b{grid-column:2/-1;grid-row:2;font-size:21px}
+  .tl .tl-list li::after{grid-column:3;grid-row:1;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.tl .tl-list li,.tl .tl-list li::after,.tl .tl-list b{transition:none}}
