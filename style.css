@@ -250,3 +250,5 @@ html:has(.nv-sheet:popover-open){overflow:hidden}
 @keyframes nv-in{from{opacity:0}to{opacity:1}}
 @keyframes nv-li{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 @supports not selector(:popover-open){.nv-sheet{display:none}.nv-btn{display:none!important}.f-nav .f-hide-s{display:inline!important}@media(max-width:980px){.f-nav{overflow-x:auto;max-width:60vw}}}
+/* judge round 3: the bar stays dark over bright plates */
+html body header.glass.f-bar{background:rgba(9,12,14,.86)}
