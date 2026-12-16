@@ -45,13 +45,13 @@
 @media(min-width:901px) and (max-width:1200px){.pz-n{font-size:clamp(84px,12vw,150px)}}
 
 /* ---------- Pl. 02 ---------- */
-.pb-rj{padding-block:var(--z-sec)}
+.pb-rj{padding-block:var(--z-sec) clamp(48px,5vw,80px)}
 .pb-big{font-size:var(--z-xl);margin-bottom:clamp(28px,3.4vw,52px)}
 
 /* ---------- Pl. 03: the result as a full-width numeral, scrubbed in by scroll ---------- */
 .pl{min-height:0}
 .pz-t{display:block}
-.pz-in{padding:var(--z-sec) var(--z-pad)}
+.pz-in{padding:clamp(48px,5vw,80px) var(--z-pad) var(--z-sec)}
 .pz-mega{margin:clamp(18px,2.4vw,36px) 0 0;display:flex;align-items:baseline;flex-wrap:nowrap;gap:0 .12em;font-family:var(--face-display);font-weight:300;font-size:var(--z-mega);line-height:.8;letter-spacing:-.07em;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
 .pz-was{position:relative;color:var(--text-3);font-size:.5em;letter-spacing:-.05em}
 .pz-was s{text-decoration:none}
@@ -59,8 +59,9 @@
 .pz-cut i{position:absolute;left:0;right:0;top:0;height:2px;background:var(--paper);transform-origin:0 50%;transform:scaleX(var(--cp,1))}
 .pz-cut i+i{top:auto;bottom:0;height:1px}
 .pz-arr{color:var(--accent);font-size:.42em;font-weight:300;transform:translateY(-.12em)}
-.pz-now{color:var(--paper);clip-path:inset(-10% calc((1 - var(--np,1)) * 100%) -10% 0)}
-html.z-scrub .pz-t{--cp:clamp(0,calc(var(--p,0) * 2.2),1);--np:clamp(0,calc(var(--p,0) * 2 - .55),1)}
+/* the new number arrives whole (a fade and a short rise), never as a clipped glyph */
+.pz-now{color:var(--paper);opacity:var(--np,1);transform:translate3d(0,calc((1 - var(--np,1)) * .06em),0)}
+html.z-scrub .pz-t{--cp:clamp(0,calc(var(--p,0) * 2.6),1);--np:clamp(0,calc(var(--p,0) * 3 - .45),1)}
 .pz-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,4vw,72px);margin-top:clamp(28px,3.4vw,56px);border-top:1px solid var(--z-rule);align-items:center}
 .pz-img{margin:0;position:relative}
 .pz-img img{display:block;width:100%;height:auto;max-height:min(60svh,560px);object-fit:contain;object-position:left center}
@@ -80,7 +81,7 @@ html.seq-pin .seq-text{grid-template-rows:minmax(0,1fr) auto auto;padding:clamp(
 html.seq-pin .seq-hero,html.seq-pin .seq-steps{align-self:stretch}
 html.seq-pin .seq-hero{display:flex;flex-direction:column;justify-content:center}
 html.seq-pin .seq-steps{position:relative}
-html.seq-pin .seq-step{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+html.seq-pin .seq-step{display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,4.5vh,48px);height:100%}
 html.seq-pin .seq-step .seq-n{margin:0;align-self:flex-start!important;display:flex;flex-direction:column;gap:6px;font:400 13px/1.4 var(--face-mono);color:var(--text-2)}
 html.seq-pin .seq-step .seq-n span{display:block;font-family:var(--face-display);font-weight:300;font-size:clamp(120px,15vh,190px);line-height:.8;letter-spacing:-.07em;color:var(--paper);margin-left:-.04em}
 html.seq-pin .seq-dl .seq-res{font-size:clamp(44px,1.6rem + 3vw,76px)}
@@ -187,11 +188,11 @@ html.js .pb-big,html.js .pl-num-y{clip-path:inset(0 0 0 0)}
   .home-links a{padding:14px 0;gap:10px;border-top:1px solid var(--z-rule)}
   .end-h{font-size:clamp(40px,12vw,64px)}
 }
-@media(prefers-reduced-motion:reduce){.pz-x i{transition:none}.pz-now{clip-path:none}}
+@media(prefers-reduced-motion:reduce){.pz-x i{transition:none}.pz-now{clip-path:none;opacity:1;transform:none}}
 
 /* ---------- Pl. 02, the scroll-drawn screen (assets/rd.js): sentence -> four numbers -> 66 strands -> checks -> kept pair ---------- */
 html:not(.js) .rd{display:none}
-.rd{position:relative;margin:0 0 clamp(36px,4vw,64px)}
+.rd{position:relative;margin:0 0 clamp(72px,8vw,128px)}
 .rd-stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(14px,2vh,22px)}
 .rd-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px clamp(32px,4vw,72px);align-items:end;border-top:1px solid var(--z-rule,var(--line-1));padding-top:clamp(14px,2vh,22px)}
 .rd-k{margin:0;font:400 12px/1.5 var(--face-mono);color:var(--text-2);max-width:40ch}
@@ -233,15 +234,16 @@ html:not(.js) .rd{display:none}
 .rd-count.is-kept .rd-kept{color:var(--accent)}
 /* wide screens with motion: the stage pins and the scroll draws it */
 @media (min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
-  .rd{height:340vh;height:340svh}
+  .rd{height:250vh;height:250svh}
   .rd-stage{position:sticky;top:var(--bar-h);height:calc(100vh - var(--bar-h));height:calc(100svh - var(--bar-h));padding-block:clamp(10px,2vh,24px);box-sizing:border-box}
 }
 @media (min-width:640px) and (prefers-reduced-motion:reduce),(min-width:640px) and (max-height:559px),(min-width:640px) and (max-width:899px){.rd-plate{height:min(70svh,600px)}}
 @media (max-width:639px){
   .rd-keep em{font-size:24px;margin-top:6px}
+  .rd-g i{display:inline-block;margin-left:.5em;white-space:nowrap}
   .rd-head{grid-template-columns:1fr;gap:12px}
   .rd-req{font-size:22px}
-  .rd-plate{height:940px;margin-inline:calc(-1*var(--gutter,16px) + 6px)}
+  .rd-plate{height:1010px;margin-inline:calc(-1*var(--gutter,16px) + 6px)}
   .rd-plate>.cm{display:none}
   .rd-chip{padding:5px 8px 6px;font-size:12px!important}
   .rd-chip b{font-size:19px;margin-right:3px}
