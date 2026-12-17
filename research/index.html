@@ -20,7 +20,7 @@
    <h1 id="rs-h" class="rs-h"><span>Physics as the judge.</span> <em>Validating designs by simulation.</em></h1>
    <p class="rs-by">Alican Rowe · PHLASMA</p>
    <p class="rs-lede">PHLASMA is CAD for mechanical parts, judged by physics checks. This draft sets out the method, what has been checked so far, and every experiment it still needs. The same method has also been tried on a robot hand and on garments.</p>
-   <nav class="rs-jump" aria-label="On this page"><a href="#abstract">Abstract</a><a href="#evidence">Evidence record</a><a href="#experiments">Experiments needed</a><a href="#references">References</a></nav>
+   <nav class="rs-jump" aria-label="On this page"><a href="#abstract">Abstract</a><a href="#evidence">Evidence record</a><a href="#experiments">Experiments needed</a><a href="#findings">Sourced findings</a><a href="#references">References</a></nav>
   </div>
   <figure class="rs-fig" aria-labelledby="rs-fig-cap">
    <div class="rs-art plate plate-grid">
@@ -226,6 +226,25 @@
      <tr><td>08</td><td>Literature search to confirm the gap claim</td><td><a href="#s2">§2</a></td><td><span class="status status--no">Not started</span></td></tr>
      <tr><td>09</td><td>Surrogate trained on PHLASMA runs and checked against the real solver</td><td><a href="#s6">§6</a></td><td><span class="status status--no">Blocked</span> on hardware</td></tr>
      <tr><td>10</td><td>Yale OpenHand Model O: simulated mass and grip force against the published 750 g and 11 to 13 N</td><td><a href="#s2">§2</a>, <a href="#s6">6</a></td><td><span class="status status--ok">Done</span> mass passes, force is a miss</td></tr>
+    </tbody>
+   </table>
+   </div>
+  </section>
+
+  <section id="findings" class="rs-part" aria-labelledby="fd-h">
+   <p class="rs-sn">§ 9</p><h2 id="fd-h" class="rs-h2">Sourced findings log</h2>
+   <p>Numbers taken from published sources while building the generators, newest first, with where they disagree. Simulation only; nothing here has been built or poured.</p>
+   <div class="rs-ledger rs-wide">
+   <table class="rs-t rs-t-log">
+    <thead><tr><th scope="col">Date</th><th scope="col">Finding</th><th scope="col">Source and caveat</th></tr></thead>
+    <tbody>
+     <tr><td>16 Dec</td><td>K mold: a premix at about 2260 kg/m&sup3; still passes the panel gate (worst 6.46 of 10 MPa, 1.84 of 1.9 mm); the density limit is about 2330, set by the C7 panel&rsquo;s deflection.</td><td>Premix yield from the Trinic SCC data sheet; the gate is PHLASMA&rsquo;s own run on the current rev d build. Margin is 3 %, and fibre adds density.</td></tr>
+     <tr><td>16 Dec</td><td>GFRC demold: 16 hours at 62&nbsp;&deg;F or above for demolding strength; working time 20 to 25 minutes; keep the mold at or above 10&nbsp;&deg;C.</td><td>GRCA 2008 congress paper (a continuous-mixer slurry, a general benchmark) and the Smooth-On Forton VF-774 sheet. No minimum demold strength was found in any source, so the plan check is a time rule.</td></tr>
+     <tr><td>15 Dec</td><td>Shaft slope at a ball bearing: 0.001 to 0.003 radian in one summary of Shigley table 7-2, 0.004 in a lecture set. The tightest, 0.001, is used.</td><td>The two sources disagree and the table itself was not read.</td></tr>
+     <tr><td>15 Dec</td><td>Keyseat stress concentration at r/d 0.02: torsion 2.62, bending 2.20 (Shigley lists 2.14).</td><td>Peterson&rsquo;s fits as printed in a 2013 ASEE paper. The 3.0 recalled from Shigley and Roark&rsquo;s 3.4 surface value are not reproduced; finite element torsion values in the paper are lower.</td></tr>
+     <tr><td>13 Dec</td><td>Shaft-shoulder bending factor: the handbook fit runs up to 12.6 % below the numerical table at sharp fillets and 5.1 % above at blunt ones; torsion agrees within &minus;4.1 to +1.7 %.</td><td>Noda, Takase and Monda, Int. J. Fatigue 1997, against Roark&rsquo;s Table 6-1. Later papers report handbook under-estimates of 15 to 21 % (abstracts only; not read in full).</td></tr>
+     <tr><td>13 Dec</td><td>Lewis form factor for 13 to 17 teeth differs between Shigley and Hamrock; Shigley&rsquo;s full table is used.</td><td>Shigley table 14-2 via a lecture set; benchmark example 14-1 reproduced (1620 N, 6.93 hp).</td></tr>
+     <tr><td>13 Dec</td><td>HIWIN MGN12H block rating 3.72 kN dynamic; a distributor lists 4.27.</td><td>The maker&rsquo;s 2025 catalogue agrees with the 3.72 used; only distributors differ.</td></tr>
     </tbody>
    </table>
    </div>
