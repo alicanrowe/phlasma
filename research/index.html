@@ -181,6 +181,10 @@
    <p>The same record runs two solver benchmarks against textbook beam formulas. Cantilever bending stress and tip deflection agree within 0.9% and 0.5% against a 5% tolerance. That is two cases, which is the start of the benchmark suite and not the suite.</p>
   </section>
 
+  <h3 class="rs-h3">IKIYA collar stiffness: not yet calibrated</h3>
+  <p>The coat drape simulation sets the collar stiffness with a per-piece factor of 30, tuned until the simulated collar stood about 100 to 115 mm without crumpling. That is a simulation assumption, not a measured leather property, and no measured steer values are confirmed. Simulation only, nothing toiled or built.</p>
+  <p>One source has been read in full: a study of 0.6 mm goat nappa (<a href="#r23">R23</a>) reports a flexural rigidity of 96 to 124 mNmm and an initial tensile modulus of 7 to 12 N/mm. It is too thin and soft to stand in for the 1.3 mm steer the coat is planned in, so it sets no collar value. Two more sources (<a href="#r24">R24</a>, <a href="#r25">R25</a>) were located but not read in full, so no numbers from them are used. <span class="status status--no">Needed</span> bending rigidity, tensile modulus and thickness for about 1.3 mm oiled steer, from a measured source or the supplier, converted to solver stiffness and the collar checks re-run. Order of magnitude only: B is roughly E t&sup3;/12.</p>
+
   <aside class="pb" data-reveal aria-label="Nothing built yet"><p class="pb-cap"><b>§ 4 → 5</b> / Built</p><div class="pb-row"><p class="pb-n">0<small>parts built or bench tested</small></p><p class="pb-t">Software only, so far. <em>No simulator calibrated against reality yet.</em><small>A staged bench test for the Stinger is planned, roughly $550 to $900. Nothing has been ordered.</small></p></div><p class="pb-sq" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i></p></aside>
   <section id="s5" class="rs-part" aria-labelledby="s5-h">
    <p class="rs-sn">§ 5</p><h2 id="s5-h" class="rs-h2">Experiments</h2>
@@ -256,6 +260,9 @@
     <li id="r20">Ansys. “NAFEMS verification problems.” <a href="https://ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_vm/Hlp_V_CH4_1.html" target="_blank" rel="noopener">ansyshelp.ansys.com/public/Views/Secured/corp/v242/en/ans_vm/Hlp_V_CH4</a></li>
     <li id="r21">ASME. “Verification, validation and uncertainty quantification” (V&amp;V 10). <a href="https://asme.org/about-asme/standards/verification-validation-uncertainty" target="_blank" rel="noopener">asme.org/about-asme/standards/verification-validation-uncertainty</a></li>
     <li id="r22">Yale GRAB Lab. “OpenHand: open-source hardware for robotic hands” (Model O and related designs), CC BY-NC 3.0. <a href="https://github.com/grablab/openhand-hardware" target="_blank" rel="noopener">github.com/grablab/openhand-hardware</a></li>
+    <li id="r23">Seam efficiency of goat nappa leather (0.6 mm). Journal of the American Leather Chemists Association. <a href="https://journals.uc.edu/index.php/JALCA/article/download/3387/2638/3858" target="_blank" rel="noopener">journals.uc.edu/index.php/JALCA/article/download/3387/2638/3858</a></li>
+    <li id="r24">Kawabata Evaluation System (KES-FB) measurements on leather, including cowhide of 1.05 to 1.30 mm. Journal of Engineered Fibers and Fabrics. Located, not read in full. <a href="https://journals.sagepub.com/doi/10.1177/1558925020968825" target="_blank" rel="noopener">journals.sagepub.com/doi/10.1177/1558925020968825</a></li>
+    <li id="r25">Drape against flexural rigidity and thickness for sheep garment leather. Located, not read in full, and not steer. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8398511" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC8398511</a></li>
    </ol>
    <p class="fig-note rs-end">A full white paper is in progress. This page is a working draft and will change. Open-source tools used are credited on <a href="/built-on/">Built on</a>.</p>
   </section>
