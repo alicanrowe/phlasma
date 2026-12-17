@@ -142,6 +142,8 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-t td:last-child{width:34%;font-size:14px;color:var(--text-2)}
 .rs-t td:last-child .status{margin:0 8px 4px 0}
 .rs-t tr:hover td{background:rgba(238,242,240,.015)}
+.rs-t-log td:first-child{width:5.2em}
+.rs-t-log td:nth-child(3){font:inherit;font-size:14px;white-space:normal;width:38%;color:var(--text-2)}
 
 /* limitations */
 .rs-lim{list-style:none;margin:0;padding:0;counter-reset:lim}
@@ -206,3 +208,5 @@ sup.fn a:hover{text-decoration:underline;text-underline-offset:3px}
 .rs-body .pb p.pb-t{margin:0;padding-bottom:.3em;font-family:var(--face-display);font-weight:300;font-size:clamp(24px,1rem + 1.4vw,36px);line-height:1.1;letter-spacing:-.025em;color:var(--paper)}
 .rs-body .pb p.pb-sq{margin:clamp(28px,3vw,44px) 0 0;line-height:0}
 @media(max-width:640px){.rs-body .pb p.pb-n{font-size:clamp(64px,22vw,110px)}}
+
+@media (max-width:720px){.rs-t-log td:nth-child(3)::before{content:"Source: "}.rs-t-log tr{grid-template-columns:3.4em 1fr}}
