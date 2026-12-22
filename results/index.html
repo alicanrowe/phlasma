@@ -24,8 +24,9 @@
      <li><a href="#joints"><b>Pl. 02</b><span>Joints with no screw holes</span><i>34 → 0</i></a></li>
      <li><a href="#motors"><b>Pl. 03</b><span>Drum motor margin</span><i>0.92× → 2.66×</i></a></li>
      <li><a href="#bracket"><b>Pl. 04</b><span>Bracket from its load</span><i>1.3×</i></a></li>
-     <li><a href="#more"><b>Pl. 05–11</b><span>Wiring, evidence, hands, vehicles, robots</span><i>7 more</i></a></li>
-     <li><a href="#garments"><b>Pl. 12–13</b><span>Earlier research: garments</span><i>2, folded</i></a></li>
+     <li><a href="#december"><b>Pl. 05–08</b><span>December: K pour, IKIYA collar, Stinger guides, benchmarks</span><i>4 new</i></a></li>
+     <li><a href="#more"><b>Pl. 09–15</b><span>Wiring, evidence, hands, vehicles, robots</span><i>7 more</i></a></li>
+     <li><a href="#garments"><b>Pl. 16–17</b><span>Earlier research: garments</span><i>2, folded</i></a></li>
     </ol>
   </div>
   <figure class="op-fig" aria-labelledby="op-cap"><div class="plate plate-grid op-art" data-art="yoke">
@@ -102,12 +103,60 @@
  </div>
 </section>
 
+<section class="rs-sec" id="december" aria-labelledby="dec-h">
+ <div class="rs-wrap">
+  <header class="sec-head"><p class="plate-cap"><span><b>December</b> / closed in software, 17 to 22 Dec</span></p><h2 id="dec-h">No calipers, no bench. <em>Bands instead.</em></h2></header>
+  <div class="rq">
+   <article class="rp plate" id="k-pour" aria-labelledby="kpour-h">
+    <p class="plate-cap"><span><b>Pl. 05</b> / K mold · pour</span><span class="status status--wip">Vibration assumed</span></p>
+    <div class="rp-num"><p class="big"><s>1–2</s><i>→</i>24</p><p class="rp-unit">feed points to fill the rim, <b>poured within 10 min of mixing</b></p></div>
+    <div class="rp-body">
+     <h2 id="kpour-h">The K rim never fills from one or two pour points</h2>
+     <p>The pour was run across the published spread of self-compacting mixes (slump flow 550 to 850 mm, EN 206 classes; slump loss from Ghodousian 2024), not one guessed mix. Across that band the rim never fills from one or two pour points. A plan that does: finish within 10 minutes of mixing from 24 or more feed points, or a taller collar with fewer points. Pot life in the plan is now 10 minutes. The effect of vibration is assumed. Simulation only; nothing poured.</p>
+     <p class="src"><span>Sources</span><a href="/timeline/#gaps-21-dec">K pour on the Timeline</a><a href="/research/">Research log, 21 Dec</a></p>
+    </div>
+   </article>
+
+   <article class="rp plate" id="ikiya-collar" aria-labelledby="collar-h">
+    <p class="plate-cap"><span><b>Pl. 06</b> / IKIYA coat · collar</span><span class="status status--wip">Bending factor assumed</span></p>
+    <div class="rp-num"><p class="big">1.3<small>mm</small></p><p class="rp-unit">single leather layer stands, <b>8&nbsp;% margin at the soft end</b></p></div>
+    <div class="rp-body">
+     <h2 id="collar-h">Will the IKIYA collar stand up</h2>
+     <p>No one publishes the bending stiffness of 1 to 2 mm cowhide, so it was derived as a band (1.6e-3 to 1.1e-2 N·m for 1.5 mm) from the modulus in Dietrich 2021 and a bending factor from Phebe 2012. Real bending now runs in the garment solver, within 2.5 % of the exact elastica. A single 1.3 mm layer stands even at the soft end; 1.0 mm needs a fused second layer. Carrying the goat-leather factor over to cowhide is an assumption.</p>
+     <p class="src"><span>Sources</span><a href="/timeline/#gaps-21-dec">Collar on the Timeline</a><a href="/research/">Research log, 21 Dec</a></p>
+    </div>
+   </article>
+
+   <article class="rp plate" id="stinger-band" aria-labelledby="band-h">
+    <p class="plate-cap"><span><b>Pl. 07</b> / Stinger · chisel guides</span><span class="status status--wip">Angle margin thin</span></p>
+    <div class="rp-num"><p class="big"><s>5</s><i>→</i>0</p><p class="rp-unit">checks failing at the corners of the chisel size band. <b>Cut files regenerated.</b></p></div>
+    <div class="rp-body">
+     <h2 id="band-h">Guides sized for every Harold &amp; Saxon chisel the listings allow</h2>
+     <p>Instead of waiting for caliper readings, every chisel dimension became a band from the published listing and its photo. At the band corners the old guides failed five checks. Each guide is now cut for the widest and thickest blade, with 36 mm chamber bores and a firmware calibration for back tilt; every check passes, the bevel angle with only 0.003° to spare. The drum laminations, guide faces, jaws and guide wedges were regenerated from the CAD, the spring plunger is sourced (norelem 03077-08, not bought), and on 22 Dec a second look caught that the jaw push screws would have gone straight through holes in the jaw: they now bear in blind pockets. Simulation only; nothing cut.</p>
+     <p class="src"><span>Sources</span><a href="/timeline/#stinger-22-dec">Cut files on the Timeline</a><a href="/timeline/#gaps-21-dec">Chisel bands</a></p>
+    </div>
+   </article>
+
+   <article class="rp plate" id="benchmarks" aria-labelledby="bench-h">
+    <p class="plate-cap"><span><b>Pl. 08</b> / Solvers · published benchmarks</span><span class="status status--ok">Matched, calculated</span></p>
+    <div class="rp-num"><p class="big">−0.5<small>%</small></p><p class="rp-unit">from NAFEMS LE10 thick-plate stress. <b>Contact within 0.2&nbsp;%.</b></p>
+     <div class="mt" aria-hidden="true"><div class="mt-row"><span>LE10 stress</span><span class="mt-track"><span class="mt-fill" style="--v:99.5%"></span><span class="mt-mark" style="--at:100%"></span></span><b>−5.352 / −5.38</b></div><div class="mt-row"><span>Hertz peak</span><span class="mt-track"><span class="mt-fill" style="--v:99.8%"></span><span class="mt-mark" style="--at:100%"></span></span><b>3591 / 3585</b></div></div></div>
+    <div class="rp-body">
+     <h2 id="bench-h">New solvers, checked against published answers</h2>
+     <p>On 17 Dec PHLASMA gained solid finite elements, contact, topology optimisation, design search and 2.5D milling. Each was run on a published case first: thick-plate stress 0.5 % from NAFEMS LE10, contact pressure 0.2 % from a NAFEMS Hertz case, a design search within 1 % of five published optima in 200 evaluations or fewer. Misses are recorded too: one published 3D topology result could not be reproduced because its settings are not printed.</p>
+     <p class="src"><span>Sources</span><a href="/timeline/#procad-17-dec">Solvers on the Timeline</a><a href="/research/">Research log, 17 Dec</a></p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
 <section class="rs-sec" id="more" aria-labelledby="more-h">
  <div class="rs-wrap">
   <header class="sec-head"><p class="plate-cap"><span><b>Records</b> / checks, misses and failures, as recorded</span></p><h2 id="more-h">The rest of the ledger. <em>Misses included.</em></h2></header>
   <div class="rq">
    <article class="rp plate" id="wiring" aria-labelledby="wiring-h">
-    <p class="plate-cap"><span><b>Pl. 05</b> / Stinger · electronics</span><span class="status status--wip">10 warnings open</span></p>
+    <p class="plate-cap"><span><b>Pl. 09</b> / Stinger · electronics</span><span class="status status--wip">10 warnings open</span></p>
     <div class="rp-num"><p class="big">0<small>failed of 12</small></p><p class="rp-unit">electronics checks, <b>10 warnings open</b></p>
      <div class="mt" aria-hidden="true"><div class="mt-seg"><span style="--n:12;--c:var(--accent)"></span></div><div class="mt-key"><span class="sw" style="--c:var(--accent)">12 pass</span><span class="sw" style="--c:transparent">0 fail</span></div></div></div>
     <div class="rp-body">
@@ -118,7 +167,7 @@
    </article>
 
    <article class="rp plate" id="evidence" aria-labelledby="evidence-h">
-    <p class="plate-cap"><span><b>Pl. 06</b> / Stinger r13 · evidence</span><span class="status status--wip">4 unverified</span></p>
+    <p class="plate-cap"><span><b>Pl. 10</b> / Stinger r13 · evidence</span><span class="status status--wip">4 unverified</span></p>
     <div class="rp-num"><p class="big">5 · 3 · 4</p><p class="rp-unit">simulated · imported · unverified</p>
      <div class="mt" aria-hidden="true"><div class="mt-seg"><span style="--n:5;--c:var(--accent)"></span><span style="--n:3;--c:#728f65"></span><span style="--n:4;--c:rgba(238,242,240,.12)"></span></div><div class="mt-key"><span class="sw" style="--c:var(--accent)">5 simulated</span><span class="sw" style="--c:#728f65">3 vendor data</span><span class="sw" style="--c:rgba(238,242,240,.12)">4 unverified</span></div></div></div>
     <div class="rp-body">
@@ -129,7 +178,7 @@
    </article>
 
    <article class="rp plate" id="openhand" aria-labelledby="openhand-h">
-    <p class="plate-cap"><span><b>Pl. 07</b> / OpenHand Model O</span><span class="status status--no">Grip: recorded miss</span></p>
+    <p class="plate-cap"><span><b>Pl. 11</b> / OpenHand Model O</span><span class="status status--no">Grip: recorded miss</span></p>
     <div class="rp-num"><p class="big">676<small>vs 750 g</small></p><p class="rp-unit">grams, predicted vs published</p>
      <div class="mt" aria-hidden="true"><div class="mt-row"><span>predicted</span><span class="mt-track"><span class="mt-fill" style="--v:84.5%"></span><span class="mt-mark" style="--at:93.75%"></span></span><b>676 g</b></div><div class="mt-row"><span>published</span><span class="mt-track"><span class="mt-fill is-dim" style="--v:93.75%"></span></span><b>750 g</b></div></div></div>
     <div class="rp-body">
@@ -140,7 +189,7 @@
    </article>
 
    <article class="rp plate" id="own-hand" aria-labelledby="hand-h">
-    <p class="plate-cap"><span><b>Pl. 08</b> / Our one-motor hand</span><span class="status status--wip">Stage figures estimated</span></p>
+    <p class="plate-cap"><span><b>Pl. 12</b> / Our one-motor hand</span><span class="status status--wip">Stage figures estimated</span></p>
     <div class="rp-num"><p class="big"><s>0.939</s><i>→</i>0.9935</p><p class="rp-unit">P, motor check, <b>with a 1.3:1 reduction</b>. Bar 0.99.</p>
      <div class="mt" aria-hidden="true"><div class="mt-row"><span>no stage</span><span class="mt-track"><span class="mt-fill is-short" style="--v:39%"></span><span class="mt-mark" style="--at:90%"></span></span><b>0.939</b></div><div class="mt-row"><span>1.3:1</span><span class="mt-track"><span class="mt-fill" style="--v:93.5%"></span><span class="mt-mark" style="--at:90%"></span></span><b>0.9935</b></div><div class="mt-key"><span>Track 0.90 to 1.00, line at the 0.99 bar</span></div></div></div>
     <div class="rp-body">
@@ -151,7 +200,7 @@
    </article>
 
    <article class="rp plate" id="dart" aria-labelledby="dart-h">
-    <p class="plate-cap"><span><b>Pl. 09</b> / DART speed drone</span><span class="status status--no">Record: failed</span></p>
+    <p class="plate-cap"><span><b>Pl. 13</b> / DART speed drone</span><span class="status status--no">Record: failed</span></p>
     <div class="rp-num"><p class="big">580<small>km/h</small></p><p class="rp-unit">simulated · <b>record: FAILED</b></p>
      <div class="mt" aria-hidden="true"><div class="mt-row"><span>in rating</span><span class="mt-track"><span class="mt-fill is-short" style="--v:70%"></span><span class="mt-mark" style="--at:90%"></span></span><b>70%</b></div><div class="mt-key"><span>Line at the 90% required</span></div></div></div>
     <div class="rp-body">
@@ -162,7 +211,7 @@
    </article>
 
    <article class="rp plate" id="vehicles" aria-labelledby="vehicles-h">
-    <p class="plate-cap"><span><b>Pl. 10</b> / TERN and WAYFARER</span><span class="status status--wip">Bought-parts check open</span></p>
+    <p class="plate-cap"><span><b>Pl. 14</b> / TERN and WAYFARER</span><span class="status status--wip">Bought-parts check open</span></p>
     <div class="rp-num"><p class="big">6<small>of 6</small></p><p class="rp-unit">vehicle designs pass the judge. <b>TERN tail trim: 27° → 3.3° to 9.9°.</b></p></div>
     <div class="rp-body">
      <h2 id="vehicles-h">TERN and WAYFARER follow the request</h2>
@@ -172,7 +221,7 @@
    </article>
 
    <article class="rp plate" id="robot-maker" aria-labelledby="robots-h">
-    <p class="plate-cap"><span><b>Pl. 11</b> / Robot maker</span><span class="status status--wip">Software only</span></p>
+    <p class="plate-cap"><span><b>Pl. 15</b> / Robot maker</span><span class="status status--wip">Software only</span></p>
     <div class="rp-num"><p class="big">3</p><p class="rp-unit">robot families: <b>gantry, rover, arm</b></p></div>
     <div class="rp-body">
      <h2 id="robots-h">A problem in words, a robot out</h2>
@@ -187,10 +236,10 @@
 <section class="rs-sec rs-eg" aria-labelledby="eg-h">
  <div class="rs-wrap">
   <details class="eg" id="garments">
-   <summary><span class="eg-ic" aria-hidden="true"></span><span class="eg-cap"><b>Pl. 12–13</b> / Earlier research</span><span class="eg-t" id="eg-h">Garments</span><span class="eg-n">Leather panels on a test torso, and the IKIYA coat (still failing). Before PHLASMA focused on mechanical parts.</span></summary>
+   <summary><span class="eg-ic" aria-hidden="true"></span><span class="eg-cap"><b>Pl. 16–17</b> / Earlier research</span><span class="eg-t" id="eg-h">Garments</span><span class="eg-n">Leather panels on a test torso, and the IKIYA coat (still failing). Before PHLASMA focused on mechanical parts.</span></summary>
    <div class="eg-body">
   <article class="rp plate" id="leather" aria-labelledby="leather-h">
-   <p class="plate-cap"><span><b>Pl. 12</b> / Test torso · leather panels</span><span class="status status--ok">Inside the limit, calculated</span></p>
+   <p class="plate-cap"><span><b>Pl. 16</b> / Test torso · leather panels</span><span class="status status--ok">Inside the limit, calculated</span></p>
    <div class="rp-num"><p class="big"><s>7.5%</s><i>→</i>2.4%</p><p class="rp-unit">stretch, <b>limit 3%</b></p></div>
    <div class="rp-body">
     <h2 id="leather-h">Leather panels on a test torso</h2>
@@ -202,7 +251,7 @@
   </article>
 
   <article class="rp plate" id="ikiya" aria-labelledby="ikiya-h">
-   <p class="plate-cap"><span><b>Pl. 13</b> / IKIYA coat · human body</span><span class="status status--no">Still failing</span></p>
+   <p class="plate-cap"><span><b>Pl. 17</b> / IKIYA coat · human body</span><span class="status status--no">Still failing</span></p>
    <div class="rp-num"><p class="big">6.8%</p><p class="rp-unit">stretch, <b>limit 3%. Still failing.</b></p></div>
    <div class="rp-body">
     <h2 id="ikiya-h">IKIYA coat on a human body</h2>
