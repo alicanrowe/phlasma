@@ -2,6 +2,18 @@
   "_help": "One object per catch, newest first. See CATCHES.md. Only write what was checked: say calculated or measured, never claim a part was built or tested unless it was.",
   "entries": [
     {
+      "id": "k-mold-missing-bolts",
+      "date": "2026-12-27",
+      "date_label": "27 Dec 2026",
+      "project": "K mold rev d",
+      "mechanism": "Seam bolts between the shell pieces",
+      "status": "Fixed in the design",
+      "found_by": "Counting the real holes in each STL instead of trusting the number in the job file",
+      "wrong": "The form-pressure check assumed three bolts on every shell piece, but the STLs had no bolt holes on the vertical seams of bands A and B. Counted honestly, 16 shell pieces failed.",
+      "changed": "70 seam bolt holes were added, sized by the force that opens each seam with a safety factor of 2, and the check now counts holes in the STL.",
+      "basis": "Calculated. Nothing printed or poured."
+    },
+    {
       "id": "stinger-x-feed-rate",
       "date": "2026-12-12",
       "date_label": "12 Dec 2026",
