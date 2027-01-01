@@ -231,3 +231,4 @@ html.js:not(.tlp-ready) .log>.log-e:nth-child(n+11){display:none}
 .log-e .tl-fig figcaption{padding:8px 10px 10px;font:400 12px/1.45 var(--face-mono);color:var(--text-2);background:var(--ink-0,#090c0e)}
 .log-e .tl-fig figcaption b{color:var(--paper);font-weight:500;margin-right:6px}
 @media (max-width:520px){.log-e .tl-figs{grid-template-columns:1fr}}
+.log-e .tl-figs.tl-one{grid-template-columns:minmax(0,420px)}
