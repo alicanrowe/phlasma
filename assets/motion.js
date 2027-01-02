@@ -18,7 +18,7 @@
     });
     var io=new IntersectionObserver(function(es){es.forEach(function(x){
       if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}
-    })},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    })},{rootMargin:'0px 0px -8% 0px',threshold:0});
     items.forEach(function(e){io.observe(e)});
     setTimeout(function(){items.forEach(function(e){e.classList.add('in')})},6000); // never leave anything hidden
   }
